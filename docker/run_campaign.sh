@@ -9,13 +9,15 @@ set -euo pipefail
 NAME=$1; PLAN=$2; SHARD=${3:-1/1}
 if [ "$PLAN" = status ]; then
   docker exec "$NAME" bash -lc 'for f in /root/share/evals/campaign_*/campaign.log; do echo "== $f"; tail -n 5 "$f"; done
-    pgrep -af "il_eval_campaign|il_eval_repeat" | grep -v pgrep | sed "s/^/running: /" || echo "nothing running"'
+    p=$(pgrep -af "il_eval_campaign|il_eval_repeat" | grep -v pgrep); [ -n "$p" ] && echo "$p" | sed "s/^/running: /" || echo "nothing running"
+    for f in /root/share/evals/*.out; do echo "== $f"; tail -n 3 "$f"; done'
   exit 0
 fi
 if docker exec "$NAME" pgrep -f il_eval_repeat >/dev/null; then
   echo "an il_eval_repeat is already running in $NAME: one sim per container. Not starting another."; exit 1
 fi
 TAG=$(basename "$PLAN" .yaml)_${SHARD/\//of}
-docker exec -d "$NAME" bash -lc "source /root/.bashrc; mkdir -p /root/share/evals
+# bash -i: the image's .bashrc (ROS, workspace, il_tools on PATH) returns early in non-interactive shells
+docker exec -d "$NAME" bash -ic "mkdir -p /root/share/evals
   il_eval_campaign '$PLAN' --shard $SHARD >> /root/share/evals/$TAG.out 2>&1"
 echo "started $TAG in $NAME. Watch: docker/run_campaign.sh $NAME status   (or tail the .out in the share's evals/)"

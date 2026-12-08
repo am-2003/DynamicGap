@@ -58,5 +58,5 @@ docker exec "$NAME" bash -lc "
   ls /root/il_data/models | grep -c . | xargs echo '  models in container:'"
 
 say "il_check_install"
-docker exec "$NAME" bash -lc "source /root/.bashrc; il_check_install" || true
+docker exec "$NAME" bash -ic "il_check_install" || true
 say "done. Start a campaign with: docker/run_campaign.sh $NAME /root/arena_ws/src/planners/dynamic_gap/il_tools/eval_plans/hg_iwr_generalization.yaml 1/1"
