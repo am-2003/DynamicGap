@@ -7,14 +7,15 @@ picks up where it left off when started again. Split a campaign across machines 
 
 Usage: il_eval_campaign PLAN.yaml [--shard K/N] [--dry-run] [--compare-only]
   PLAN       YAML with name, models (name: path), stages, episodes, chunk, from_suite, out_root;
-             a stage can be {name: STAGE, chunk: N, episodes: N} to override those for it
+             a stage can be {name: STAGE, chunk: N, episodes: N, min_valid: N} to override those for it;
+             min_valid: keep adding chunks (up to max_extra_chunks, default 10) until this many valid episodes
   --shard    run only stages i with i % N == K-1 (e.g. 1/2 on one PC, 2/2 on the other);
              both models of a stage always run on the same machine
   --dry-run  print the jobs and exit
   --compare-only  skip running; just write the comparison tables (il_eval_compare)
 Logs: OUT_ROOT/campaign_NAME/campaign.log and status.csv (one row per finished job).
 """
-import argparse, csv, datetime, os, subprocess, sys, time
+import argparse, csv, datetime, glob, os, subprocess, sys, time
 import yaml
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -42,6 +43,14 @@ def stage_list(p):
 def jobs(p):
     # stage-major, in plan order: earlier stages finish (both models) before later ones start
     return [(s, m, os.path.expanduser(path)) for s in stage_list(p) for m, path in p["models"].items()]
+
+
+def valid_episodes(out, model):
+    """valid, non-ABORTED episodes so far, as il_eval_repeat's totals count them"""
+    n = 0
+    for f in glob.glob(os.path.join(out, "chunk*", model, "metrics.csv")):
+        n += sum(r["valid"] == "True" and r["result"] != "ABORTED" for r in csv.DictReader(open(f)))
+    return n
 
 
 def out_dir(p, stage, model):
@@ -88,7 +97,17 @@ def main():
                 continue
             t0 = time.time()
             rc = subprocess.call(cmd)
-            say("  exit {} after {:.1f} h".format(rc, (time.time() - t0) / 3600))
+            # crashes cut chunks short: add chunks until min_valid valid episodes (finished chunks are kept)
+            target = st.get("min_valid", p.get("min_valid"))
+            episodes, chunk = int(cmd[cmd.index("--episodes") + 1]), int(cmd[cmd.index("--chunk") + 1])
+            extra = 0
+            while target and valid_episodes(out, model) < target and extra < p.get("max_extra_chunks", 10):
+                extra += 1
+                cmd[cmd.index("--episodes") + 1] = str(episodes + extra * chunk)
+                say("  {} valid < {}: top-up chunk {} ({} episodes requested)".format(
+                    valid_episodes(out, model), target, extra, episodes + extra * chunk))
+                rc = subprocess.call(cmd)
+            say("  exit {} after {:.1f} h, {} valid episodes".format(rc, (time.time() - t0) / 3600, valid_episodes(out, model)))
             with open(os.path.join(camp, "status.csv"), "a") as f:
                 csv.writer(f).writerow([datetime.datetime.now().isoformat(timespec="seconds"),
                                         stage, model, rc, round((time.time() - t0) / 3600, 2), out])

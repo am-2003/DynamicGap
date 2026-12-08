@@ -5,6 +5,8 @@ name: hg_iwr_generalization
 from_suite: il_eval_heldout_v2.yaml
 episodes: 150          # per model per stage (aborted episodes are dropped afterwards)
 chunk: 30              # a planner crash loses at most the rest of one chunk
+min_valid: 130         # crashes cut chunks short: add chunks until each model has this many valid episodes
+max_extra_chunks: 10   # but give up after this many extra chunks (then compare with what there is)
 port: 11312
 out_root: /root/share/evals   # the share folder: results land on the host disk, not in the container
 models:                        # first model = reference for the tests
