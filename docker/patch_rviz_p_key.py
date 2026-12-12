@@ -55,6 +55,8 @@ c2 = c2[:m.end()] + """
   }""" + c2[m.end():]
 c2 += """
 
+namespace rviz {  // the tool lives in namespace rviz
+
 int ContinuousGapSelectionTool::processKeyEvent(QKeyEvent* event, rviz::RenderPanel* panel)
 {
   if (event->key() == Qt::Key_P && !(event->modifiers() & (Qt::ControlModifier | Qt::AltModifier)))
@@ -92,6 +94,8 @@ void ContinuousGapSelectionTool::snapshotWorker(std::string service)
   snapStatus_ = msg;
   snapBusy_ = false;
 }
+
+}  // namespace rviz
 """
 open(H + ".orig", "w").write(h)
 open(C + ".orig", "w").write(c)

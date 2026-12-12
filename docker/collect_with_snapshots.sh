@@ -21,7 +21,10 @@ docker exec -d "$CT" bash -ic 'touch /tmp/snap_loop_on; while [ -f /tmp/snap_loo
   until rostopic list 2>/dev/null | grep -q /rto/odom; do sleep 2; [ -f /tmp/snap_loop_on ] || exit; done
   rosrun dynamic_gap il_snapshot __ns:=/rto _out_dir:=/root/share/snapshots >> /root/share/snapshots/node.log 2>&1
   sleep 3; done'
+# Ctrl+C stops the run (inside the container) but not this script, so the uploads below still happen.
+trap 'echo " (stopping the run; copying and uploading follow)"' INT
 docker exec -it "$CT" bash -ic "IL_SUITE=$SUITE IL_LAUNCH_ARGS='ped_vmax:=$VMAX' ~/run_il_dataset.sh $OPERATOR"
+trap - INT
 docker exec "$CT" bash -c 'rm -f /tmp/snap_loop_on; pkill -f "il_snapshot __ns"; true'
 
 NEW=$(docker exec "$CT" bash -c 'find /root/il_data/il_gap_selection -mindepth 1 -maxdepth 1 -type d -newer /tmp/collect_start -printf "%f\n"')
@@ -29,10 +32,14 @@ for s in $NEW; do
   docker exec "$CT" bash -c "cp -rn /root/il_data/il_gap_selection/$s /root/share/sessions/"
 done
 docker exec "$CT" chown -R "$(id -u):$(id -g)" /root/share/sessions /root/share/snapshots
+# Ask before uploading anything (as run_il_dataset.sh does for the Drive); Enter = no.
+UP=""
 for s in $NEW; do
-  echo "== upload $s"
-  $RC copy "$SHARE/sessions/$s" "$REMOTE:il_sessions_pedsim_vmax$VMAX/$s" -P
+  read -r -p "Upload session $s to $REMOTE:il_sessions_pedsim_vmax$VMAX? [y/N] " a
+  case "$a" in y|Y|yes) $RC copy "$SHARE/sessions/$s" "$REMOTE:il_sessions_pedsim_vmax$VMAX/$s" -P && UP="$UP $s";; *) echo "  kept local only: $SHARE/sessions/$s";; esac
 done
-$RC copy "$SHARE/snapshots" "$REMOTE:il_snapshots_pedsim_vmax$VMAX" -P
+read -r -p "Upload snapshots to $REMOTE:il_snapshots_pedsim_vmax$VMAX? [y/N] " a
+case "$a" in y|Y|yes) $RC copy "$SHARE/snapshots" "$REMOTE:il_snapshots_pedsim_vmax$VMAX" -P --exclude "_discarded/**";; esac
 echo "sessions this run: ${NEW:-none}"
+echo "uploaded:${UP:- none}"
 ls -t "$SHARE"/snapshots/snap_*.json 2>/dev/null | grep -v '\.meta\.json' | head
