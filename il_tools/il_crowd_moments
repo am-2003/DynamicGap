@@ -17,6 +17,12 @@ gets its episode, seconds after that episode's reset and a ready
 file matches --exclude-scenario (default: eval|heldout) are skipped. Needs
 ROS (rosbag); run it inside the container.
 
+Failures: a sample is a "contact" when the planner reported STATUS_COLLIDING or a pedestrian
+centre is within --contact-dist of the robot centre. Each contact event's snapshot time is
+--contact-lead-s before it starts, so a snapshot replays the lead-up to the failure.
+--make-snapshots DIR runs il_snapshot --bag for those events (one per episode per
+--snapshot-min-gap-s), ready for il_snapshot_suite.
+
   il_crowd_moments VIDEO_OR_DIR [...] [--out crowd_moments] [--fps 2]
       [--near-n 4 --near-r 3.0] [--in-sectors 5 --in-r 2.5] [--frames] [--clips] [--json]
 
@@ -265,7 +271,8 @@ def events_from(rows, args):
     """in_crowd events from in_crowd frames; near_crowd events from the other flagged frames.
     Each event: start, end, peak (highest score) and the peak frame's numbers."""
     events = []
-    for label, keep in (("in_crowd", lambda r: r["label"] == "in_crowd"),
+    for label, keep in (("contact", lambda r: r["label"] == "contact"),
+                        ("in_crowd", lambda r: r["label"] == "in_crowd"),
                         ("near_crowd", lambda r: r["label"] == "near_crowd")):
         for run in runs(rows, keep, args.merge_s):
             for piece in split_long(run, args.max_event_s):
@@ -444,8 +451,9 @@ def scan_session(sdir, args):
     skip_re = re.compile(args.exclude_scenario) if args.exclude_scenario else None
     sample_topic = il_bags.sample_topic(sdir)
     ns = sample_topic[:-len(il_bags.SAMPLE_TOPIC_SUFFIX)] if sample_topic else "/rto"
-    topics = ["/tf", "/tf_static", ns + "/odom"] + list(PED_TOPICS)
+    topics = ["/tf", "/tf_static", ns + "/odom"] + list(PED_TOPICS) + ([sample_topic] if sample_topic else [])
     tfs, odom, ped_topic, last_t, rows, skipped = {}, None, None, -1e9, [], set()
+    colliding_until = -1e9  # sim time up to which the planner last reported STATUS_COLLIDING
 
     def to_map(frame):
         frame, acc = frame.lstrip("/"), (0.0, 0.0, 0.0)
@@ -469,6 +477,10 @@ def scan_session(sdir, args):
             continue
         if topic.endswith("/odom"):
             odom = msg
+            continue
+        if sample_topic and topic == sample_topic:
+            if getattr(msg, "status", None) == il_bags.STATUS_COLLIDING:
+                colliding_until = ts + 0.15
             continue
         ped_topic = ped_topic or topic
         if topic != ped_topic or odom is None or ts - last_t < 1.0 / args.fps:
@@ -505,6 +517,10 @@ def scan_session(sdir, args):
                   "approaching_3m": approaching})
         if m["label"] == "" and approaching >= args.closing_n:
             m["label"] = "near_crowd"  # a crowd closing in counts even before it is dense
+        planner_colliding = ts <= colliding_until
+        m["planner_colliding"] = planner_colliding
+        if planner_colliding or (m["closest_m"] is not None and m["closest_m"] <= args.contact_dist):
+            m["label"] = "contact"  # the planner's own collision flag, or centres closer than --contact-dist
         rows.append(m)
         last_t = ts
     if skipped:
@@ -522,7 +538,7 @@ def run_sessions(args):
     if not sessions:
         sys.exit("no sessions (folders with *.bag) found")
     os.makedirs(args.out, exist_ok=True)
-    cols = ["session", "episode", "scenario_file", "label", "start_at_s", "end_at_s", "peak_at_s", "start_s", "peak_s",
+    cols = ["session", "episode", "scenario_file", "label", "start_at_s", "end_at_s", "peak_at_s", "snapshot_at_s", "start_s", "peak_s",
             "duration_s", "peak_n_1m5", "peak_n_2m5", "peak_n_3m", "peak_sectors", "peak_approaching_3m",
             "max_approaching_3m", "min_closest_m", "snapshot_cmd"]
     out, all_rows = [], []
@@ -535,7 +551,11 @@ def run_sessions(args):
         events = events_from(rows, args)
         for e in events:
             e["session"] = os.path.abspath(sdir)
-            e["snapshot_cmd"] = "il_snapshot --bag {} --episode {} --at {}".format(e["session"], e["episode"], e["peak_at_s"])
+            if e["label"] == "contact":  # start the snapshot before the contact: the lead-up is the task
+                e["snapshot_at_s"] = round(max(args.skip_s, e["start_at_s"] - args.contact_lead_s), 2)
+            else:
+                e["snapshot_at_s"] = e["peak_at_s"]
+            e["snapshot_cmd"] = "il_snapshot --bag {} --episode {} --at {}".format(e["session"], e["episode"], e["snapshot_at_s"])
         print("{}: {} samples, {} in_crowd / {} near_crowd events".format(
             os.path.basename(os.path.normpath(sdir)), len(rows),
             sum(e["label"] == "in_crowd" for e in events), sum(e["label"] == "near_crowd" for e in events)))
@@ -553,6 +573,36 @@ def run_sessions(args):
             w.writeheader()
             w.writerows(all_rows)
     print("{} events -> {}".format(len(out), os.path.join(args.out, "moments.csv")))
+    if args.make_snapshots:
+        make_snapshots(out, args)
+
+
+def make_snapshots(events, args):
+    """il_snapshot --bag for every event of the chosen labels; one snapshot per episode and
+    min gap (--snapshot-min-gap-s) so near-duplicates are skipped."""
+    import subprocess
+    labels = set(args.snapshot_labels.split(","))
+    tool = os.path.join(os.path.dirname(os.path.realpath(__file__)), "il_snapshot")
+    os.makedirs(args.make_snapshots, exist_ok=True)
+    done, made = {}, 0
+    for e in sorted(events, key=lambda e: (e["session"], e["episode"], e["snapshot_at_s"])):
+        if e["label"] not in labels:
+            continue
+        key = (e["session"], e["episode"])
+        if key in done and e["snapshot_at_s"] - done[key] < args.snapshot_min_gap_s:
+            continue
+        cmd = [sys.executable, tool, "--bag", e["session"], "--episode", str(e["episode"]), "--at", str(e["snapshot_at_s"]),
+               "--out", args.make_snapshots, "--note", "{} at {:.1f} s (min dist {} m)".format(
+                   e["label"], e["start_at_s"], e.get("min_closest_m"))]
+        r = subprocess.run(cmd, capture_output=True, text=True)
+        if r.returncode == 0:
+            made += 1
+            done[key] = e["snapshot_at_s"]
+            print("snapshot:", r.stdout.strip())
+        else:
+            print("snapshot failed for {} ep {} at {}: {}".format(e["session"], e["episode"], e["snapshot_at_s"],
+                                                                 (r.stderr or r.stdout).strip()[-300:]), file=sys.stderr)
+    print("{} snapshots -> {}".format(made, args.make_snapshots))
 
 
 def main():
@@ -564,6 +614,17 @@ def main():
     ap.add_argument("--skip-s", type=float, default=1.5, help="sessions mode: ignore the first s after a reset")
     ap.add_argument("--approach-speed", type=float, default=0.1,
                     help="sessions mode: m/s a pedestrian must close in on the robot to count as approaching")
+    ap.add_argument("--contact-dist", type=float, default=0.5,
+                    help="sessions mode: robot-pedestrian centre distance (m) that counts as a contact "
+                         "(robot radius 0.225 + pedestrian radius; the planner's own collision flag counts too)")
+    ap.add_argument("--contact-lead-s", type=float, default=3.0,
+                    help="sessions mode: snapshot this many seconds before a contact starts")
+    ap.add_argument("--make-snapshots", metavar="DIR",
+                    help="sessions mode: run il_snapshot --bag for the events and write the snapshots to DIR")
+    ap.add_argument("--snapshot-labels", default="contact",
+                    help="sessions mode: labels to snapshot (comma list of contact,in_crowd,near_crowd)")
+    ap.add_argument("--snapshot-min-gap-s", type=float, default=8.0,
+                    help="sessions mode: at most one snapshot per episode within this many seconds")
     ap.add_argument("--closing-n", type=int, default=3,
                     help="sessions mode: approaching pedestrians within 3 m that make a moment near_crowd")
     ap.add_argument("--out", default="crowd_moments")

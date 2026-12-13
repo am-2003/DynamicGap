@@ -212,6 +212,7 @@ class TestCrowdMomentsSessions(unittest.TestCase):
             args = Args()
             args.fps, args.skip_s, args.approach_speed, args.closing_n = 2.0, 1.5, 0.1, 3
             args.exclude_scenario = "eval|heldout"
+            args.contact_dist = 0.5
             rows = cm.scan_session("fake", args)
         finally:
             del sys.modules["il_bags"]
@@ -223,6 +224,24 @@ class TestCrowdMomentsSessions(unittest.TestCase):
         self.assertGreaterEqual(inc[0]["peak_at_s"], 3.0)  # ring within 2.5 m from t = 3 s
         self.assertEqual(inc[0]["scenario_file"], "train_crowd.json")
         self.assertEqual(inc[0]["max_approaching_3m"], 6)
+
+
+class TestContactEvents(unittest.TestCase):
+    def test_contact_event_and_snapshot_time(self):
+        cm = load("il_crowd_moments")
+        rows = []
+        for i in range(40):  # 20 s at 2 Hz: a pedestrian closes in, touches at 12-13 s
+            t = 100 + i / 2.0
+            d = max(0.3, 5.0 - 0.4 * (i / 2.0))
+            label = "contact" if d <= 0.5 else ""
+            rows.append({"t": t, "at_s": i / 2.0, "episode": 0, "scenario_file": "x.json", "label": label,
+                         "score": 0, "n_1m5": 0, "n_2m5": 0, "n_3m": 1, "sectors": 1, "closest_m": d,
+                         "approaching_3m": 1})
+        ev = cm.events_from(rows, Args)
+        c = [e for e in ev if e["label"] == "contact"]
+        self.assertEqual(len(c), 1)
+        self.assertAlmostEqual(c[0]["start_at_s"], 11.5)
+        self.assertEqual(c[0]["min_closest_m"], 0.3)
 
 
 if __name__ == "__main__":
