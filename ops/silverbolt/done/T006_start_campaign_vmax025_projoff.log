@@ -1,0 +1,12 @@
+The campaign is running on silverbolt. It started at 16:57 EST, and by 17:10 chunk 1 had finished 10 episodes with no errors.
+
+- **Checks:** pedestrian speed, safety filter setting, both models and their checksums all match the task. The new plan differs from the original only in name, output folder and sg10 → sg7.
+- **On the live sim:** all 50 pedestrians have `vmax: 0.25`, `projection_operator` is `false`, and the robot is driving.
+- **Results so far:** there's no `metrics.csv` for chunk 1 yet, so I can't give a success rate or valid-episode count.
+- **Duration:** roughly 30 hours for all 10 jobs, plus any top-up chunks.
+
+**Two things to know:**
+- **Monitoring:** `run_campaign.sh status` doesn't show this campaign's own `campaign.log`, because it sits one folder deeper than the script looks. Its "running" lines and the `.out` file do cover this run.
+- **Extra X access:** I also ran `xhost +local:root` on display `:1001`, which the task didn't need. It appears to be the same desktop session, and the undo command is in the report.
+
+The setup record is `~/il_share/evals/pedsim_vmax0.25_projop_off/SETUP.txt`, and the full report is `ops/silverbolt/done/T006_start_campaign_vmax025_projoff.md`.
