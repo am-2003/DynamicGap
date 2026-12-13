@@ -1,0 +1,48 @@
+diff --git a/rviz/arena.rviz b/rviz/arena.rviz
+index e2338fb..4460916 100644
+--- a/rviz/arena.rviz
++++ b/rviz/arena.rviz
+@@ -27,7 +27,7 @@ Panels:
+         - /Marker1/Namespaces1
+         - /MarkerArray1
+       Splitter Ratio: 0.32637855410575867
+-    Tree Height: 446
++    Tree Height: 363
+   - Class: rviz/Selection
+     Name: Selection
+   - Class: rviz/Tool Properties
+@@ -49,7 +49,7 @@ Panels:
+     Property Tree Widget:
+       Expanded: ~
+       Splitter Ratio: 0.5
+-    Tree Height: 739
++    Tree Height: 371
+ Preferences:
+   PromptSaveOnExit: true
+ Toolbars:
+@@ -256,6 +256,7 @@ Visualization Manager:
+       Marker Topic: /pedsim_visualizer/walls
+       Name: PedsimWalls
+       Namespaces:
++        obstacle: true
+         world: true
+       Queue Size: 100
+       Value: true
+@@ -469,7 +470,7 @@ Visualization Manager:
+               Marker Topic: /rto/curr_exec_dg_traj
+               Name: MarkerArray
+               Namespaces:
+-                currentTraj: true
++                {}
+               Queue Size: 100
+               Value: true
+             - Class: rviz/MarkerArray
+@@ -513,7 +514,7 @@ Visualization Manager:
+               Marker Topic: /rto/po_dir
+               Name: Marker
+               Namespaces:
+-                "": true
++                {}
+               Queue Size: 100
+               Value: true
+             - Alpha: 1
