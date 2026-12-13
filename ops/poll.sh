@@ -4,7 +4,7 @@
 # Usage (normally started by setup_pc.sh inside tmux session "ops"):  ops/poll.sh <pc>
 # Env: OPS_INTERVAL seconds between pulls (600), OPS_HEARTBEAT_EVERY cycles per heartbeat (3),
 #      OPS_TASK_TIMEOUT max seconds per task (10800), CLAUDE_BIN (claude).
-# Stop: tmux kill-session -t ops, or touch <clone>/STOP (checked every cycle).
+# Stop: touch <clone>/STOP (checked every cycle), or pkill -f ops/poll.sh / tmux kill-session -t ops.
 PC=${1:?usage: poll.sh <pc>}
 cd "$(dirname "$(realpath "$0")")/.." || exit 1
 INTERVAL=${OPS_INTERVAL:-600}

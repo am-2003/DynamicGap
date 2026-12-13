@@ -7,6 +7,11 @@
 # Safe to rerun: keeps an existing key and clone.
 set -u
 PC=${1:?usage: setup_pc.sh <pc>}
+host=$(hostname -s)
+if [ "$PC" != "$host" ]; then
+    read -r -p "This machine is '$host' but you gave '$PC'. It would run $PC's tasks here. Continue? [y/N] " a
+    case "$a" in y|Y|yes) ;; *) echo "stopped; rerun with: bash $0 $host"; exit 1;; esac
+fi
 REPO=am-2003/DynamicGap
 KEY=$HOME/.ssh/ops_dynamicgap_ed25519
 DIR=$HOME/ops_dynamicgap
@@ -48,12 +53,17 @@ if echo "$out" | grep -q OPS_OK; then echo "claude ok"; else
     echo "claude -p did not answer (not logged in?). Run 'claude' once, log in, then rerun."; echo "$out" | tail -3; exit 1
 fi
 
-echo "== 4. the loop (tmux session 'ops')"
-if tmux has-session -t ops 2>/dev/null; then
-    echo "already running (tmux attach -t ops to watch)"
-else
+echo "== 4. the loop"
+if pgrep -f "ops/poll.sh" >/dev/null; then
+    echo "a loop is already running: $(pgrep -af ops/poll.sh | head -1)"
+elif command -v tmux >/dev/null; then
     tmux new-session -d -s ops "cd $DIR && bash ops/poll.sh $PC 2>&1 | tee -a $HOME/ops_poll_$PC.log"
-    echo "started: tmux attach -t ops to watch (Ctrl+B then D to leave it running)"
+    echo "started in tmux session 'ops' (tmux attach -t ops; Ctrl+B then D to leave it)"
+else
+    (cd "$DIR" && setsid nohup bash ops/poll.sh "$PC" >> "$HOME/ops_poll_$PC.log" 2>&1 < /dev/null &)
+    sleep 1
+    pgrep -af "ops/poll.sh" | head -1 | sed 's/^/started in the background: /'
+    echo "log: tail -f $HOME/ops_poll_$PC.log    stop: touch $DIR/STOP (or pkill -f ops/poll.sh)"
 fi
 echo
 echo "Done. Tasks for this PC go in ops/$PC/tasks/; reports appear in ops/$PC/done/."
