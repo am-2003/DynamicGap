@@ -1,0 +1,12 @@
+Done. Summary:
+
+**T002 — done.** The early-started 0.25 campaign is stopped and its partial results are set aside.
+
+- **Was running:** `il_eval_campaign hg_iwr_generalization_vmax025.yaml --shard 2/2`, stage `[1/4] base_bc` on `il_eval_v7_50ped_bottom_right`, chunk 1/5, started **2026-12-13 14:27:08**. Nothing else was running.
+- **Stopped:** `docker restart il_aditya`; after 20s `pgrep` for `roslaunch|il_eval` returned nothing.
+- **Set aside (no deletion):**
+  - `pedsim_vmax0.25/` → `_discarded/pedsim_vmax0.25_started_early_20261213_1451/`
+  - `hg_iwr_generalization_vmax025_2of2.out` → `_discarded/`
+- The 0.5 campaign results and other eval folders were left untouched. Only ~24 min of data existed, so the discarded partial is minimal.
+
+Report written to `ops/silverbolt/done/T002_stop_early_campaign.md`. Per the rules I didn't commit or push — `poll.sh` will handle that. (I notice there's an untracked `T002_stop_early_campaign.log` already beside the report.)
