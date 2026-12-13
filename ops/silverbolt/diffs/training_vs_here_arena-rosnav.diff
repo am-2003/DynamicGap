@@ -1,0 +1,9 @@
+# git diff ba06050a HEAD -- task_generator/ arena_bringup/launch/ utils/plugins/ *.py *.cpp *.h *.launch *.yaml (excluding suites/*.yaml and task_generator_*.yaml)
+#
+# Training commit: ba06050a85f0d74d4d121857b9952a8bf34b3620 (arena-rosnav imitation_learning)
+# HEAD on silverbolt: b9a337ace (same branch)
+#
+# The only commits between ba06050a and HEAD are deletions of four suite helper files
+# (arena_bringup/configs/benchmark/suites/il_dataset_small_v1_part{1,2,3,4}.yaml).
+# After filtering to the paths above, the diff is empty — no runtime-relevant code
+# or config changed between the training commit and the current HEAD.

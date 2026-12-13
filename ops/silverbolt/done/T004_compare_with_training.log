@@ -1,0 +1,15 @@
+Done. Here's what the comparison found:
+
+**Key findings (runtime-relevant):**
+
+1. **`projection_operator` — CRITICAL MISMATCH.** Training (sunstreaker) ran with `projection_operator: false` as a dirty edit to `simulation-setup/configs/mbf/local/dgap_local_planner_params.yaml`. Silverbolt's simulation-setup working tree is clean, so it has the committed value `true`. This directly changes DynamicGap's velocity output.
+
+2. **`dynamic_gap` branch divergence.** Training was on `imitation_learning` @ `02c4ef52`; silverbolt is on `dagger` @ `3cdf8f1`, ~20 commits ahead, including planner-side changes (`pedOdomCB` crash fix, scoring logic, HG-DAgger support).
+
+3. **`Pedsim.VMAX` — matches.** Both PCs have the local edit to 0.25 m/s. ✓
+
+4. **`task_generator_11311.yaml` seed/timeout.** Training modified port 11311's seed to 1560450211 and added `timeout: 120`; silverbolt's port 11311 file is unedited. Low impact in SCENARIO mode (seed is ignored).
+
+5. **arena-rosnav commit-to-commit diff (filtered) — empty.** Only suite helper files were added/deleted between the training commit and silverbolt's HEAD; no runtime code changed.
+
+Report saved to `ops/silverbolt/done/T004_compare_with_training.md`. Diff file saved to `ops/silverbolt/diffs/training_vs_here_arena-rosnav.diff`.
