@@ -1,0 +1,10 @@
+diff --git a/il_tools/eval_plans/hg_iwr_generalization.yaml b/il_tools/eval_plans/hg_iwr_generalization.yaml
+index 2b1d1b6..02b2aa0 100644
+--- a/il_tools/eval_plans/hg_iwr_generalization.yaml
++++ b/il_tools/eval_plans/hg_iwr_generalization.yaml
+@@ -20,4 +20,4 @@ stages:
+   # then: held-out shelves, 35 pedestrians. move_base_flex crashes more here,
+   # so smaller chunks: a crash reruns at most 15 episodes
+   - {name: il_eval_sg5_35ped_shelves, chunk: 15}
+-  - {name: il_eval_sg10_35ped_shelves, chunk: 15}
++  - {name: il_eval_sg7_35ped_shelves, chunk: 15}

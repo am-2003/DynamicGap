@@ -1,0 +1,469 @@
+diff --git a/il_tools/il_snapshot b/il_tools/il_snapshot
+new file mode 100755
+index 0000000..7d5398a
+--- /dev/null
++++ b/il_tools/il_snapshot
+@@ -0,0 +1,463 @@
++#!/usr/bin/env python3
++"""Save the current simulation state as a scenario JSON (a "snapshot").
++
++Live: a SNAPSHOT button next to the robot in RViz (an interactive marker;
++click it with the Interact tool, or right-click for a menu that tags what the
++situation is). Also a service, so it can be triggered from a terminal:
++  rosrun dynamic_gap il_snapshot __ns:=/rto [_out_dir:=...] [_scenario:=FILE]
++  rosservice call /rto/il_snapshot/save
++In RViz the button needs an InteractiveMarkers display on
++/rto/il_snapshot/update (in rviz/arena.rviz).
++
++Offline, from a recorded session (bags + episodes.csv):
++  il_snapshot --bag SESSION_DIR --episode 3 --at 41.5     # 41.5 s into episode 3
++  il_snapshot --bag SESSION_DIR --time 812.3              # sim time
++Offline, from a moment found in an old video (il_crowd_moments --json):
++  il_snapshot --from-video EVENT.json --place 15,12 [--goal 28,5] [--scenario SRC.json]
++
++Each save writes OUT_DIR/snap_<scenario>_<time>.json (the scenario, ready for
++a suite stage) and a .meta.json beside it (where and when it was taken, the
++note, each pedestrian's speed, the source scenario).
++
++What goes into the scenario (il_snapshot_lib): robot start = its pose now,
++goal = its current goal, static obstacles = the source scenario's, each
++pedestrian at its position now with the rest of its waypoint loop from the
++source scenario (the one it is heading for first). Pedestrians spawn standing
++still, so with lead_s > 0 they start lead_s seconds back along their velocity
++and are walking when they reach the snapshot positions.
++
++Source scenario: _scenario:=FILE, or by default the scenario that the newest
++recording session (under $IL_DATA_ROOT/il_gap_selection, or _session_root:=)
++is running, from its episodes.csv. Without one, static obstacles are missing
++and pedestrians walk straight on (a warning is logged).
++
++The benchmark relaunches ROS once at the start (and at a map change), which
++kills this node: start it after RViz has reopened.
++"""
++
++import argparse
++import csv
++import json
++import math
++import os
++import sys
++import threading
++import time
++
++sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
++import il_snapshot_lib as lib  # noqa: E402
++
++DEFAULT_OUT = os.environ.get("IL_SNAPSHOT_DIR", os.path.expanduser("~/il_data/snapshots"))
++PED_TOPICS = ("/pedsim_simulator/pedsim_agents_data", "/pedsim_simulator/simulated_agents")
++NOTES = ("crowd closing in", "head-on stream", "crossing flow", "moving into a crowd",
++         "gap reopening", "overtaking", "other")
++
++
++def load_json(path):
++    if path and os.path.exists(path):
++        with open(path) as f:
++            return json.load(f)
++    return None
++
++
++def compose(a, b):
++    """2D transform a∘b, each (x, y, yaw)."""
++    c, s = math.cos(a[2]), math.sin(a[2])
++    return (a[0] + c * b[0] - s * b[1], a[1] + s * b[0] + c * b[1], a[2] + b[2])
++
++
++def apply(t, x, y):
++    c, s = math.cos(t[2]), math.sin(t[2])
++    return t[0] + c * x - s * y, t[1] + s * x + c * y
++
++
++def rotate(t, vx, vy):
++    c, s = math.cos(t[2]), math.sin(t[2])
++    return c * vx - s * vy, s * vx + c * vy
++
++
++def agents_in_map(states, frame_tf, default_frame):
++    """[{"id", "x", "y", "vx", "vy", "dest"}] in the map frame. frame_tf(frame) -> (x, y, yaw) or None."""
++    out, cache = [], {}
++    for a in states:
++        frame = (a.header.frame_id or default_frame or "map").lstrip("/")
++        if frame not in cache:
++            cache[frame] = frame_tf(frame)
++        t = cache[frame]
++        if t is None:
++            continue
++        x, y = apply(t, a.pose.position.x, a.pose.position.y)
++        vx, vy = rotate(t, a.twist.linear.x, a.twist.linear.y)
++        entry = {"id": a.id, "x": x, "y": y, "vx": vx, "vy": vy}
++        dest = getattr(a, "destination", None)
++        if dest is not None and abs(dest.x) + abs(dest.y) > 1e-6:
++            entry["dest"] = apply(t, dest.x, dest.y)
++        out.append(entry)
++    return out
++
++
++def goal_from_sample(sample, odom_tf):
++    """Map-frame goal (x, y, yaw) from a ManualGapSample, None before planning."""
++    if sample is None or odom_tf is None or getattr(sample, "status", 1) != 0:
++        return None
++    p = sample.robot_pose_odom
++    yaw = lib.yaw_of(p.orientation)
++    gx, gy = apply((p.position.x, p.position.y, yaw), sample.goal_robot_frame.x, sample.goal_robot_frame.y)
++    gx, gy = apply(odom_tf, gx, gy)
++    return (gx, gy, 0.0)
++
++
++def current_session_scenario(root):
++    """(session dir, scenario path) of the newest IL recording session under root: the
++    scenario of its last reset row in episodes.csv, from the session's scenarios/ copy."""
++    try:
++        dirs = [os.path.join(root, d) for d in os.listdir(root) if os.path.isfile(os.path.join(root, d, "episodes.csv"))]
++    except OSError:
++        return None, None
++    if not dirs:
++        return None, None
++    sdir = max(dirs, key=lambda d: os.path.getmtime(os.path.join(d, "episodes.csv")))
++    with open(os.path.join(sdir, "episodes.csv"), newline="") as f:
++        resets = [r for r in csv.DictReader(f) if r.get("event") == "reset" and r.get("scenario_file")]
++    if not resets:
++        return sdir, None
++    path = os.path.join(sdir, "scenarios", resets[-1]["scenario_file"])
++    return sdir, path if os.path.exists(path) else None
++
++
++def speeds_meta(agents):
++    return {a["id"]: round(math.hypot(a["vx"], a["vy"]), 3) for a in agents}
++
++
++# ---------------------------------------------------------------- live node
++
++class SnapshotNode:
++    def __init__(self):
++        import rospy
++        import tf2_ros
++        from geometry_msgs.msg import PoseStamped
++        from interactive_markers.interactive_marker_server import InteractiveMarkerServer
++        from interactive_markers.menu_handler import MenuHandler
++        from manual_gap_msgs.msg import ManualGapSample
++        from nav_msgs.msg import Odometry
++        from std_msgs.msg import String
++        from std_srvs.srv import Trigger, TriggerResponse
++
++        self.rospy, self.TriggerResponse = rospy, TriggerResponse
++        ns = rospy.get_namespace().strip("/") or "rto"
++        self.map_frame = rospy.get_param("~map_frame", "map")
++        self.robot_frame = rospy.get_param("~robot_frame", ns + "/base_link")
++        self.lock = threading.Lock()
++        self.peds, self.ped_frame, self.sample, self.goal_msg, self.odom = None, None, None, None, None
++        self.count, self.last_save = 0, 0.0
++
++        self.tf_buffer = tf2_ros.Buffer()
++        self.tf_listener = tf2_ros.TransformListener(self.tf_buffer)
++
++        self._subscribe_peds()
++        rospy.Subscriber("manual_gap_sample", ManualGapSample, self._set("sample"), queue_size=1)
++        rospy.Subscriber("move_base_simple/goal", PoseStamped, self._set("goal_msg"), queue_size=1)
++        rospy.Subscriber("odom", Odometry, self._set("odom"), queue_size=1)
++        self.saved_pub = rospy.Publisher("~saved", String, queue_size=10, latch=True)
++        rospy.Service("~save", Trigger, self._srv)
++
++        self.server = InteractiveMarkerServer("il_snapshot")
++        self.menu = MenuHandler()
++        for note in NOTES:
++            self.menu.insert("Save: " + note, callback=lambda fb, n=note: self._clicked(n))
++        self._make_button("SNAPSHOT")
++        rospy.loginfo("il_snapshot: ready; saving to %s", self.out_dir())
++
++    def _set(self, name):
++        def cb(msg):
++            with self.lock:
++                setattr(self, name, msg)
++        return cb
++
++    def _subscribe_peds(self):
++        rospy = self.rospy
++        try:
++            from pedsim_msgs.msg import PedsimAgentsDataframe
++            rospy.Subscriber(rospy.get_param("~ped_topic", PED_TOPICS[0]), PedsimAgentsDataframe,
++                             self._peds_cb, queue_size=1)
++        except ImportError:
++            pass
++        from pedsim_msgs.msg import AgentStates
++        rospy.Subscriber(rospy.get_param("~ped_topic_fallback", PED_TOPICS[1]), AgentStates,
++                         self._peds_fallback_cb, queue_size=1)
++
++    def _peds_cb(self, msg):
++        with self.lock:
++            self.peds, self.ped_frame, self.ped_rich = list(msg.agent_states), msg.header.frame_id, True
++
++    def _peds_fallback_cb(self, msg):
++        with self.lock:
++            if getattr(self, "ped_rich", False):
++                return  # the dataframe topic carries destinations; prefer it
++            self.peds, self.ped_frame = list(msg.agent_states), msg.header.frame_id
++
++    def out_dir(self):
++        return os.path.expanduser(self.rospy.get_param("~out_dir", DEFAULT_OUT))
++
++    def _make_button(self, text):
++        from visualization_msgs.msg import InteractiveMarker, InteractiveMarkerControl, Marker
++        off = self.rospy.get_param("~button_offset", [0.0, 1.6])
++        im = InteractiveMarker()
++        im.header.frame_id = self.robot_frame
++        im.name = "il_snapshot_button"
++        im.description = text
++        im.scale = 0.6
++        im.pose.position.x, im.pose.position.y, im.pose.position.z = off[0], off[1], 0.3
++        im.pose.orientation.w = 1.0
++        disc = Marker(type=Marker.CYLINDER)
++        disc.scale.x = disc.scale.y = 0.5
++        disc.scale.z = 0.05
++        disc.color.r, disc.color.g, disc.color.b, disc.color.a = 0.9, 0.1, 0.1, 0.9
++        disc.pose.orientation.w = 1.0
++        ctrl = InteractiveMarkerControl()
++        ctrl.interaction_mode = InteractiveMarkerControl.BUTTON
++        ctrl.always_visible = True
++        ctrl.name = "click"
++        ctrl.markers.append(disc)
++        im.controls.append(ctrl)
++        self.server.insert(im, self._feedback)
++        self.menu.apply(self.server, im.name)
++        self.server.applyChanges()
++
++    def _feedback(self, fb):
++        if fb.event_type == fb.BUTTON_CLICK:
++            self._clicked("")
++
++    def _clicked(self, note):
++        try:
++            path = self.save(note)
++            self._make_button("saved #{} ({})".format(self.count, os.path.basename(path)))
++        except Exception as e:  # keep the node alive; say why in RViz and the log
++            self.rospy.logwarn("il_snapshot: not saved: %s", e)
++            self._make_button("NOT SAVED: {}".format(e)[:60])
++
++    def _srv(self, req):
++        try:
++            return self.TriggerResponse(True, self.save("service"))
++        except Exception as e:
++            return self.TriggerResponse(False, str(e))
++
++    def frame_tf(self, frame):
++        try:
++            t = self.tf_buffer.lookup_transform(self.map_frame, frame, self.rospy.Time(0), self.rospy.Duration(0.2))
++        except Exception:
++            return None
++        tr = t.transform
++        return (tr.translation.x, tr.translation.y, lib.yaw_of(tr.rotation))
++
++    def save(self, note=""):
++        rospy = self.rospy
++        now = time.time()
++        if now - self.last_save < 0.8:
++            raise RuntimeError("double click ignored")
++        with self.lock:
++            peds, ped_frame, sample, goal_msg, odom = self.peds, self.ped_frame, self.sample, self.goal_msg, self.odom
++        if peds is None:
++            raise RuntimeError("no pedsim message yet")
++        rt = self.frame_tf(self.robot_frame)
++        if rt is None:
++            raise RuntimeError("no tf {} -> {}".format(self.map_frame, self.robot_frame))
++        agents = agents_in_map(peds, self.frame_tf, ped_frame)
++
++        goal = goal_from_sample(sample, self.frame_tf(sample.header.frame_id) if sample else None)
++        if goal is None and goal_msg is not None:
++            gt = self.frame_tf(goal_msg.header.frame_id or self.map_frame)
++            if gt is not None:
++                gx, gy = apply(gt, goal_msg.pose.position.x, goal_msg.pose.position.y)
++                goal = (gx, gy, 0.0)
++        robot_vel = (0.0, 0.0)
++        if odom is not None:
++            robot_vel = rotate(rt, odom.twist.twist.linear.x, odom.twist.twist.linear.y)
++
++        src_path = rospy.get_param("~scenario", "")
++        src_dir = rospy.get_param("~scenario_dir", "")
++        if src_path and src_dir and not os.path.isabs(src_path):
++            src_path = os.path.join(src_dir, src_path)
++        session = None
++        if not src_path:  # the scenario the recording session is running now
++            session, src_path = current_session_scenario(
++                os.path.expanduser(rospy.get_param("~session_root", os.path.join(
++                    os.environ.get("IL_DATA_ROOT", os.path.expanduser("~/il_data")), "il_gap_selection"))))
++        source = load_json(src_path)
++        if source is None:
++            rospy.logwarn("il_snapshot: no source scenario (%s): static obstacles left out, pedestrians walk straight on",
++                          src_path or "none found")
++        scen = lib.build_scenario(rt, goal, agents, source,
++                                  lead_s=rospy.get_param("~lead_s", 1.0),
++                                  robot_lead_s=rospy.get_param("~robot_lead_s", 0.0),
++                                  horizon=rospy.get_param("~horizon", 8.0), robot_vel=robot_vel)
++        meta = {
++            "mode": "live", "note": note, "sim_time": rospy.get_time(), "wall_time": now,
++            "session": session,
++            "source_scenario": src_path or None,
++            "source_scenario_name": os.path.splitext(os.path.basename(src_path))[0] if src_path else None,
++            "goal_from": "sample" if goal is not None else "source/none",
++            "robot_vel_map": [round(v, 3) for v in robot_vel],
++            "lead_s": rospy.get_param("~lead_s", 1.0), "ped_speeds": speeds_meta(agents),
++            "pedsim_vmax": rospy.get_param("/pedsim_simulator/VMAX", None),
++        }
++        path = lib.write_snapshot(self.out_dir(), scen, meta)
++        self.count += 1
++        self.last_save = now
++        from std_msgs.msg import String
++        self.saved_pub.publish(String(data=json.dumps({"path": path, "note": note, "sim_time": meta["sim_time"]})))
++        rospy.loginfo("il_snapshot: saved %s (%d pedestrians%s)", path, len(agents), ", note: " + note if note else "")
++        return path
++
++
++# ---------------------------------------------------------------- offline modes
++
++def bag_snapshot(args):
++    """Snapshot at a time of a recorded session."""
++    import il_bags
++    events = il_bags.load_episode_events(args.bag)
++    scen_file = None
++    if args.time is not None:
++        t_target = args.time
++        resets = [e for e in events if e["event"] == "reset" and float(e["sim_time"]) <= t_target]
++        if resets:
++            scen_file = resets[-1].get("scenario_file")
++    else:
++        resets = [e for e in events if e["event"] == "reset" and int(e["episode"]) == args.episode]
++        if not resets:
++            sys.exit("episode {} has no reset row in episodes.csv".format(args.episode))
++        t_target = float(resets[-1]["sim_time"]) + args.at
++        scen_file = resets[-1].get("scenario_file")
++    src_path = args.scenario or (os.path.join(args.bag, "scenarios", scen_file) if scen_file else None)
++    source = load_json(src_path)
++
++    peds = ped_frame = sample = odom = goal_msg = None
++    tfs = {}  # child -> (parent, (x, y, yaw))
++    sample_topic = il_bags.sample_topic(args.bag)
++    ns = sample_topic[:-len(il_bags.SAMPLE_TOPIC_SUFFIX)] if sample_topic else "/rto"
++    topics = list(PED_TOPICS) + ["/tf", "/tf_static", ns + "/odom", ns + "/move_base_simple/goal"]
++    if sample_topic:
++        topics.append(sample_topic)
++    for topic, msg, t in il_bags.read_messages(args.bag, topics):
++        ts = t.to_sec()
++        if ts > t_target and topic != "/tf_static":
++            if peds is not None:
++                break
++            continue
++        if topic in ("/tf", "/tf_static"):
++            for x in msg.transforms:
++                tr = x.transform
++                tfs[x.child_frame_id.lstrip("/")] = (x.header.frame_id.lstrip("/"),
++                                                    (tr.translation.x, tr.translation.y, lib.yaw_of(tr.rotation)))
++        elif topic in PED_TOPICS:
++            peds, ped_frame = list(msg.agent_states), msg.header.frame_id
++        elif topic == sample_topic:
++            sample = msg
++        elif topic.endswith("/odom"):
++            odom = msg
++        else:
++            goal_msg = msg
++    if peds is None:
++        sys.exit("no pedsim message before t={:.2f}".format(t_target))
++
++    def frame_tf(frame):
++        frame, acc = frame.lstrip("/"), (0.0, 0.0, 0.0)
++        for _ in range(10):
++            if frame == args.map_frame:
++                return acc
++            if frame not in tfs:
++                return (0.0, 0.0, 0.0) if args.assume_identity else None
++            parent, t = tfs[frame]
++            acc = compose(t, acc)
++            frame = parent
++        return None
++
++    if odom is None:
++        sys.exit("no odometry before t={:.2f}".format(t_target))
++    ot = frame_tf(odom.header.frame_id)
++    if ot is None:
++        sys.exit("no tf from {} to {} (try --assume-identity)".format(odom.header.frame_id, args.map_frame))
++    p = odom.pose.pose
++    rt = compose(ot, (p.position.x, p.position.y, lib.yaw_of(p.orientation)))
++    robot_vel = rotate(rt, odom.twist.twist.linear.x, odom.twist.twist.linear.y)
++    agents = agents_in_map(peds, frame_tf, ped_frame)
++    goal = goal_from_sample(sample, frame_tf(sample.header.frame_id) if sample else None)
++    if goal is None and resets and resets[-1].get("goal"):
++        g = json.loads(resets[-1]["goal"])
++        goal = (g[0], g[1], g[2] if len(g) > 2 else 0.0)
++    scen = lib.build_scenario(rt, goal, agents, source, lead_s=args.lead_s, robot_lead_s=args.robot_lead_s,
++                              horizon=args.horizon, robot_vel=robot_vel)
++    meta = {"mode": "bag", "session": os.path.abspath(args.bag), "sim_time": t_target,
++            "episode": args.episode, "at": args.at, "note": args.note,
++            "source_scenario": src_path, "source_scenario_name": os.path.splitext(scen_file or "unknown")[0],
++            "lead_s": args.lead_s, "ped_speeds": speeds_meta(agents)}
++    return lib.write_snapshot(args.out, scen, meta)
++
++
++def video_snapshot(args):
++    """Snapshot from a moment il_crowd_moments found in a video (positions relative to the robot)."""
++    with open(args.from_video) as f:
++        ev = json.load(f)
++    place = [float(v) for v in args.place.split(",")]
++    source = load_json(args.scenario)
++    agents = lib.agents_from_relative(ev["pedestrians"], place, speed=args.speed)
++    goal = None
++    if args.goal:
++        g = [float(v) for v in args.goal.split(",")]
++        goal = (g[0], g[1], 0.0)
++    elif source is None:
++        sys.exit("give --goal or --scenario (for its goal)")
++    gx, gy = goal[:2] if goal else source["robots"][0]["goal"][:2]
++    yaw = math.atan2(gy - place[1], gx - place[0])
++    if source is not None:  # keep its static obstacles, not its pedestrians
++        source = {"robots": source.get("robots"), "obstacles": {"static": source["obstacles"].get("static", []),
++                                                               "interactive": source["obstacles"].get("interactive", [])}}
++    scen = lib.build_scenario((place[0], place[1], yaw), goal, agents, source, lead_s=args.lead_s,
++                              horizon=args.horizon)
++    meta = {"mode": "video", "video": ev.get("video"), "video_time_s": ev.get("peak_s"),
++            "label": ev.get("label"), "place": place, "note": args.note,
++            "source_scenario": args.scenario,
++            "source_scenario_name": os.path.splitext(os.path.basename(ev.get("video") or "video"))[0],
++            "assumed_ped_speed": args.speed, "lead_s": args.lead_s}
++    return lib.write_snapshot(args.out, scen, meta)
++
++
++def main():
++    if len(sys.argv) == 1 or any(a.startswith("__") for a in sys.argv[1:]):
++        import rospy
++        rospy.init_node("il_snapshot")
++        SnapshotNode()
++        rospy.spin()
++        return
++    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
++    src = ap.add_mutually_exclusive_group(required=True)
++    src.add_argument("--bag", help="session folder (bags, episodes.csv, scenarios/)")
++    src.add_argument("--from-video", help="event JSON written by il_crowd_moments --json")
++    ap.add_argument("--time", type=float, help="sim time of the snapshot (bag mode)")
++    ap.add_argument("--episode", type=int, help="episode number (bag mode, with --at)")
++    ap.add_argument("--at", type=float, default=0.0, help="seconds after the episode's reset")
++    ap.add_argument("--scenario", help="source scenario JSON (default: the session's, from episodes.csv)")
++    ap.add_argument("--place", help="video mode: map x,y to put the robot at")
++    ap.add_argument("--goal", help="video mode: map x,y of the goal (default: the source scenario's)")
++    ap.add_argument("--speed", type=float, default=0.25, help="video mode: pedestrian speed (pedsim VMAX)")
++    ap.add_argument("--out", default=DEFAULT_OUT)
++    ap.add_argument("--note", default="")
++    ap.add_argument("--lead-s", type=float, default=1.0)
++    ap.add_argument("--robot-lead-s", type=float, default=0.0)
++    ap.add_argument("--horizon", type=float, default=8.0)
++    ap.add_argument("--map-frame", default="map")
++    ap.add_argument("--assume-identity", action="store_true",
++                    help="bag mode: treat frames with no tf to the map as the map frame")
++    args = ap.parse_args()
++    if args.bag:
++        if args.time is None and args.episode is None:
++            ap.error("--bag needs --time or --episode/--at")
++        print(bag_snapshot(args))
++    else:
++        if not args.place:
++            ap.error("--from-video needs --place x,y")
++        print(video_snapshot(args))
++
++
++if __name__ == "__main__":
++    main()

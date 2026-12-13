@@ -1,0 +1,76 @@
+diff --git a/utils/plugins/rviz_plugins/src/continuous_gap_selection_tool.cpp b/utils/plugins/rviz_plugins/src/continuous_gap_selection_tool.cpp
+index 74dea88ca..4a670b83a 100644
+--- a/utils/plugins/rviz_plugins/src/continuous_gap_selection_tool.cpp
++++ b/utils/plugins/rviz_plugins/src/continuous_gap_selection_tool.cpp
+@@ -13,6 +13,9 @@
+ #include "continuous_gap_selection_tool.h"
+ #include "cursor_state.h"
+ #include <sstream>
++#include <thread>
++#include <QKeyEvent>
++#include <std_srvs/Trigger.h>
+ 
+ namespace rviz
+ {
+@@ -84,6 +87,14 @@ void ContinuousGapSelectionTool::publishCursor(bool tool_active)
+ 
+ void ContinuousGapSelectionTool::timerCallback(const ros::WallTimerEvent&)
+ {
++  {
++    std::lock_guard<std::mutex> lock(snapMutex_);
++    if (!snapBusy_ && !snapStatus_.empty())
++    {
++      setStatus(QString::fromStdString(snapStatus_));
++      snapStatus_.clear();
++    }
++  }
+   if (isPublishing_)
+     publishCursor(true);
+ }
+@@ -151,3 +162,46 @@ int ContinuousGapSelectionTool::processMouseEvent(ViewportMouseEvent& event)
+ 
+ #include <pluginlib/class_list_macros.h>
+ PLUGINLIB_EXPORT_CLASS(rviz::ContinuousGapSelectionTool, rviz::Tool)
++
++
++namespace rviz {  // snapshot
++
++int ContinuousGapSelectionTool::processKeyEvent(QKeyEvent* event, rviz::RenderPanel* panel)
++{
++  if (event->key() == Qt::Key_P && !(event->modifiers() & (Qt::ControlModifier | Qt::AltModifier)))
++  {
++    {
++      std::lock_guard<std::mutex> lock(snapMutex_);
++      if (snapBusy_)
++        return 0;
++      snapBusy_ = true;
++    }
++    std::string topic = cursor_pub_.getTopic();  // <prefix>gap_selection_cursor
++    std::string service = topic.substr(0, topic.rfind('/') + 1) + "il_snapshot/save";
++    setStatus("Saving snapshot ...");
++    std::thread(&ContinuousGapSelectionTool::snapshotWorker, this, service).detach();
++    return 0;
++  }
++  return rviz::Tool::processKeyEvent(event, panel);
++}
++
++void ContinuousGapSelectionTool::snapshotWorker(std::string service)
++{
++  std::string msg;
++  if (!ros::service::waitForService(service, ros::Duration(0.5)))
++    msg = "Snapshot: no service " + service + " (is il_snapshot running?)";
++  else
++  {
++    std_srvs::Trigger srv;
++    if (ros::service::call(service, srv))
++      msg = (srv.response.success ? "Snapshot saved: " : "Snapshot NOT saved: ") + srv.response.message;
++    else
++      msg = "Snapshot: service call failed";
++  }
++  ROS_INFO_STREAM("[gap selection tool] " << msg);
++  std::lock_guard<std::mutex> lock(snapMutex_);
++  snapStatus_ = msg;
++  snapBusy_ = false;
++}
++
++}  // namespace rviz

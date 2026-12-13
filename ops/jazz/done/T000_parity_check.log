@@ -1,0 +1,12 @@
+The T000 parity check on jazz is done. Jazz matches silverbolt on everything that was fingerprinted except some local file edits. I could only compare against silverbolt, because the training setup wasn't available here.
+
+- **Repos:** there are 16, all on the same branches and commits as silverbolt. The planner parameters, scenarios, models and container image are identical too.
+- **Key settings:** `ped_vmax` is 0.25 as expected, and `projection_operator` is `true`.
+- **Modified files:** there are 13. I saved diffs for 12 and skipped the generated `task_generator_11311.yaml`.
+- **Only on jazz:** two RViz plugin edits and nine `dynamic_gap` changes, mostly the uncommitted snapshot tools.
+
+Two things need a person:
+1. **Eval plan mismatch:** the last stage of `hg_iwr_generalization.yaml` is `il_eval_sg7_35ped_shelves` on jazz but `il_eval_sg10_35ped_shelves` on silverbolt. Decide which is right before splitting that plan across both PCs.
+2. **NVIDIA driver mismatch on jazz:** `nvidia-smi` fails because the loaded kernel module (580.178.04) and the library (580.196) differ. This usually needs a reboot. The container uses CPU-only torch, so headless runs are probably fine, but RViz may be affected. I tested neither.
+
+The report is in `ops/jazz/done/T000_parity_check.md`, with the raw output in `ops/jazz/parity.txt` and the diffs in `ops/jazz/diffs/`.

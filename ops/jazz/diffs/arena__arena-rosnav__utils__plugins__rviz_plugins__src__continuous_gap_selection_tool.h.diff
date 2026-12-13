@@ -1,0 +1,34 @@
+diff --git a/utils/plugins/rviz_plugins/src/continuous_gap_selection_tool.h b/utils/plugins/rviz_plugins/src/continuous_gap_selection_tool.h
+index a4036d097..c230f572e 100644
+--- a/utils/plugins/rviz_plugins/src/continuous_gap_selection_tool.h
++++ b/utils/plugins/rviz_plugins/src/continuous_gap_selection_tool.h
+@@ -1,6 +1,9 @@
+ #ifndef CONTINUOUS_GAP_SELECTION_TOOL_H
+ #define CONTINUOUS_GAP_SELECTION_TOOL_H
+ #include <geometry_msgs/PointStamped.h>
++#include <mutex>
++#include <string>
++class QKeyEvent;
+ #ifndef Q_MOC_RUN
+ # include <QObject>
+ # include <QPointer>
+@@ -35,6 +38,8 @@ public:
+   virtual void onInitialize();
+   virtual void activate();
+   virtual void deactivate();
++  // 'p': save a snapshot (il_snapshot service) without leaving the tool
++  virtual int processKeyEvent(QKeyEvent* event, rviz::RenderPanel* panel);
+   virtual int processMouseEvent(ViewportMouseEvent& event);
+ 
+ private Q_SLOTS:
+@@ -49,6 +54,10 @@ private:
+   ros::NodeHandle nh_;
+   ros::Publisher cursor_pub_;
+   ros::Publisher trajpub_;
++  void snapshotWorker(std::string service);
++  std::mutex snapMutex_;
++  std::string snapStatus_;
++  bool snapBusy_ = false;
+   StringProperty* topic_prefix_property_;
+   bool isPublishing_;
+   QCursor std_cursor_;

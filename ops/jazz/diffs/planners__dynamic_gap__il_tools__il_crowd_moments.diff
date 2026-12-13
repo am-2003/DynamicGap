@@ -1,0 +1,654 @@
+diff --git a/il_tools/il_crowd_moments b/il_tools/il_crowd_moments
+new file mode 100755
+index 0000000..c1294c5
+--- /dev/null
++++ b/il_tools/il_crowd_moments
+@@ -0,0 +1,648 @@
++#!/usr/bin/env python3
++"""Find moments in recorded RViz videos where the robot is near or inside a crowd.
++
++Works on the screen recordings the evals make (top-down RViz view that
++follows the robot, rviz/arena.rviz colours): pedestrians are the solid grey
++discs (their fading trail is lighter grey), the robot is the black disc.
++No bags needed.
++
++Recorded sessions (bags + episodes.csv), e.g. the training collection
++sessions, so that no eval scenario leaks into training:
++  il_crowd_moments --sessions SESSION_DIR [...] [--out crowd_moments_train]
++Exact positions from the pedsim topic and odometry instead of pixels, the
++same measures and thresholds, plus how many pedestrians within 3 m are
++walking toward the robot (closing faster than --approach-speed). Each event
++gets its episode, seconds after that episode's reset and a ready
++`il_snapshot --bag ... --episode N --at S` command. Episodes whose scenario
++file matches --exclude-scenario (default: eval|heldout) are skipped. Needs
++ROS (rosbag); run it inside the container.
++
++  il_crowd_moments VIDEO_OR_DIR [...] [--out crowd_moments] [--fps 2]
++      [--near-n 4 --near-r 3.0] [--in-sectors 5 --in-r 2.5] [--frames] [--clips] [--json]
++
++Per video, every sampled frame gets: pedestrians within 1.5 / 2.5 / 3 / 4 m
++of the robot, the closest one, and how many of 8 directions around the robot
++have a pedestrian within --in-r. A frame is
++  in_crowd    when >= --in-sectors directions are occupied within --in-r m
++              and >= --in-n pedestrians are that close (the robot is surrounded);
++  near_crowd  when >= --near-n pedestrians are within --near-r m, or a group
++              of >= --group-n pedestrians (each within --group-link m of the
++              next) comes within --group-r m.
++Consecutive frames with the same label (gaps up to --merge-s) make one event,
++cut into pieces of at most --max-event-s (each with its own peak); events
++shorter than --min-s are dropped.
++
++Writes OUT/moments.csv (video, label, start_s, end_s, peak_s, peak counts,
++closest distance), OUT/frames.csv with --all-frames, and per event:
++  --frames  the peak frame with detections drawn (check these by eye first)
++  --clips   a clip from 2 s before to 2 s after the event
++  --json    pedestrian positions relative to the robot at the peak, with a
++            heading from each one's trail, for il_snapshot --from-video
++
++Scale: --px-per-m (default 85, arena.rviz's zoom) or measured from the
++robot disc (--robot-radius-m 0.225) with --auto-scale. Distances are only
++as right as the scale: check a frame or two when the zoom differs.
++Detection misses pedestrians mostly hidden under markers and finds nothing
++outside the view, so counts are lower bounds.
++"""
++
++import argparse
++import csv
++import glob
++import json
++import math
++import os
++import subprocess
++import sys
++
++import numpy as np
++
++try:
++    import cv2
++except ImportError:  # only the video mode needs it
++    cv2 = None
++
++sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
++
++VIDEO_EXT = (".mp4", ".mov", ".mkv", ".avi", ".webm")
++PED_GREY = (122, 133)   # current pedestrian disc (RViz draws it 128,128,128)
++TRAIL_GREY = (136, 235)  # its fading trail
++ROBOT_DARK = 45
++
++
++# ------------------------------------------------------------------ detection
++
++def grey_mask(img, lo, hi, tol=6):
++    im = img.astype(np.int16)
++    b, g, r = im[:, :, 0], im[:, :, 1], im[:, :, 2]
++    return ((np.abs(b - g) < tol) & (np.abs(g - r) < tol) & (g >= lo) & (g <= hi)).astype(np.uint8)
++
++
++def view_roi(img):
++    """(x0, y0, x1, y1) of the 3D view: the longest run of rows, and of columns, that are mostly
++    pure white (RViz's menu, toolbar and status bar are light grey, not white). Falls back to
++    the whole frame."""
++    h, w = img.shape[:2]
++    white = img.min(axis=2) >= 253
++
++    def longest_run(flags):
++        best, start = (0, 0), None
++        for i, f in enumerate(list(flags) + [False]):
++            if f and start is None:
++                start = i
++            elif not f and start is not None:
++                if i - start > best[1] - best[0]:
++                    best = (start, i)
++                start = None
++        return best
++
++    y0, y1 = longest_run(white.sum(axis=1) > 0.3 * w)
++    x0, x1 = longest_run(white[y0:y1].sum(axis=0) > 0.3 * max(1, y1 - y0))
++    if y1 - y0 < 0.3 * h or x1 - x0 < 0.3 * w:
++        return 0, 0, w, h
++    m = 4  # stay clear of the view's border
++    return x0 + m, y0 + m, x1 - m, y1 - m
++
++
++def detect_peds(img, roi, r_px):
++    """Pixel centres of pedestrian discs (current positions)."""
++    x0, y0, x1, y1 = roi
++    m = np.zeros(img.shape[:2], np.uint8)
++    m[y0:y1, x0:x1] = grey_mask(img[y0:y1, x0:x1], *PED_GREY)
++    m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
++    m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
++    d = cv2.distanceTransform(m, cv2.DIST_L2, 5)
++    k = int(1.3 * r_px) | 1
++    peak = (d == cv2.dilate(d, np.ones((k, k), np.uint8))) & (d >= 0.6 * r_px)
++    ys, xs = np.where(peak)
++    pts = []
++    for x, y in sorted(zip(xs, ys), key=lambda p: -d[p[1], p[0]]):
++        if all((x - a) ** 2 + (y - b) ** 2 > (1.2 * r_px) ** 2 for a, b in pts):
++            pts.append((float(x), float(y)))
++    # discs mostly hidden under markers: a blob of at least ~1/5 of a disc with no peak in it
++    n, lab, st, cen = cv2.connectedComponentsWithStats(m)
++    for i in range(1, n):
++        if st[i, cv2.CC_STAT_AREA] < 0.22 * math.pi * r_px * r_px:
++            continue
++        if any(lab[int(y), int(x)] == i for x, y in pts):
++            continue
++        pts.append((float(cen[i][0]), float(cen[i][1])))
++    return pts
++
++
++def detect_robot(img, roi, prior, r_px):
++    """(x, y, radius_px) of the black robot disc, the candidate nearest `prior`; None if not found."""
++    x0, y0, x1, y1 = roi
++    dark = np.zeros(img.shape[:2], np.uint8)
++    dark[y0:y1, x0:x1] = (img[y0:y1, x0:x1].max(axis=2) < ROBOT_DARK).astype(np.uint8)
++    n, lab, st, cen = cv2.connectedComponentsWithStats(cv2.morphologyEx(dark, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8)))
++    best = None
++    for i in range(1, n):
++        w, h, a = st[i, cv2.CC_STAT_WIDTH], st[i, cv2.CC_STAT_HEIGHT], st[i, cv2.CC_STAT_AREA]
++        if not (0.6 * r_px < w / 2 < 1.6 * r_px and 0.6 * r_px < h / 2 < 1.6 * r_px and 0.6 < w / max(h, 1) < 1.6):
++            continue
++        if a < 0.4 * math.pi * (w / 2) * (h / 2):
++            continue
++        c = (float(cen[i][0]), float(cen[i][1]))
++        dist = math.hypot(c[0] - prior[0], c[1] - prior[1])
++        if best is None or dist < best[0]:
++            best = (dist, c, (w + h) / 4.0)
++    return None if best is None else (best[1][0], best[1][1], best[2])
++
++
++def trail_heading(img, roi, p, r_px, others):
++    """Heading (rad, image x right / y up = map frame in a top-down view) from a pedestrian's
++    trail to its current disc; None when no trail (standing)."""
++    x0, y0, x1, y1 = roi
++    R = int(3.2 * r_px)
++    xa, xb = max(x0, int(p[0]) - R), min(x1, int(p[0]) + R)
++    ya, yb = max(y0, int(p[1]) - R), min(y1, int(p[1]) + R)
++    if xb <= xa or yb <= ya:
++        return None
++    m = grey_mask(img[ya:yb, xa:xb], *TRAIL_GREY).astype(bool)
++    yy, xx = np.mgrid[ya:yb, xa:xb]
++    keep = m & (np.hypot(xx - p[0], yy - p[1]) > 0.6 * r_px)
++    for q in others:  # ignore what lies closer to another pedestrian
++        keep &= np.hypot(xx - q[0], yy - q[1]) > np.hypot(xx - p[0], yy - p[1])
++    if keep.sum() < 0.3 * math.pi * r_px * r_px:
++        return None
++    tx, ty = xx[keep].mean(), yy[keep].mean()
++    dx, dy = p[0] - tx, -(p[1] - ty)  # image y points down
++    if math.hypot(dx, dy) < 0.3 * r_px:
++        return None
++    return math.atan2(dy, dx)
++
++
++# ------------------------------------------------------------------ crowd measures
++
++def groups(pts_m, link):
++    """Single-linkage groups (lists of indices) of points closer than `link`."""
++    n, seen, out = len(pts_m), set(), []
++    for i in range(n):
++        if i in seen:
++            continue
++        stack, g = [i], []
++        seen.add(i)
++        while stack:
++            k = stack.pop()
++            g.append(k)
++            for j in range(n):
++                if j not in seen and math.hypot(pts_m[k][0] - pts_m[j][0], pts_m[k][1] - pts_m[j][1]) < link:
++                    seen.add(j)
++                    stack.append(j)
++        out.append(g)
++    return out
++
++
++def frame_measures(rel, args):
++    """Crowd numbers for one frame; rel = pedestrian (dx, dy) in metres from the robot."""
++    d = [math.hypot(x, y) for x, y in rel]
++    sectors = {int(((math.atan2(y, x) + math.pi) / (2 * math.pi)) * 8) % 8
++               for (x, y), r in zip(rel, d) if r <= args.in_r}
++    big_group_dist = None
++    for g in groups(rel, args.group_link):
++        if len(g) >= args.group_n:
++            gd = min(d[i] for i in g)
++            big_group_dist = gd if big_group_dist is None else min(big_group_dist, gd)
++    m = {
++        "n_peds": len(rel),
++        "n_1m5": sum(r <= 1.5 for r in d),
++        "n_2m5": sum(r <= 2.5 for r in d),
++        "n_3m": sum(r <= 3.0 for r in d),
++        "n_4m": sum(r <= 4.0 for r in d),
++        "n_in_r": sum(r <= args.in_r for r in d),
++        "n_near_r": sum(r <= args.near_r for r in d),
++        "sectors": len(sectors),
++        "closest_m": round(min(d), 2) if d else None,
++        "group_dist_m": None if big_group_dist is None else round(big_group_dist, 2),
++    }
++    if m["sectors"] >= args.in_sectors and m["n_in_r"] >= args.in_n:
++        label = "in_crowd"
++    elif m["n_near_r"] >= args.near_n or (big_group_dist is not None and big_group_dist <= args.group_r):
++        label = "near_crowd"
++    else:
++        label = ""
++    m["label"] = label
++    # one number to pick the peak frame of an event
++    m["score"] = m["sectors"] * 2 + m["n_2m5"] * 1.5 + m["n_4m"] * 0.5
++    return m
++
++
++def runs(rows, keep, merge_s):
++    """Runs of rows where keep(row), joined across gaps up to merge_s."""
++    out, cur = [], None
++    for r in rows:
++        if not keep(r):
++            continue
++        if cur is not None and r["t"] - cur[-1]["t"] <= merge_s and r.get("episode") == cur[-1].get("episode"):
++            cur.append(r)
++        else:
++            if cur:
++                out.append(cur)
++            cur = [r]
++    if cur:
++        out.append(cur)
++    return out
++
++
++def split_long(run, max_s):
++    """A run longer than max_s cut into pieces of about max_s (in a dense scenario the robot
++    can be near a crowd for most of an episode; each piece gets its own peak)."""
++    if max_s <= 0 or run[-1]["t"] - run[0]["t"] <= max_s:
++        return [run]
++    pieces, cur = [], []
++    for r in run:
++        if cur and r["t"] - cur[0]["t"] >= max_s:
++            pieces.append(cur)
++            cur = []
++        cur.append(r)
++    if cur:
++        pieces.append(cur)
++    return pieces
++
++
++def events_from(rows, args):
++    """in_crowd events from in_crowd frames; near_crowd events from the other flagged frames.
++    Each event: start, end, peak (highest score) and the peak frame's numbers."""
++    events = []
++    for label, keep in (("in_crowd", lambda r: r["label"] == "in_crowd"),
++                        ("near_crowd", lambda r: r["label"] == "near_crowd")):
++        for run in runs(rows, keep, args.merge_s):
++            for piece in split_long(run, args.max_event_s):
++                dur = piece[-1]["t"] - piece[0]["t"] + 1.0 / args.fps
++                if dur < args.min_s:
++                    continue
++                peak = max(piece, key=lambda r: r["score"])
++                events.append({
++                    "label": label, "start_s": round(piece[0]["t"], 2), "end_s": round(piece[-1]["t"], 2),
++                    "duration_s": round(dur, 2), "peak_s": round(peak["t"], 2),
++                    "peak_n_1m5": peak["n_1m5"], "peak_n_2m5": peak["n_2m5"], "peak_n_3m": peak["n_3m"],
++                    "peak_sectors": peak["sectors"],
++                    "min_closest_m": min((r["closest_m"] for r in piece if r["closest_m"] is not None), default=None),
++                    "frames": len(piece), "robot_inferred_at_peak": peak.get("robot_inferred", False),
++                })
++                if "episode" in peak:
++                    events[-1].update({
++                        "episode": peak["episode"], "scenario_file": peak["scenario_file"],
++                        "start_at_s": round(piece[0]["at_s"], 2), "end_at_s": round(piece[-1]["at_s"], 2),
++                        "peak_at_s": round(peak["at_s"], 2), "peak_approaching_3m": peak["approaching_3m"],
++                        "max_approaching_3m": max(r["approaching_3m"] for r in piece)})
++    events.sort(key=lambda e: e["start_s"])
++    return events
++
++
++# ------------------------------------------------------------------ per video
++
++def read_frames(path, fps):
++    """(t, frame) at about `fps` frames per second."""
++    cap = cv2.VideoCapture(path)
++    if not cap.isOpened():
++        raise RuntimeError("cannot open " + path)
++    vfps = cap.get(cv2.CAP_PROP_FPS) or 10.0
++    step = max(1, int(round(vfps / fps)))
++    i = 0
++    while True:
++        ok = cap.grab()
++        if not ok:
++            break
++        if i % step == 0:
++            ok, frame = cap.retrieve()
++            if ok:
++                yield i / vfps, frame
++        i += 1
++    cap.release()
++
++
++def draw(frame, roi, robot, peds, ppm, args, m, t):
++    out = frame.copy()
++    rx, ry = robot
++    for r_m, col in ((args.in_r, (0, 0, 255)), (args.near_r, (0, 160, 255))):
++        cv2.circle(out, (int(rx), int(ry)), int(r_m * ppm), col, 1)
++    for p in peds:
++        cv2.circle(out, (int(p[0]), int(p[1])), int(args.ped_radius_m * ppm), (255, 0, 0), 2)
++    cv2.circle(out, (int(rx), int(ry)), 4, (0, 255, 0), -1)
++    txt = "t={:.1f}s {} | <=1.5m:{} <=2.5m:{} <=3m:{} sectors:{}/8 closest:{}m".format(
++        t, m["label"] or "-", m["n_1m5"], m["n_2m5"], m["n_3m"], m["sectors"], m["closest_m"])
++    cv2.rectangle(out, (roi[0], roi[1]), (roi[0] + 9 * len(txt), roi[1] + 24), (255, 255, 255), -1)
++    cv2.putText(out, txt, (roi[0] + 4, roi[1] + 17), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 0), 1, cv2.LINE_AA)
++    return out
++
++
++def scan_video(path, args, out_dir):
++    name = os.path.splitext(os.path.basename(path))[0]
++    roi, robot_prior, ppm = None, None, args.px_per_m
++    seen, radii = [], []  # (t, robot or None, pedestrian pixels)
++    for t, frame in read_frames(path, args.fps):
++        if not radii:  # until the robot is first seen (the first frames can be a loading screen)
++            roi = tuple(args.roi) if args.roi else view_roi(frame)
++            robot_prior = ((roi[0] + roi[2]) / 2.0, (roi[1] + roi[3]) / 2.0)
++        rob = detect_robot(frame, roi, robot_prior, args.robot_radius_m * ppm)
++        if rob is not None:
++            robot_prior = rob[:2]
++            radii.append(rob[2])
++            if args.auto_scale and len(radii) >= 5:
++                ppm = float(np.median(radii)) / args.robot_radius_m
++        seen.append((t, rob, detect_peds(frame, roi, args.ped_radius_m * ppm)))
++    # The view follows the robot, so where the robot disc is hidden (a pedestrian or a
++    # marker on top of it, e.g. during a contact) it is where it was in the nearest frame
++    # it was seen.
++    found = [(t, r) for t, r, _ in seen if r is not None]
++    rows = []
++    for t, rob, peds in seen:
++        if rob is None:
++            if not found:
++                rows.append({"t": round(t, 2), "robot_found": False, "robot_inferred": False, "label": "", "score": 0})
++                continue
++            rob = min(found, key=lambda f: abs(f[0] - t))[1]
++        rel = [((p[0] - rob[0]) / ppm, -(p[1] - rob[1]) / ppm) for p in peds]
++        m = frame_measures(rel, args)
++        m.update({"t": round(t, 2), "robot_found": rob is not None and any(f[0] == t for f in found),
++                  "robot_px": [round(rob[0]), round(rob[1])]})
++        m["robot_inferred"] = not m["robot_found"]
++        rows.append(m)
++    flagged = [r for r in rows if "robot_px" in r]
++    events = events_from(flagged, args)
++    for e in events:
++        e["video"] = path
++        e["px_per_m"] = round(ppm, 1)
++
++    if events and (args.frames or args.json):
++        peaks = {e["peak_s"]: e for e in events}
++        for t, frame in read_frames(path, args.fps):
++            tt = round(t, 2)
++            if tt not in peaks:
++                continue
++            e = peaks[tt]
++            row = next(r for r in rows if r["t"] == tt)
++            rx, ry = row["robot_px"]
++            peds = detect_peds(frame, roi, args.ped_radius_m * ppm)
++            stem = "{}_{}_{:06.1f}s".format(name, e["label"], tt)
++            if args.frames:
++                fp = os.path.join(out_dir, "frames", stem + ".png")
++                os.makedirs(os.path.dirname(fp), exist_ok=True)
++                cv2.imwrite(fp, draw(frame, roi, (rx, ry), peds, ppm, args, row, tt))
++                e["frame_png"] = fp
++            if args.json:
++                ped_list = []
++                for p in peds:
++                    others = [q for q in peds if q is not p]
++                    h = trail_heading(frame, roi, p, args.ped_radius_m * ppm, others)
++                    ped_list.append({"dx": round((p[0] - rx) / ppm, 3), "dy": round(-(p[1] - ry) / ppm, 3),
++                                     "heading": None if h is None else round(h, 3)})
++                jp = os.path.join(out_dir, "events", stem + ".json")
++                os.makedirs(os.path.dirname(jp), exist_ok=True)
++                with open(jp, "w") as f:
++                    json.dump(dict({k: v for k, v in e.items() if k != "frame_png"}, pedestrians=ped_list,
++                                   note="dx, dy in metres from the robot, map-frame axes (top-down view, "
++                                        "assumes the RViz view is not rotated); heading from the trail"),
++                              f, indent=2)
++                e["event_json"] = jp
++    if events and args.clips:
++        for e in events:
++            start = max(0.0, e["start_s"] - 2.0)
++            dur = e["end_s"] - start + 2.0
++            cp = os.path.join(out_dir, "clips", "{}_{}_{:06.1f}s.mp4".format(name, e["label"], e["peak_s"]))
++            os.makedirs(os.path.dirname(cp), exist_ok=True)
++            subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(start), "-i", path, "-t", str(dur),
++                            "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-an", cp], check=False)
++            e["clip"] = cp
++    return rows, events, ppm
++
++
++# ------------------------------------------------------------------ recorded sessions (bags)
++
++PED_TOPICS = ("/pedsim_simulator/pedsim_agents_data", "/pedsim_simulator/simulated_agents")
++
++
++def _yaw(q):
++    return math.atan2(2.0 * (q.w * q.z + q.x * q.y), 1.0 - 2.0 * (q.y * q.y + q.z * q.z))
++
++
++def _compose(a, b):
++    c, s = math.cos(a[2]), math.sin(a[2])
++    return (a[0] + c * b[0] - s * b[1], a[1] + s * b[0] + c * b[1], a[2] + b[2])
++
++
++def _apply(t, x, y):
++    c, s = math.cos(t[2]), math.sin(t[2])
++    return t[0] + c * x - s * y, t[1] + s * x + c * y
++
++
++def _rotate(t, x, y):
++    c, s = math.cos(t[2]), math.sin(t[2])
++    return c * x - s * y, s * x + c * y
++
++
++def scan_session(sdir, args):
++    """Per-sample rows for one recorded session, in the map frame."""
++    import re
++    import il_bags
++    resets = sorted((float(e["sim_time"]), int(e["episode"]), e.get("scenario_file") or "")
++                    for e in il_bags.load_episode_events(sdir) if e["event"] == "reset")
++    if not resets:
++        raise RuntimeError("no reset rows in episodes.csv")
++    skip_re = re.compile(args.exclude_scenario) if args.exclude_scenario else None
++    sample_topic = il_bags.sample_topic(sdir)
++    ns = sample_topic[:-len(il_bags.SAMPLE_TOPIC_SUFFIX)] if sample_topic else "/rto"
++    topics = ["/tf", "/tf_static", ns + "/odom"] + list(PED_TOPICS)
++    tfs, odom, ped_topic, last_t, rows, skipped = {}, None, None, -1e9, [], set()
++
++    def to_map(frame):
++        frame, acc = frame.lstrip("/"), (0.0, 0.0, 0.0)
++        for _ in range(10):
++            if frame == "map":
++                return acc
++            if frame not in tfs:
++                return None
++            parent, t = tfs[frame]
++            acc = _compose(t, acc)
++            frame = parent
++        return None
++
++    for topic, msg, t in il_bags.read_messages(sdir, topics):
++        ts = t.to_sec()
++        if topic in ("/tf", "/tf_static"):
++            for x in msg.transforms:
++                tr = x.transform
++                tfs[x.child_frame_id.lstrip("/")] = (x.header.frame_id.lstrip("/"),
++                                                    (tr.translation.x, tr.translation.y, _yaw(tr.rotation)))
++            continue
++        if topic.endswith("/odom"):
++            odom = msg
++            continue
++        ped_topic = ped_topic or topic
++        if topic != ped_topic or odom is None or ts - last_t < 1.0 / args.fps:
++            continue
++        k = max((i for i, r in enumerate(resets) if r[0] <= ts), default=None)
++        if k is None:
++            continue
++        r_t, ep, scen = resets[k]
++        at = ts - r_t
++        if at < args.skip_s:
++            continue
++        if skip_re and skip_re.search(scen):
++            skipped.add(scen)
++            continue
++        ot = to_map(odom.header.frame_id)
++        if ot is None:
++            continue
++        p = odom.pose.pose
++        rob = _compose(ot, (p.position.x, p.position.y, _yaw(p.orientation)))
++        rel, approaching = [], 0
++        for a in msg.agent_states:
++            ft = to_map(a.header.frame_id or msg.header.frame_id or "map")
++            if ft is None:
++                continue
++            x, y = _apply(ft, a.pose.position.x, a.pose.position.y)
++            vx, vy = _rotate(ft, a.twist.linear.x, a.twist.linear.y)
++            dx, dy = x - rob[0], y - rob[1]
++            d = math.hypot(dx, dy)
++            rel.append((dx, dy))
++            if 1e-6 < d <= 3.0 and (-(vx * dx + vy * dy) / d) > args.approach_speed:
++                approaching += 1
++        m = frame_measures(rel, args)
++        m.update({"t": round(ts, 2), "episode": ep, "scenario_file": scen, "at_s": round(at, 2),
++                  "approaching_3m": approaching})
++        if m["label"] == "" and approaching >= args.closing_n:
++            m["label"] = "near_crowd"  # a crowd closing in counts even before it is dense
++        rows.append(m)
++        last_t = ts
++    if skipped:
++        print("  skipped episodes in eval scenarios: " + ", ".join(sorted(skipped)), file=sys.stderr)
++    return rows
++
++
++def run_sessions(args):
++    sessions = []
++    for p in args.sessions:
++        if glob.glob(os.path.join(p, "*.bag")):
++            sessions.append(p)
++        else:
++            sessions += sorted(os.path.dirname(b) for b in glob.glob(os.path.join(p, "**", "session_0.bag"), recursive=True))
++    if not sessions:
++        sys.exit("no sessions (folders with *.bag) found")
++    os.makedirs(args.out, exist_ok=True)
++    cols = ["session", "episode", "scenario_file", "label", "start_at_s", "end_at_s", "peak_at_s", "start_s", "peak_s",
++            "duration_s", "peak_n_1m5", "peak_n_2m5", "peak_n_3m", "peak_sectors", "peak_approaching_3m",
++            "max_approaching_3m", "min_closest_m", "snapshot_cmd"]
++    out, all_rows = [], []
++    for sdir in sessions:
++        try:
++            rows = scan_session(sdir, args)
++        except Exception as e:
++            print("{}: skipped ({})".format(sdir, e), file=sys.stderr)
++            continue
++        events = events_from(rows, args)
++        for e in events:
++            e["session"] = os.path.abspath(sdir)
++            e["snapshot_cmd"] = "il_snapshot --bag {} --episode {} --at {}".format(e["session"], e["episode"], e["peak_at_s"])
++        print("{}: {} samples, {} in_crowd / {} near_crowd events".format(
++            os.path.basename(os.path.normpath(sdir)), len(rows),
++            sum(e["label"] == "in_crowd" for e in events), sum(e["label"] == "near_crowd" for e in events)))
++        out += events
++        all_rows += [dict(r, session=sdir) for r in rows]
++    with open(os.path.join(args.out, "moments.csv"), "w", newline="") as f:
++        w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
++        w.writeheader()
++        w.writerows(out)
++    if args.all_frames:
++        fcols = ["session", "episode", "scenario_file", "at_s", "t", "label", "n_peds", "n_1m5", "n_2m5", "n_3m",
++                 "n_4m", "sectors", "approaching_3m", "closest_m", "group_dist_m", "score"]
++        with open(os.path.join(args.out, "frames.csv"), "w", newline="") as f:
++            w = csv.DictWriter(f, fieldnames=fcols, extrasaction="ignore")
++            w.writeheader()
++            w.writerows(all_rows)
++    print("{} events -> {}".format(len(out), os.path.join(args.out, "moments.csv")))
++
++
++def main():
++    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
++    ap.add_argument("inputs", nargs="*", help="videos or folders of videos")
++    ap.add_argument("--sessions", nargs="+", help="recorded session folders (or folders of them) instead of videos")
++    ap.add_argument("--exclude-scenario", default="eval|heldout",
++                    help="sessions mode: skip episodes whose scenario file matches this regex ('' keeps all)")
++    ap.add_argument("--skip-s", type=float, default=1.5, help="sessions mode: ignore the first s after a reset")
++    ap.add_argument("--approach-speed", type=float, default=0.1,
++                    help="sessions mode: m/s a pedestrian must close in on the robot to count as approaching")
++    ap.add_argument("--closing-n", type=int, default=3,
++                    help="sessions mode: approaching pedestrians within 3 m that make a moment near_crowd")
++    ap.add_argument("--out", default="crowd_moments")
++    ap.add_argument("--fps", type=float, default=2.0, help="frames examined per second of video")
++    ap.add_argument("--px-per-m", type=float, default=85.0)
++    ap.add_argument("--auto-scale", action="store_true", help="measure the scale from the robot disc")
++    ap.add_argument("--robot-radius-m", type=float, default=0.225)
++    ap.add_argument("--ped-radius-m", type=float, default=0.22)
++    ap.add_argument("--roi", type=int, nargs=4, metavar=("X0", "Y0", "X1", "Y1"), help="view area in pixels")
++    ap.add_argument("--near-n", type=int, default=4)
++    ap.add_argument("--near-r", type=float, default=3.0)
++    ap.add_argument("--group-n", type=int, default=4)
++    ap.add_argument("--group-link", type=float, default=1.5)
++    ap.add_argument("--group-r", type=float, default=2.0)
++    ap.add_argument("--in-sectors", type=int, default=5)
++    ap.add_argument("--in-r", type=float, default=2.5)
++    ap.add_argument("--in-n", type=int, default=5)
++    ap.add_argument("--merge-s", type=float, default=1.0)
++    ap.add_argument("--min-s", type=float, default=1.0)
++    ap.add_argument("--max-event-s", type=float, default=8.0)
++    ap.add_argument("--frames", action="store_true", help="save each event's peak frame with detections")
++    ap.add_argument("--clips", action="store_true", help="cut a clip around each event (ffmpeg)")
++    ap.add_argument("--json", action="store_true", help="relative pedestrian positions at each peak")
++    ap.add_argument("--all-frames", action="store_true", help="also write every examined frame's numbers")
++    args = ap.parse_args()
++    if args.sessions:
++        if args.out == "crowd_moments":
++            args.out = "crowd_moments_sessions"
++        run_sessions(args)
++        return
++    if not args.inputs:
++        ap.error("give videos, or --sessions")
++    if cv2 is None:
++        sys.exit("the video mode needs OpenCV: pip install opencv-python-headless")
++
++    videos = []
++    for p in args.inputs:
++        if os.path.isdir(p):
++            videos += sorted(f for f in glob.glob(os.path.join(p, "**", "*"), recursive=True)
++                             if f.lower().endswith(VIDEO_EXT))
++        else:
++            videos.append(p)
++    if not videos:
++        sys.exit("no videos found")
++    os.makedirs(args.out, exist_ok=True)
++    cols = ["video", "label", "start_s", "end_s", "duration_s", "peak_s", "peak_n_1m5", "peak_n_2m5",
++            "peak_n_3m", "peak_sectors", "min_closest_m", "frames", "robot_inferred_at_peak", "px_per_m",
++            "frame_png", "event_json", "clip"]
++    all_events, all_rows = [], []
++    for v in videos:
++        try:
++            rows, events, ppm = scan_video(v, args, args.out)
++        except Exception as e:
++            print("{}: skipped ({})".format(v, e), file=sys.stderr)
++            continue
++        found = sum(r.get("robot_found", False) for r in rows)
++        print("{}: {} frames, robot seen in {} (position carried over in the rest), {} in_crowd / {} near_crowd events".format(
++            os.path.basename(v), len(rows), found,
++            sum(e["label"] == "in_crowd" for e in events), sum(e["label"] == "near_crowd" for e in events)))
++        if rows and found < 0.2 * len(rows):
++            print("  warning: robot not found in most frames; check --roi / --px-per-m", file=sys.stderr)
++        all_events += events
++        for r in rows:
++            all_rows.append(dict(r, video=v))
++    with open(os.path.join(args.out, "moments.csv"), "w", newline="") as f:
++        w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
++        w.writeheader()
++        for e in all_events:
++            w.writerow(e)
++    if args.all_frames:
++        fcols = ["video", "t", "robot_found", "robot_inferred", "label", "n_peds", "n_1m5", "n_2m5", "n_3m", "n_4m", "sectors",
++                 "closest_m", "group_dist_m", "score"]
++        with open(os.path.join(args.out, "frames.csv"), "w", newline="") as f:
++            w = csv.DictWriter(f, fieldnames=fcols, extrasaction="ignore")
++            w.writeheader()
++            for r in all_rows:
++                w.writerow(r)
++    print("{} events -> {}".format(len(all_events), os.path.join(args.out, "moments.csv")))
++
++
++if __name__ == "__main__":
++    main()

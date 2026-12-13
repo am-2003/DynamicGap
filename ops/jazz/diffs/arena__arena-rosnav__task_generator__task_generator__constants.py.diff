@@ -1,0 +1,13 @@
+diff --git a/task_generator/task_generator/constants.py b/task_generator/task_generator/constants.py
+index cdca7e3fe..c1328eb25 100644
+--- a/task_generator/task_generator/constants.py
++++ b/task_generator/task_generator/constants.py
+@@ -211,7 +211,7 @@ def lp(parameter: str, fallback: Any) -> Callable[[Optional[Any]], Any]:
+ 
+ 
+ class Pedsim:
+-    VMAX = lp("VMAX", 0.5)
++    VMAX = lp("VMAX", 0.25)
+     START_UP_MODE = lp("START_UP_MODE", "default")
+     WAIT_TIME = lp("WAIT_TIME", 0.0)
+     TRIGGER_ZONE_RADIUS = lp("TRIGGER_ZONE_RADIUS", 0.0)

@@ -1,0 +1,20 @@
+diff --git a/rviz/arena.rviz b/rviz/arena.rviz
+index e2338fb..3c4b021 100644
+--- a/rviz/arena.rviz
++++ b/rviz/arena.rviz
+@@ -799,6 +799,15 @@ Visualization Manager:
+         goal_arrow: true
+       Queue Size: 100
+       Value: true
++    - Class: rviz/InteractiveMarkers
++      Enable Transparency: true
++      Enabled: false
++      Name: Snapshot
++      Show Axes: false
++      Show Descriptions: true
++      Show Visual Aids: false
++      Update Topic: /rto/il_snapshot/update
++      Value: true
+   Enabled: true
+   Global Options:
+     Background Color: 48; 48; 48

@@ -1,0 +1,122 @@
+host=d261f35e5a11 ws=/root/arena_ws/src date=2026-12-13 15:01:19
+## repos (branch, commit, uncommitted changes)
+repo arena/arena-rosnav branch=imitation_learning commit=b9a337ace7
+  modified arena/arena-rosnav/arena_bringup/configs/task_generator_11311.yaml diff=88dce89c61
+  modified arena/arena-rosnav/task_generator/task_generator/constants.py diff=aeef371391
+  modified arena/arena-rosnav/utils/plugins/rviz_plugins/src/continuous_gap_selection_tool.cpp diff=f32eea4d7b
+  modified arena/arena-rosnav/utils/plugins/rviz_plugins/src/continuous_gap_selection_tool.h diff=73f64a42a9
+repo arena/evaluation branch=imitation_learning commit=039890086f
+repo arena/simulation-setup branch=imitation_learning commit=fc62229aea
+repo arena/utils/3rd-party-robot-packages branch=HEAD commit=8b60c11696
+repo arena/utils/actionlib branch=HEAD commit=6710219fbd
+repo arena/utils/flatland branch=HEAD commit=88ef913b93
+repo arena/utils/mod_rto_scan branch=HEAD commit=e45bd3f973
+repo arena/utils/move_base_flex branch=HEAD commit=c3613d87e3
+repo arena/utils/navigation branch=HEAD commit=cf6d1d2a7e
+repo arena/utils/pedsim_ros branch=global_path_custom_ped commit=8459005f38
+repo arena/utils/stable-baselines3 branch=HEAD commit=03cd2dfe9a
+repo arena/utils/unitree_ros branch=HEAD commit=8be8a62854
+repo extern/ford_msgs branch=HEAD commit=b01f3ff4a7
+repo extern/gazebo_ros_2Dmap_plugin branch=HEAD commit=0820610f46
+repo extern/jackal branch=HEAD commit=85e16bd7b3
+repo planners/dynamic_gap branch=dagger commit=3cdf8f189c
+  modified planners/dynamic_gap/docker/collect_with_snapshots.sh diff=5eb31657ed
+  modified planners/dynamic_gap/docker/patch_rviz_p_key.py diff=9ac6a9302b
+  modified planners/dynamic_gap/il_tools/eval_plans/hg_iwr_generalization.yaml diff=0d08893917
+  modified planners/dynamic_gap/il_tools/il_crowd_moments diff=ed6efddf76
+  modified planners/dynamic_gap/il_tools/il_snapshot diff=a7a60c8047
+  modified planners/dynamic_gap/il_tools/il_snapshot_lib.py diff=c919a68c06
+  modified planners/dynamic_gap/il_tools/il_snapshot_suite diff=a52254167c
+  modified planners/dynamic_gap/il_tools/test/test_il_snapshot.py diff=b1582c513f
+  modified planners/dynamic_gap/rviz/arena.rviz diff=f36a583978
+## key settings
+ped_vmax: VMAX = lp("VMAX", 0.25)
+dgap_local_planner_params.yaml md5=9d7dd27dec
+  dgap 3:    type: dynamic_gap/DynamicGapPlannerROS
+  dgap 11:  holonomic: true # rto drives with the HoloSecondOrder flatland plugin
+  dgap 12:  projection_operator: true
+  dgap 13:  egocircle_prop_cheat: false
+  dgap 14:  gap_feasibility_check: true
+  dgap 15:  perfect_gap_models: false
+  dgap 16:  future_scan_propagation: true
+  dgap 19:  man_ctrl: false
+  dgap 20:  ctrl_ahead_pose: 2
+  dgap 23:  xy_goal_tolerance: 0.25
+  dgap 24:  yaw_goal_tolerance: 6.28
+  dgap 25:  xy_waypoint_tolerance: 0.1
+  dgap 28:  assoc_thresh: 1.0 # 0.50
+  dgap 31:  rgc_angle: 1.0
+  dgap 35:  integrate_maxt: 5.0 # 5.0 # 7.5 # 
+  dgap 36:  integrate_stept: 0.5
+  dgap 37:  max_pose_to_scan_dist: 0.8
+  dgap 38:  Q: 1.0
+  dgap 39:  pen_exp_weight: 5.0
+  dgap 40:  inf_ratio: 1.0
+  dgap 41:  Q_f: 0.05 # for fmm: 4.0
+  dgap 44:  k_po_x: 1.0
+  dgap 45:  r_unity: 0.35
+  dgap 46:  r_zero: 1.0
+start_trials.launch md5=8388569204
+robot arena/simulation-setup/entities/robots/rto/configs/costmaps/costmap_common_params.yaml md5=605801e71e
+robot arena/simulation-setup/entities/robots/rto/configs/costmaps/global_costmap_params.yaml md5=d41d8cd98f
+robot arena/simulation-setup/entities/robots/rto/configs/costmaps/local_costmap_params.yaml md5=d41d8cd98f
+robot arena/simulation-setup/entities/robots/rto/configs/mbf/aio_local_planner_params.yaml md5=d41d8cd98f
+robot arena/simulation-setup/entities/robots/rto/configs/mbf/applr_local_planner_params.yaml md5=89fbd94b78
+robot arena/simulation-setup/entities/robots/rto/configs/mbf/cadrl_local_planner_params.yaml md5=d41d8cd98f
+robot arena/simulation-setup/entities/robots/rto/configs/mbf/dgap_local_planner_params.yaml md5=4d5ca656f1
+robot arena/simulation-setup/entities/robots/rto/configs/mbf/dragon_local_planner_params.yaml md5=8c965c4e23
+robot arena/simulation-setup/entities/robots/rto/configs/mbf/dwa_local_planner_params.yaml md5=69beca0a9d
+robot arena/simulation-setup/entities/robots/rto/configs/mbf/hateb_local_planner_params.yaml md5=902a0d0cc9
+robot arena/simulation-setup/entities/robots/rto/configs/mbf/lflh_params.yaml md5=ea16a6f1a5
+robot arena/simulation-setup/entities/robots/rto/configs/mbf/move_base_params.yaml md5=b4b60e23b0
+robot arena/simulation-setup/entities/robots/rto/configs/mbf/mpc_local_planner_params.yaml md5=bb9a87c4db
+robot arena/simulation-setup/entities/robots/rto/configs/mbf/pgap_local_planner_params.yaml md5=ac806bd85a
+robot arena/simulation-setup/entities/robots/rto/configs/mbf/plan_fsm_param.yaml md5=f00df5d56b
+robot arena/simulation-setup/entities/robots/rto/configs/mbf/rlca_local_planner_params.yaml md5=d41d8cd98f
+robot arena/simulation-setup/entities/robots/rto/configs/mbf/teb_local_planner_params.yaml md5=1f658d5771
+robot arena/simulation-setup/entities/robots/rto/configs/mbf/trail_local_planner_params.yaml md5=ea16a6f1a5
+robot arena/simulation-setup/entities/robots/rto/model_params.yaml md5=a8bcf0fdec
+robot arena/simulation-setup/entities/robots/rto/rto.model.yaml md5=4e74787f43
+robot arena/simulation-setup/entities/robots/rto/yaml/rto.yaml md5=4e74787f43
+robot arena/simulation-setup/entities/robots/rto_lab/configs/costmaps/costmap_common_params.yaml md5=0c7f5a2d62
+robot arena/simulation-setup/entities/robots/rto_lab/configs/costmaps/global_costmap_params.yaml md5=d41d8cd98f
+robot arena/simulation-setup/entities/robots/rto_lab/configs/costmaps/local_costmap_params.yaml md5=d41d8cd98f
+robot arena/simulation-setup/entities/robots/rto_lab/configs/mbf/dwa_local_planner_params.yaml md5=d64cf5b923
+robot arena/simulation-setup/entities/robots/rto_lab/configs/mbf/move_base_params.yaml md5=8b2cad1cb3
+robot arena/simulation-setup/entities/robots/rto_lab/configs/mbf/mpc_local_planner_params.yaml md5=08bbc49f41
+robot arena/simulation-setup/entities/robots/rto_lab/configs/mbf/plan_fsm_param.yaml md5=7d16d62aaf
+robot arena/simulation-setup/entities/robots/rto_lab/configs/mbf/teb_local_planner_params.yaml md5=d2fc74cd6f
+robot arena/simulation-setup/entities/robots/rto_lab/model_params.yaml md5=521d777a2b
+robot arena/simulation-setup/entities/robots/rto_lab/rto_lab.model.yaml md5=609fcf7621
+robot arena/simulation-setup/entities/robots/rto_lab/yaml/rto_lab.yaml md5=609fcf7621
+## eval suite and scenarios
+il_eval_heldout_v2.yaml md5=c501bf74e1
+scenario arena/simulation-setup/worlds/gru_learn/scenarios/0_50ped_middle_start_v3.json md5=72ca94e008
+scenario arena/simulation-setup/worlds/gru_learn/scenarios/0_50ped_middle_start_v7.json md5=d96a9791c7
+scenario arena/simulation-setup/worlds/gru_learn/scenarios/0_50ped_middle_start_v10.json md5=f074922b0e
+scenario arena/simulation-setup/worlds/gru_learn/scenarios/smartgap_scenario5.json md5=49f3da5ff0
+scenario arena/simulation-setup/worlds/gru_learn/scenarios/smartgap_scenario7.json md5=fbfe76212d
+scenario arena/simulation-setup/worlds/gru_learn/scenarios/smartgap_scenario11.json md5=fdd79328b2
+scenario arena/simulation-setup/worlds/gru_learn/scenarios/0_50ped_middle_start_v2.json md5=9130ec4356
+scenario arena/simulation-setup/worlds/gru_learn/scenarios/0_50ped_middle_start_v4.json md5=ef8b2e5fd6
+scenario arena/simulation-setup/worlds/gru_learn/scenarios/0_50ped_middle_start_v6.json md5=8f30074d33
+scenario arena/simulation-setup/worlds/gru_learn/scenarios/0_50ped_middle_start_v8.json md5=cc10ef6636
+scenario arena/simulation-setup/worlds/gru_learn/scenarios/smartgap_scenario1.json md5=fcacbc899c
+scenario arena/simulation-setup/worlds/map_empty/scenarios/smartgap_scenario1.json md5=ba1e29401b
+scenario arena/simulation-setup/worlds/map_empty_20_ped/scenarios/smartgap_scenario1.json md5=ba1e29401b
+scenario arena/simulation-setup/worlds/map_empty_modified/scenarios/smartgap_scenario1.json md5=ba1e29401b
+scenario arena/simulation-setup/worlds/map_empty_training_vel_gru/scenarios/smartgap_scenario1.json md5=ba1e29401b
+scenario arena/simulation-setup/worlds/gru_learn/scenarios/smartgap_scenario3.json md5=0f4d82ce82
+scenario arena/simulation-setup/worlds/gru_learn/scenarios/smartgap_scenario6.json md5=61f878e770
+scenario arena/simulation-setup/worlds/gru_learn/scenarios/smartgap_scenario8.json md5=69033940a3
+## models
+model aditya_ewan_r0_retrain_seed2 md5=36c34f14b1 files=4
+model aditya_ewan_hg_iwr_r14_seed0 md5=5f37989ee5 files=4
+## python / ros
+python Python 3.8.10  ros noetic  torch 1.12.1+cpu
+## host
+ghcr.io/ivaros/il-arena:latest 17336d383f83
+sha256:17336d383f83db46031107414acf296c0a987c599113f778bd66b84fa04a591e runc
+Failed to initialize NVML: Driver/library version mismatch
+NVML library version: 580.196
+no GPU
