@@ -1,0 +1,15 @@
+Done. T000 parity check complete — read-only, nothing on the machine changed.
+
+**Summary:**
+- **16 repos** fingerprinted. All on expected branches (arena-rosnav `imitation_learning`, dynamic_gap `dagger @ 3cdf8f189c`).
+- **2 modified files:** `task_generator_11312.yaml` (generated, ignored per task) and `constants.py` — the only real edit, diff saved to `ops/silverbolt/diffs/`. Its sole change is `Pedsim.VMAX` 0.5 → **0.25**, the expected local ped-speed edit.
+- **ped_vmax:** `VMAX = lp("VMAX", 0.25)` ✓
+- **projection_operator:** `true` ✓
+- Both models present; Python 3.8.10 / ROS noetic / torch 1.12.1+cpu.
+- Host: image `ghcr.io/ivaros/il-arena:latest`, runtime `runc`, RTX 5070 Ti present.
+
+**Flagged as odd (not fixed):**
+1. 13 of 14 probed eval scenario JSONs report `missing` (only `smartgap_scenario1.json` found) — should be compared against jazz before any eval run.
+2. GPU present on host but container is CPU-only (`runc` runtime, `torch cpu`) — likely intended, flagged in case training parity expects GPU.
+
+Outputs written: `ops/silverbolt/parity.txt`, the diff file, and the report at `ops/silverbolt/done/T000_parity_check.md`. I did not commit or push — `poll.sh` handles that.
