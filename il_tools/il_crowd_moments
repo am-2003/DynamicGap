@@ -277,7 +277,7 @@ def events_from(rows, args):
         for run in runs(rows, keep, args.merge_s):
             for piece in split_long(run, args.max_event_s):
                 dur = piece[-1]["t"] - piece[0]["t"] + 1.0 / args.fps
-                if dur < args.min_s:
+                if dur < (getattr(args, "contact_min_s", args.min_s) if label == "contact" else args.min_s):
                     continue
                 peak = max(piece, key=lambda r: r["score"])
                 events.append({
@@ -614,9 +614,11 @@ def main():
     ap.add_argument("--skip-s", type=float, default=1.5, help="sessions mode: ignore the first s after a reset")
     ap.add_argument("--approach-speed", type=float, default=0.1,
                     help="sessions mode: m/s a pedestrian must close in on the robot to count as approaching")
-    ap.add_argument("--contact-dist", type=float, default=0.5,
+    ap.add_argument("--contact-dist", type=float, default=0.55,
                     help="sessions mode: robot-pedestrian centre distance (m) that counts as a contact "
-                         "(robot radius 0.225 + pedestrian radius; the planner's own collision flag counts too)")
+                         "(robot radius 0.225 + pedestrian radius 0.3 = 0.525; 0.55 matched all STATUS_COLLIDING events in HG sessions)")
+    ap.add_argument("--contact-min-s", type=float, default=0.05,
+                    help="sessions mode: shortest contact kept (contacts are often < 1 s, so not --min-s)")
     ap.add_argument("--contact-lead-s", type=float, default=3.0,
                     help="sessions mode: snapshot this many seconds before a contact starts")
     ap.add_argument("--make-snapshots", metavar="DIR",
@@ -628,7 +630,8 @@ def main():
     ap.add_argument("--closing-n", type=int, default=3,
                     help="sessions mode: approaching pedestrians within 3 m that make a moment near_crowd")
     ap.add_argument("--out", default="crowd_moments")
-    ap.add_argument("--fps", type=float, default=2.0, help="frames examined per second of video")
+    ap.add_argument("--fps", type=float, default=None, dest="fps_given",
+                    help="samples per second (video default 2, sessions default 10)")
     ap.add_argument("--px-per-m", type=float, default=85.0)
     ap.add_argument("--auto-scale", action="store_true", help="measure the scale from the robot disc")
     ap.add_argument("--robot-radius-m", type=float, default=0.225)
@@ -650,7 +653,10 @@ def main():
     ap.add_argument("--json", action="store_true", help="relative pedestrian positions at each peak")
     ap.add_argument("--all-frames", action="store_true", help="also write every examined frame's numbers")
     args = ap.parse_args()
+    args.fps = args.fps_given if args.fps_given is not None else 2.0
     if args.sessions:
+        if args.fps_given is None:
+            args.fps = 10.0  # contacts are short: sample sessions at 10 Hz unless --fps is given
         if args.out == "crowd_moments":
             args.out = "crowd_moments_sessions"
         run_sessions(args)

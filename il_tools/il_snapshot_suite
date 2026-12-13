@@ -15,8 +15,11 @@ end at the goal (0 keeps the original goal; check by eye that the new goal is no
 obstacle). The suite <suites>/<name>.yaml has one stage per snapshot, --timeout s each, all on
 --map, so it runs as one session:
 
-  roslaunch arena_bringup start_trials.launch tm_modules:=benchmark benchmark_suite:=<name>.yaml ped_vmax:=0.25
-  (plain DynamicGap; add man_gap:=true to drive it yourself, or run a model with il_eval_model --suite <name>.yaml)
+  docker exec -d il_aditya bash -ic 'roslaunch arena_bringup start_trials.launch tm_modules:=benchmark \
+      benchmark_suite:=<name>.yaml ped_vmax:=0.25 > /root/il_data/<name>_launch.log 2>&1'
+  (detached: the benchmark relaunches itself, and a closed terminal kills the task generator's episode
+  timer; plain DynamicGap; add man_gap:=true to drive it yourself, or il_eval_model --suite <name>.yaml)
+  stop: docker exec il_aditya pkill -INT -f benchmark_resume:=true
 
 Scenario and suite folders are found from the existing files CS1_reopening.json and
 il_dataset_small_v1.yaml under /root/arena_ws/src (override with --scenarios-dir / --suites-dir).
@@ -134,8 +137,8 @@ def main():
     with open(suite_path, "w") as fh:
         fh.write(text)
     print("\nwrote {} ({} stages) and the scenarios to {}".format(suite_path, len(stages), scen_dir))
-    print("test: roslaunch arena_bringup start_trials.launch tm_modules:=benchmark "
-          "benchmark_suite:={}.yaml ped_vmax:=0.25".format(args.name))
+    print("test (on the host; detached): docker exec -d il_aditya bash -ic 'roslaunch arena_bringup start_trials.launch "
+          "tm_modules:=benchmark benchmark_suite:={0}.yaml ped_vmax:=0.25 > /root/il_data/{0}_launch.log 2>&1'".format(args.name))
 
 
 if __name__ == "__main__":
