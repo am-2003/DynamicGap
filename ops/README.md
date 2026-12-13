@@ -21,4 +21,6 @@ A task is done once its report exists; it never runs twice. To rerun, add a new 
 **Who writes what.** Tasks and `AGENT.md`: Aditya. Each PC writes only under
 `ops/<its name>/done/` and `ops/<its name>/heartbeat.md`, so pulls never conflict.
 
+**Watch the running task live:** `tail -f ~/ops_live_<pc>.log` (each command the agent runs and its output, as it happens).
+
 **Stop a PC's loop:** `touch ~/ops_dynamicgap/STOP` (it exits at the next cycle), or `pkill -f ops/poll.sh` / `tmux kill-session -t ops`.
