@@ -1,0 +1,7 @@
+T005 is done: `projection_operator` is now `false` on silverbolt, and the `git diff` in simulation-setup is identical to the training reference. Nothing was running beforehand, and I started nothing.
+
+- **Backup:** the original file is kept next to it as `dgap_local_planner_params.yaml.orig`, which now shows as untracked in simulation-setup.
+- **Takes effect at next launch:** the dgap launch file loads this config, and the rto robot's own config doesn't override the setting. I checked this by reading the code, not by running a sim.
+- **Earlier evals:** the file still had `true` until now. Evals already run on silverbolt, including the campaign that finished on 2026-12-09, most likely ran with the filter on, so don't mix them with new ones.
+
+The report is in `ops/silverbolt/done/T005_safety_filter_off.md`.
