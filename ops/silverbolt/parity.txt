@@ -1,4 +1,4 @@
-host=16deac3592d8 ws=/root/arena_ws/src date=2026-12-13 14:39:19
+host=16deac3592d8 ws=/root/arena_ws/src date=2026-12-13 14:52:35
 ## repos (branch, commit, uncommitted changes)
 repo arena/arena-rosnav branch=imitation_learning commit=b9a337ace7
   modified arena/arena-rosnav/arena_bringup/configs/task_generator_11312.yaml diff=91fe47e780
@@ -80,27 +80,31 @@ robot arena/simulation-setup/entities/robots/rto_lab/rto_lab.model.yaml md5=609f
 robot arena/simulation-setup/entities/robots/rto_lab/yaml/rto_lab.yaml md5=609fcf7621
 ## eval suite and scenarios
 il_eval_heldout_v2.yaml md5=c501bf74e1
-scenario 0_50ped_middle_start_v3.json md5=missing
-scenario 0_50ped_middle_start_v7.json md5=missing
-scenario 0_50ped_middle_start_v10.json md5=missing
-scenario smartgap_scenario5.json md5=missing
-scenario smartgap_scenario7.json md5=missing
-scenario smartgap_scenario11.json md5=missing
-scenario 0_50ped_middle_start_v2.json md5=missing
-scenario 0_50ped_middle_start_v4.json md5=missing
-scenario 0_50ped_middle_start_v6.json md5=missing
-scenario 0_50ped_middle_start_v8.json md5=missing
-scenario smartgap_scenario1.json md5=ba1e29401b
-scenario smartgap_scenario3.json md5=missing
-scenario smartgap_scenario6.json md5=missing
-scenario smartgap_scenario8.json md5=missing
+scenario arena/simulation-setup/worlds/gru_learn/scenarios/0_50ped_middle_start_v3.json md5=72ca94e008
+scenario arena/simulation-setup/worlds/gru_learn/scenarios/0_50ped_middle_start_v7.json md5=d96a9791c7
+scenario arena/simulation-setup/worlds/gru_learn/scenarios/0_50ped_middle_start_v10.json md5=f074922b0e
+scenario arena/simulation-setup/worlds/gru_learn/scenarios/smartgap_scenario5.json md5=49f3da5ff0
+scenario arena/simulation-setup/worlds/gru_learn/scenarios/smartgap_scenario7.json md5=fbfe76212d
+scenario arena/simulation-setup/worlds/gru_learn/scenarios/smartgap_scenario11.json md5=fdd79328b2
+scenario arena/simulation-setup/worlds/gru_learn/scenarios/0_50ped_middle_start_v2.json md5=9130ec4356
+scenario arena/simulation-setup/worlds/gru_learn/scenarios/0_50ped_middle_start_v4.json md5=ef8b2e5fd6
+scenario arena/simulation-setup/worlds/gru_learn/scenarios/0_50ped_middle_start_v6.json md5=8f30074d33
+scenario arena/simulation-setup/worlds/gru_learn/scenarios/0_50ped_middle_start_v8.json md5=cc10ef6636
+scenario arena/simulation-setup/worlds/gru_learn/scenarios/smartgap_scenario1.json md5=fcacbc899c
+scenario arena/simulation-setup/worlds/map_empty/scenarios/smartgap_scenario1.json md5=ba1e29401b
+scenario arena/simulation-setup/worlds/map_empty_20_ped/scenarios/smartgap_scenario1.json md5=ba1e29401b
+scenario arena/simulation-setup/worlds/map_empty_modified/scenarios/smartgap_scenario1.json md5=ba1e29401b
+scenario arena/simulation-setup/worlds/map_empty_training_vel_gru/scenarios/smartgap_scenario1.json md5=ba1e29401b
+scenario arena/simulation-setup/worlds/gru_learn/scenarios/smartgap_scenario3.json md5=0f4d82ce82
+scenario arena/simulation-setup/worlds/gru_learn/scenarios/smartgap_scenario6.json md5=61f878e770
+scenario arena/simulation-setup/worlds/gru_learn/scenarios/smartgap_scenario8.json md5=69033940a3
 ## models
 model aditya_ewan_r0_retrain_seed2 md5=36c34f14b1 files=4
 model aditya_ewan_hg_iwr_r14_seed0 md5=5f37989ee5 files=4
 ## python / ros
 python Python 3.8.10  ros noetic  torch 1.12.1+cpu
 ## host
-host_hostname=silverbolt date=2026-12-13 15:39:26
+host_hostname=silverbolt date=2026-12-13 15:52:40
 images_il-arena:
 ghcr.io/ivaros/il-arena:latest 17336d383f83
 inspect il_aditya (image runtime):

@@ -1,0 +1,14 @@
+Done. Summary:
+
+**T003 — parity check v2, read-only, status: done.**
+
+- Copied the fixed `parity_check.sh` into `~/il_share`, reran it in `il_aditya` (exit 0), and appended the `## host` section exactly as in T000. Nothing on the machine was changed.
+- Preserved T000's `parity.txt` at `ops/silverbolt/_discarded/parity_T000.txt` before the task's overwrite (never-overwrite rule).
+
+**Scenario lines:** all **14 found** now (T000 found only 1). All 14 resolve under a single folder, `arena/simulation-setup/worlds/gru_learn/scenarios/`. Additionally `smartgap_scenario1` exists in 4 other `map_empty*` world folders, all md5 `ba1e29401b`.
+
+**Changed vs T000:** only the scenario section — exactly the fixed-script effect; everything else (repos, settings, dgap params, robot yamls, suite md5, models, python/ros, host) is identical.
+
+**One flag:** `smartgap_scenario1` in `gru_learn` hashes `fcacbc899c` but the `map_empty*` copies hash `ba1e29401b` — the gru_learn copy differs in content, so the eval suite's target folder should be confirmed before any eval run.
+
+Report written to `ops/silverbolt/done/T003_parity_check_v2.md`.
