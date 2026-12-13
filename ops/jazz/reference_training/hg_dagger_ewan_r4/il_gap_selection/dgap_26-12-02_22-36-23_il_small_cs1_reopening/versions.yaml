@@ -1,0 +1,38 @@
+arena-rosnav:
+  branch: imitation_learning
+  commit: ba06050a85f0d74d4d121857b9952a8bf34b3620
+  dirty: true
+  packages:
+  - arena_bringup (enclosing repo)
+  - manual_gap_msgs
+  - rviz_plugins
+  - task_generator
+  path: /home/abdel/MGS_arena_has_issues/arena_ws/src/arena/arena-rosnav
+arena_bringup:
+  branch: main
+  commit: b0498853035ad5262712e8caab2252650640b180
+  dirty: true
+  packages:
+  - arena_bringup
+  path: /home/abdel/MGS_arena_has_issues/arena_ws/src/arena/arena-rosnav/arena_bringup
+dynamic_gap:
+  branch: dagger
+  commit: 11e0b711c23602d0f8e993754cb631957bd0a1ec
+  dirty: false
+  packages:
+  - dynamic_gap
+  path: /home/abdel/aditya_dagger_ws/src/dynamic_gap
+evaluation:
+  branch: imitation_learning
+  commit: 039890086f65acff15e0a9d130742647e040ab0e
+  dirty: false
+  packages:
+  - arena_evaluation
+  path: /home/abdel/MGS_arena_has_issues/arena_ws/src/arena/evaluation
+simulation-setup:
+  branch: imitation_learning
+  commit: fc62229aea30a7b5c5bb4b0977920b0f7331357c
+  dirty: true
+  packages:
+  - arena_simulation_setup
+  path: /home/abdel/MGS_arena_has_issues/arena_ws/src/arena/simulation-setup

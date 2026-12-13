@@ -1,0 +1,25 @@
+diff --git a/arena_bringup/configs/task_generator_11311.yaml b/arena_bringup/configs/task_generator_11311.yaml
+index 604c9600b..962fad99d 100644
+--- a/arena_bringup/configs/task_generator_11311.yaml
++++ b/arena_bringup/configs/task_generator_11311.yaml
+@@ -11,15 +11,16 @@ RANDOM:
+     min: 0
+     models:
+     - shelf
+-  seed: 843009320
++  seed: 1474734351
+   static:
+     max: 10
+     min: 5
+     models:
+     - shelf
+ SCENARIO:
+-  file: 0_50ped_middle_start_v4.json
++  file: 0_50ped_middle_start_v6.json
+ STAGED:
+   curriculum: default.yaml
+   index: 0
+-episodes: -1
+\ No newline at end of file
++episodes: -1
++timeout: 120

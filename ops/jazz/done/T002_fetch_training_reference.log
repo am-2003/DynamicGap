@@ -1,0 +1,15 @@
+T002 is done: `training_versions.tgz` is unpacked into `ops/jazz/reference_training/` (52 files, 20 sessions). The report is in `ops/jazz/done/T002_fetch_training_reference.md`. I changed nothing else on the machine except the downloaded archive and a small helper script in `/tmp`.
+
+**The training data mixes two setups:**
+
+| Sessions | `projection_operator` | Ped VMAX | How I know |
+|---|---|---|---|
+| 6 base sessions (Nov 11) | `true` | 0.5 | inferred: no edit to either setting was recorded |
+| 14 `hg_dagger_ewan` rounds (Dec 2–4) | `false` | 0.25 | read from the recorded diffs |
+
+- **Commits:** arena-rosnav, arena_bringup, evaluation and simulation-setup are at the same commits in all 20 sessions. Only `dynamic_gap` varies, across five commits. The per-session table is in the report.
+- **Missing diffs:** the archive has no diffs for the HG rounds. I read them from jazz's own copies of those sessions, whose `versions.yaml` and `params.yaml` files are identical to the archive's.
+
+**Needs a decision from Aditya:** which setup should the evals match? T005 turned the safety filter off on silverbolt to match training, which fits the HG rounds but apparently not the base sessions.
+
+The two PCs also differ now. Silverbolt is at `false` and 0.25, while jazz was at `true` and 0.25 in today's parity check, which matches neither group. Jazz should be set to the chosen values before it runs any evals.

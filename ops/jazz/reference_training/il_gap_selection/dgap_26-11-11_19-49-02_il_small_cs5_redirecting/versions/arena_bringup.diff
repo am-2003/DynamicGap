@@ -1,0 +1,3589 @@
+diff --git a/configs/benchmark/config.yaml b/configs/benchmark/config.yaml
+index d7b16f1..d7ad46d 100644
+--- a/configs/benchmark/config.yaml
++++ b/configs/benchmark/config.yaml
+@@ -1,8 +1,8 @@
+ suite:
+-  config: comprehensive_factory.yaml # CS6_interrupting.yaml 
++  config: comprehensive_empty.yaml # CS6_interrupting.yaml 
+ 
+ contest:
+-  config: dgap.yaml # basic.yaml
++  config: dgap.yaml # dgap.yaml 
+ 
+ general:
+   simulator: flatland
+\ No newline at end of file
+diff --git a/configs/benchmark/contests/basic.yaml b/configs/benchmark/contests/basic.yaml
+index b071a5e..0369d63 100644
+--- a/configs/benchmark/contests/basic.yaml
++++ b/configs/benchmark/contests/basic.yaml
+@@ -1,6 +1,6 @@
+ contestants:
+-  # - name: teb
+-  #   local_planner: teb
++  - name: teb
++    local_planner: teb
+ 
+   # - name: cohan
+   #   local_planner: cohan
+diff --git a/configs/benchmark/resume_11311.lock b/configs/benchmark/resume_11311.lock
+index 958fd33..2d96dc4 100644
+--- a/configs/benchmark/resume_11311.lock
++++ b/configs/benchmark/resume_11311.lock
+@@ -1 +1 @@
+-dgap_26-06-18_16-35-17 0 1 2
+\ No newline at end of file
++dgap_26-11-11_19-49-02 0 0 2 180.0
+\ No newline at end of file
+diff --git a/configs/benchmark/suites/50ped_daniel.yaml b/configs/benchmark/suites/50ped_daniel.yaml
+index cad52dc..95a79e2 100644
+--- a/configs/benchmark/suites/50ped_daniel.yaml
++++ b/configs/benchmark/suites/50ped_daniel.yaml
+@@ -1,15 +1,35 @@
+ stages:
+-  # - name: gru_learn_scenario_0
+-  #   episodes: 1
++#   # - name: gru_learn_scenario_0
++#   #   episodes: 1
++#   #   robot: rto
++#   #   map: gru_learn
++#   #   tm_robots: scenario
++#   #   tm_obstacles: scenario
++#   #   config:
++#   #     SCENARIO:
++#   #       file: .json
++
++#   # - name: gru_learn_scenario_1
++#   #   episodes: 1
++#   #   robot: rto
++#   #   map: gru_learn
++#   #   tm_robots: scenario
++#   #   tm_obstacles: scenario
++#   #   config:
++#   #     SCENARIO:
++#   #       file: 0_50ped_middle_start_v1.json
++
++  # - name: gru_learn_scenario_2
++  #   episodes: 0
+   #   robot: rto
+   #   map: gru_learn
+   #   tm_robots: scenario
+   #   tm_obstacles: scenario
+   #   config:
+   #     SCENARIO:
+-  #       file: .json
++  #       file: 0_50ped_middle_start_v2.json
+ 
+-  # - name: gru_learn_scenario_1
++  # - name: gru_learn_scenario_3
+   #   episodes: 1
+   #   robot: rto
+   #   map: gru_learn
+@@ -17,50 +37,30 @@ stages:
+   #   tm_obstacles: scenario
+   #   config:
+   #     SCENARIO:
+-  #       file: 0_50ped_middle_start_v1.json
++  #       file: 0_50ped_middle_start_v4.json
+ 
+-  - name: gru_learn_scenario_2
+-    episodes: 3
+-    robot: rto
+-    map: gru_learn
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 0_50ped_middle_start_v2.json
+-
+-  - name: gru_learn_scenario_3
+-    episodes: 3
+-    robot: rto
+-    map: gru_learn
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 0_50ped_middle_start_v4.json
+-
+-  - name: gru_learn_scenario_4
+-    episodes: 3
+-    robot: rto
+-    map: gru_learn
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 0_50ped_middle_start_v4.json
++  # - name: gru_learn_scenario_4
++  #   episodes: 1
++  #   robot: rto
++  #   map: gru_learn
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 0_50ped_middle_start_v4.json
+ 
+-  - name: gru_learn_scenario_5
+-    episodes: 3
+-    robot: rto
+-    map: gru_learn
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 0_50ped_middle_start_v5.json        
++  # - name: gru_learn_scenario_5
++  #   episodes: 1
++  #   robot: rto
++  #   map: gru_learn
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 0_50ped_middle_start_v5.json        
+ 
+   - name: gru_learn_scenario_6
+-    episodes: 3
++    episodes: 1
+     robot: rto
+     map: gru_learn
+     tm_robots: scenario
+@@ -69,55 +69,55 @@ stages:
+       SCENARIO:
+         file: 0_50ped_middle_start_v6.json
+ 
+-  - name: gru_learn_scenario_7
+-    episodes: 3
+-    robot: rto
+-    map: gru_learn
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 0_50ped_middle_start_v7.json
++  # - name: gru_learn_scenario_7
++  #   episodes: 1
++  #   robot: rto
++  #   map: gru_learn
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 0_50ped_middle_start_v7.json
+ 
+-  - name: gru_learn_scenario_8
+-    episodes: 3
+-    robot: rto
+-    map: gru_learn
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 0_50ped_middle_start_v8.json
++  # - name: gru_learn_scenario_8
++  #   episodes: 1
++  #   robot: rto
++  #   map: gru_learn
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 0_50ped_middle_start_v8.json
+ 
+-  - name: gru_learn_scenario_9
+-    episodes: 3
+-    robot: rto
+-    map: gru_learn
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 0_50ped_middle_start_v9.json
++  # - name: gru_learn_scenario_9
++  #   episodes: 1
++  #   robot: rto
++  #   map: gru_learn
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 0_50ped_middle_start_v9.json
+ 
+-  - name: gru_learn_scenario_10
+-    episodes: 3
+-    robot: rto
+-    map: gru_learn
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 0_50ped_middle_start_v10.json
++  # - name: gru_learn_scenario_10
++  #   episodes: 1
++  #   robot: rto
++  #   map: gru_learn
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 0_50ped_middle_start_v10.json
+ 
+-  - name: gru_learn_scenario_11
+-    episodes: 3
+-    robot: rto
+-    map: gru_learn
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 0_50ped_middle_start_v11.json            
++  # - name: gru_learn_scenario_11
++  #   episodes: 1
++  #   robot: rto
++  #   map: gru_learn
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 0_50ped_middle_start_v11.json            
+ 
+   # - name: gru_learn_scenario_12
+   #   episodes: 1
+@@ -240,7 +240,7 @@ stages:
+   #       file: 23.json
+ 
+   # - name: gru_learn_scenario_24
+-  #   episodes: 1
++  #   episodes: 2
+   #   robot: rto
+   #   map: gru_learn
+   #   tm_robots: scenario
+@@ -249,14 +249,14 @@ stages:
+   #     SCENARIO:
+   #       file: 24.json            
+ 
+-  # - name: gru_learn_scenario_25 # 0101 ignore this #1209 commented out, already commeted out on p53 like 10 days ago, tha'ts where I ran empty tests anway 
+-  #   episodes: 1
+-  #   robot: rto
+-  #   map: gru_learn
+-  #   tm_robots: scenario
+-  #   tm_obstacles: scenario
+-  #   config:
+-  #     SCENARIO:
+-  #       file: 24.json    
++#   # - name: gru_learn_scenario_25 # 0101 ignore this #1209 commented out, already commeted out on p53 like 10 days ago, tha'ts where I ran empty tests anway 
++#   #   episodes: 1
++#   #   robot: rto
++#   #   map: gru_learn
++#   #   tm_robots: scenario
++#   #   tm_obstacles: scenario
++#   #   config:
++#   #     SCENARIO:
++#   #       file: 24.json    
+ 
+  
+\ No newline at end of file
+diff --git a/configs/benchmark/suites/CS3_approaching.yaml b/configs/benchmark/suites/CS3_approaching.yaml
+index 18b3d77..997ba6b 100644
+--- a/configs/benchmark/suites/CS3_approaching.yaml
++++ b/configs/benchmark/suites/CS3_approaching.yaml
+@@ -1,6 +1,6 @@
+ stages:
+   - name: CS3_approaching
+-    episodes: 1
++    episodes: 1000
+     robot: rto
+     map: map_empty
+     tm_robots: scenario
+diff --git a/configs/benchmark/suites/arena_hospital_large.yaml b/configs/benchmark/suites/arena_hospital_large.yaml
+index 4bd4d1a..4cc9885 100644
+--- a/configs/benchmark/suites/arena_hospital_large.yaml
++++ b/configs/benchmark/suites/arena_hospital_large.yaml
+@@ -10,242 +10,242 @@ stages:
+       SCENARIO:
+         file: 0.json
+ 
+-  - name: arena_hospital_large_scenario_1
+-    episodes: 1
+-    robot: rto
+-    map: arena_hospital_large
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 1.json
+-
+-  - name: arena_hospital_large_scenario_2
+-    episodes: 1
+-    robot: rto
+-    map: arena_hospital_large
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 2.json
+-
+-  - name: arena_hospital_large_scenario_3
+-    episodes: 1
+-    robot: rto
+-    map: arena_hospital_large
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 3.json
+-
+-  - name: arena_hospital_large_scenario_4
+-    episodes: 1
+-    robot: rto
+-    map: arena_hospital_large
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 4.json
+-
+-  - name: arena_hospital_large_scenario_5
+-    episodes: 1
+-    robot: rto
+-    map: arena_hospital_large
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 5.json         
+-
+-  - name: arena_hospital_large_scenario_6
+-    episodes: 1
+-    robot: rto
+-    map: arena_hospital_large
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 6.json
+-
+-  - name: arena_hospital_large_scenario_7
+-    episodes: 1
+-    robot: rto
+-    map: arena_hospital_large
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 7.json
+-
+-  - name: arena_hospital_large_scenario_8
+-    episodes: 1
+-    robot: rto
+-    map: arena_hospital_large
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 8.json
+-
+-  - name: arena_hospital_large_scenario_9
+-    episodes: 1
+-    robot: rto
+-    map: arena_hospital_large
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 9.json
+-
+-  - name: arena_hospital_large_scenario_10
+-    episodes: 1
+-    robot: rto
+-    map: arena_hospital_large
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 10.json
+-
+-  - name: arena_hospital_large_scenario_11
+-    episodes: 1
+-    robot: rto
+-    map: arena_hospital_large
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 11.json            
+-
+-  - name: arena_hospital_large_scenario_12
+-    episodes: 1
+-    robot: rto
+-    map: arena_hospital_large
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 12.json            
+-
+-  - name: arena_hospital_large_scenario_13
+-    episodes: 1
+-    robot: rto
+-    map: arena_hospital_large
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 13.json
+-
+-  - name: arena_hospital_large_scenario_14
+-    episodes: 1
+-    robot: rto
+-    map: arena_hospital_large
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 14.json
+-
+-  - name: arena_hospital_large_scenario_15
+-    episodes: 1
+-    robot: rto
+-    map: arena_hospital_large
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 15.json
+-
+-  - name: arena_hospital_large_scenario_16
+-    episodes: 1
+-    robot: rto
+-    map: arena_hospital_large
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 16.json
+-
+-  - name: arena_hospital_large_scenario_17
+-    episodes: 1
+-    robot: rto
+-    map: arena_hospital_large
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 17.json
+-
+-  - name: arena_hospital_large_scenario_18
+-    episodes: 1
+-    robot: rto
+-    map: arena_hospital_large
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 18.json         
+-
+-  - name: arena_hospital_large_scenario_19
+-    episodes: 1
+-    robot: rto
+-    map: arena_hospital_large
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 19.json
+-
+-  - name: arena_hospital_large_scenario_20
+-    episodes: 1
+-    robot: rto
+-    map: arena_hospital_large
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 20.json
+-
+-  - name: arena_hospital_large_scenario_21
+-    episodes: 1
+-    robot: rto
+-    map: arena_hospital_large
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 21.json
+-
+-  - name: arena_hospital_large_scenario_22
+-    episodes: 1
+-    robot: rto
+-    map: arena_hospital_large
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 22.json
+-
+-  - name: arena_hospital_large_scenario_23
+-    episodes: 1
+-    robot: rto
+-    map: arena_hospital_large
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 23.json
+-
+-  - name: arena_hospital_large_scenario_24
+-    episodes: 1
+-    robot: rto
+-    map: arena_hospital_large
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 24.json            
+\ No newline at end of file
++  # - name: arena_hospital_large_scenario_1
++  #   episodes: 1
++  #   robot: rto
++  #   map: arena_hospital_large
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 1.json
++
++  # - name: arena_hospital_large_scenario_2
++  #   episodes: 1
++  #   robot: rto
++  #   map: arena_hospital_large
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 2.json
++
++  # - name: arena_hospital_large_scenario_3
++  #   episodes: 1
++  #   robot: rto
++  #   map: arena_hospital_large
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 3.json
++
++  # - name: arena_hospital_large_scenario_4
++  #   episodes: 1
++  #   robot: rto
++  #   map: arena_hospital_large
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 4.json
++
++  # - name: arena_hospital_large_scenario_5
++  #   episodes: 1
++  #   robot: rto
++  #   map: arena_hospital_large
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 5.json         
++
++  # - name: arena_hospital_large_scenario_6
++  #   episodes: 1
++  #   robot: rto
++  #   map: arena_hospital_large
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 6.json
++
++  # - name: arena_hospital_large_scenario_7
++  #   episodes: 1
++  #   robot: rto
++  #   map: arena_hospital_large
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 7.json
++
++  # - name: arena_hospital_large_scenario_8
++  #   episodes: 1
++  #   robot: rto
++  #   map: arena_hospital_large
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 8.json
++
++  # - name: arena_hospital_large_scenario_9
++  #   episodes: 1
++  #   robot: rto
++  #   map: arena_hospital_large
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 9.json
++
++  # - name: arena_hospital_large_scenario_10
++  #   episodes: 1
++  #   robot: rto
++  #   map: arena_hospital_large
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 10.json
++
++  # - name: arena_hospital_large_scenario_11
++  #   episodes: 1
++  #   robot: rto
++  #   map: arena_hospital_large
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 11.json            
++
++  # - name: arena_hospital_large_scenario_12
++  #   episodes: 1
++  #   robot: rto
++  #   map: arena_hospital_large
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 12.json            
++
++  # - name: arena_hospital_large_scenario_13
++  #   episodes: 1
++  #   robot: rto
++  #   map: arena_hospital_large
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 13.json
++
++  # - name: arena_hospital_large_scenario_14
++  #   episodes: 1
++  #   robot: rto
++  #   map: arena_hospital_large
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 14.json
++
++  # - name: arena_hospital_large_scenario_15
++  #   episodes: 1
++  #   robot: rto
++  #   map: arena_hospital_large
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 15.json
++
++  # - name: arena_hospital_large_scenario_16
++  #   episodes: 1
++  #   robot: rto
++  #   map: arena_hospital_large
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 16.json
++
++  # - name: arena_hospital_large_scenario_17
++  #   episodes: 1
++  #   robot: rto
++  #   map: arena_hospital_large
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 17.json
++
++  # - name: arena_hospital_large_scenario_18
++  #   episodes: 1
++  #   robot: rto
++  #   map: arena_hospital_large
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 18.json         
++
++  # - name: arena_hospital_large_scenario_19
++  #   episodes: 1
++  #   robot: rto
++  #   map: arena_hospital_large
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 19.json
++
++  # - name: arena_hospital_large_scenario_20
++  #   episodes: 1
++  #   robot: rto
++  #   map: arena_hospital_large
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 20.json
++
++  # - name: arena_hospital_large_scenario_21
++  #   episodes: 1
++  #   robot: rto
++  #   map: arena_hospital_large
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 21.json
++
++  # - name: arena_hospital_large_scenario_22
++  #   episodes: 1
++  #   robot: rto
++  #   map: arena_hospital_large
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 22.json
++
++  # - name: arena_hospital_large_scenario_23
++  #   episodes: 1
++  #   robot: rto
++  #   map: arena_hospital_large
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 23.json
++
++  # - name: arena_hospital_large_scenario_24
++  #   episodes: 1
++  #   robot: rto
++  #   map: arena_hospital_large
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 24.json            
+\ No newline at end of file
+diff --git a/configs/benchmark/suites/comprehensive.yaml b/configs/benchmark/suites/comprehensive.yaml
+index 2d46175..8bfc567 100644
+--- a/configs/benchmark/suites/comprehensive.yaml
++++ b/configs/benchmark/suites/comprehensive.yaml
+@@ -1,523 +1,523 @@
+ stages:
+-  - name: empty_scenario_0
+-    episodes: 1
+-    robot: rto
+-    map: map_empty
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 0.json
+-
+-  - name: empty_scenario_1
+-    episodes: 1
+-    robot: rto
+-    map: map_empty
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 1.json
+-
+-  - name: empty_scenario_2
+-    episodes: 1
+-    robot: rto
+-    map: map_empty
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 2.json
+-
+-  - name: empty_scenario_3
+-    episodes: 1
+-    robot: rto
+-    map: map_empty
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 3.json
+-
+-  - name: empty_scenario_4
+-    episodes: 1
+-    robot: rto
+-    map: map_empty
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 4.json
+-
+-  - name: empty_scenario_5
+-    episodes: 1
+-    robot: rto
+-    map: map_empty
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 5.json         
+-
+-  - name: empty_scenario_6
+-    episodes: 1
+-    robot: rto
+-    map: map_empty
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 6.json
+-
+-  - name: empty_scenario_7
+-    episodes: 1
+-    robot: rto
+-    map: map_empty
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 7.json
+-
+-  - name: empty_scenario_8
+-    episodes: 1
+-    robot: rto
+-    map: map_empty
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 8.json
+-
+-  - name: empty_scenario_9
+-    episodes: 1
+-    robot: rto
+-    map: map_empty
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 9.json
+-
+-  - name: empty_scenario_10
+-    episodes: 1
+-    robot: rto
+-    map: map_empty
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 10.json
+-
+-  - name: empty_scenario_11
+-    episodes: 1
+-    robot: rto
+-    map: map_empty
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 11.json            
+-
+-  - name: empty_scenario_12
+-    episodes: 1
+-    robot: rto
+-    map: map_empty
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 12.json            
+-
+-  - name: empty_scenario_13
+-    episodes: 1
+-    robot: rto
+-    map: map_empty
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 13.json
+-
+-  - name: empty_scenario_14
+-    episodes: 1
+-    robot: rto
+-    map: map_empty
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 14.json
+-
+-  - name: empty_scenario_15
+-    episodes: 1
+-    robot: rto
+-    map: map_empty
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 15.json
+-
+-  - name: empty_scenario_16
+-    episodes: 1
+-    robot: rto
+-    map: map_empty
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 16.json
+-
+-  - name: empty_scenario_17
+-    episodes: 1
+-    robot: rto
+-    map: map_empty
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 17.json
+-
+-  - name: empty_scenario_18
+-    episodes: 1
+-    robot: rto
+-    map: map_empty
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 18.json         
+-
+-  - name: empty_scenario_19
+-    episodes: 1
+-    robot: rto
+-    map: map_empty
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 19.json
+-
+-  - name: empty_scenario_20
+-    episodes: 1
+-    robot: rto
+-    map: map_empty
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 20.json
+-
+-  - name: empty_scenario_21
+-    episodes: 1
+-    robot: rto
+-    map: map_empty
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 21.json
+-
+-  - name: empty_scenario_22
+-    episodes: 1
+-    robot: rto
+-    map: map_empty
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 22.json
+-
+-  - name: empty_scenario_23
+-    episodes: 1
+-    robot: rto
+-    map: map_empty
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 23.json
+-
+-  - name: empty_scenario_24
+-    episodes: 1
+-    robot: rto
+-    map: map_empty
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 24.json            
+-
+-  - name: empty_scenario_25
+-    episodes: 1
+-    robot: rto
+-    map: map_empty
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 24.json    
+-
+-  - name: factory_scenario_0
+-    episodes: 1
+-    robot: rto
+-    map: factory
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 0.json
+-
+-  - name: factory_scenario_1
+-    episodes: 1
+-    robot: rto
+-    map: factory
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 1.json
+-
+-  - name: factory_scenario_2
+-    episodes: 1
+-    robot: rto
+-    map: factory
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 2.json
+-
+-  - name: factory_scenario_3
+-    episodes: 1
+-    robot: rto
+-    map: factory
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 3.json
+-
+-  - name: factory_scenario_4
+-    episodes: 1
+-    robot: rto
+-    map: factory
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 4.json
+-
+-  - name: factory_scenario_5
+-    episodes: 1
+-    robot: rto
+-    map: factory
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 5.json         
+-
+-  - name: factory_scenario_6
+-    episodes: 1
+-    robot: rto
+-    map: factory
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 6.json
+-
+-  - name: factory_scenario_7
+-    episodes: 1
+-    robot: rto
+-    map: factory
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 7.json
+-
+-  - name: factory_scenario_8
+-    episodes: 1
+-    robot: rto
+-    map: factory
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 8.json
+-
+-  - name: factory_scenario_9
+-    episodes: 1
+-    robot: rto
+-    map: factory
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 9.json
+-
+-  - name: factory_scenario_10
+-    episodes: 1
+-    robot: rto
+-    map: factory
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 10.json
+-
+-  - name: factory_scenario_11
+-    episodes: 1
+-    robot: rto
+-    map: factory
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 11.json            
+-
+-  - name: factory_scenario_12
+-    episodes: 1
+-    robot: rto
+-    map: factory
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 12.json            
+-
+-  - name: factory_scenario_13
+-    episodes: 1
+-    robot: rto
+-    map: factory
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 13.json
+-
+-  - name: factory_scenario_14
+-    episodes: 1
+-    robot: rto
+-    map: factory
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 14.json
+-
+-  - name: factory_scenario_15
+-    episodes: 1
+-    robot: rto
+-    map: factory
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 15.json
+-
+-  - name: factory_scenario_16
+-    episodes: 1
+-    robot: rto
+-    map: factory
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 16.json
+-
+-  - name: factory_scenario_17
+-    episodes: 1
+-    robot: rto
+-    map: factory
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 17.json
+-
+-  - name: factory_scenario_18
+-    episodes: 1
+-    robot: rto
+-    map: factory
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 18.json         
+-
+-  - name: factory_scenario_19
+-    episodes: 1
+-    robot: rto
+-    map: factory
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 19.json
+-
+-  - name: factory_scenario_20
+-    episodes: 1
+-    robot: rto
+-    map: factory
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 20.json
+-
+-  - name: factory_scenario_21
+-    episodes: 1
+-    robot: rto
+-    map: factory
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 21.json
+-
+-  - name: factory_scenario_22
+-    episodes: 1
+-    robot: rto
+-    map: factory
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 22.json
+-
+-  - name: factory_scenario_23
+-    episodes: 1
+-    robot: rto
+-    map: factory
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 23.json
+-
+-  - name: factory_scenario_24
+-    episodes: 1
+-    robot: rto
+-    map: factory
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 24.json            
+-
+-  - name: factory_scenario_25
+-    episodes: 1
+-    robot: rto
+-    map: factory
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 24.json       
++  # - name: empty_scenario_0
++  #   episodes: 1
++  #   robot: rto
++  #   map: map_empty
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 0.json
++
++  # - name: empty_scenario_1
++  #   episodes: 1
++  #   robot: rto
++  #   map: map_empty
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 1.json
++
++  # - name: empty_scenario_2
++  #   episodes: 1
++  #   robot: rto
++  #   map: map_empty
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 2.json
++
++  # - name: empty_scenario_3
++  #   episodes: 1
++  #   robot: rto
++  #   map: map_empty
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 3.json
++
++  # - name: empty_scenario_4
++  #   episodes: 1
++  #   robot: rto
++  #   map: map_empty
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 4.json
++
++  # - name: empty_scenario_5
++  #   episodes: 1
++  #   robot: rto
++  #   map: map_empty
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 5.json         
++
++  # - name: empty_scenario_6
++  #   episodes: 1
++  #   robot: rto
++  #   map: map_empty
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 6.json
++
++  # - name: empty_scenario_7
++  #   episodes: 1
++  #   robot: rto
++  #   map: map_empty
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 7.json
++
++  # - name: empty_scenario_8
++  #   episodes: 1
++  #   robot: rto
++  #   map: map_empty
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 8.json
++
++  # - name: empty_scenario_9
++  #   episodes: 1
++  #   robot: rto
++  #   map: map_empty
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 9.json
++
++  # - name: empty_scenario_10
++  #   episodes: 1
++  #   robot: rto
++  #   map: map_empty
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 10.json
++
++  # - name: empty_scenario_11
++  #   episodes: 1
++  #   robot: rto
++  #   map: map_empty
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 11.json            
++
++  # - name: empty_scenario_12
++  #   episodes: 1
++  #   robot: rto
++  #   map: map_empty
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 12.json            
++
++  # - name: empty_scenario_13
++  #   episodes: 1
++  #   robot: rto
++  #   map: map_empty
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 13.json
++
++  # - name: empty_scenario_14
++  #   episodes: 1
++  #   robot: rto
++  #   map: map_empty
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 14.json
++
++  # - name: empty_scenario_15
++  #   episodes: 1
++  #   robot: rto
++  #   map: map_empty
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 15.json
++
++  # - name: empty_scenario_16
++  #   episodes: 1
++  #   robot: rto
++  #   map: map_empty
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 16.json
++
++  # - name: empty_scenario_17
++  #   episodes: 1
++  #   robot: rto
++  #   map: map_empty
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 17.json
++
++  # - name: empty_scenario_18
++  #   episodes: 1
++  #   robot: rto
++  #   map: map_empty
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 18.json         
++
++  # - name: empty_scenario_19
++  #   episodes: 1
++  #   robot: rto
++  #   map: map_empty
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 19.json
++
++  # - name: empty_scenario_20
++  #   episodes: 1
++  #   robot: rto
++  #   map: map_empty
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 20.json
++
++  # - name: empty_scenario_21
++  #   episodes: 1
++  #   robot: rto
++  #   map: map_empty
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 21.json
++
++  # - name: empty_scenario_22
++  #   episodes: 1
++  #   robot: rto
++  #   map: map_empty
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 22.json
++
++  # - name: empty_scenario_23
++  #   episodes: 1
++  #   robot: rto
++  #   map: map_empty
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 23.json
++
++  # - name: empty_scenario_24
++  #   episodes: 1
++  #   robot: rto
++  #   map: map_empty
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 24.json            
++
++  # - name: empty_scenario_25
++  #   episodes: 1
++  #   robot: rto
++  #   map: map_empty
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 24.json    
++
++  # - name: factory_scenario_0
++  #   episodes: 1
++  #   robot: rto
++  #   map: factory
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 0.json
++
++  # - name: factory_scenario_1
++  #   episodes: 1
++  #   robot: rto
++  #   map: factory
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 1.json
++
++  # - name: factory_scenario_2
++  #   episodes: 1
++  #   robot: rto
++  #   map: factory
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 2.json
++
++  # - name: factory_scenario_3
++  #   episodes: 1
++  #   robot: rto
++  #   map: factory
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 3.json
++
++  # - name: factory_scenario_4
++  #   episodes: 1
++  #   robot: rto
++  #   map: factory
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 4.json
++
++  # - name: factory_scenario_5
++  #   episodes: 1
++  #   robot: rto
++  #   map: factory
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 5.json         
++
++  # - name: factory_scenario_6
++  #   episodes: 1
++  #   robot: rto
++  #   map: factory
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 6.json
++
++  # - name: factory_scenario_7
++  #   episodes: 1
++  #   robot: rto
++  #   map: factory
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 7.json
++
++  # - name: factory_scenario_8
++  #   episodes: 1
++  #   robot: rto
++  #   map: factory
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 8.json
++
++  # - name: factory_scenario_9
++  #   episodes: 1
++  #   robot: rto
++  #   map: factory
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 9.json
++
++  # - name: factory_scenario_10
++  #   episodes: 1
++  #   robot: rto
++  #   map: factory
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 10.json
++
++  # - name: factory_scenario_11
++  #   episodes: 1
++  #   robot: rto
++  #   map: factory
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 11.json            
++
++  # - name: factory_scenario_12
++  #   episodes: 1
++  #   robot: rto
++  #   map: factory
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 12.json            
++
++  # - name: factory_scenario_13
++  #   episodes: 1
++  #   robot: rto
++  #   map: factory
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 13.json
++
++  # - name: factory_scenario_14
++  #   episodes: 1
++  #   robot: rto
++  #   map: factory
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 14.json
++
++  # - name: factory_scenario_15
++  #   episodes: 1
++  #   robot: rto
++  #   map: factory
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 15.json
++
++  # - name: factory_scenario_16
++  #   episodes: 1
++  #   robot: rto
++  #   map: factory
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 16.json
++
++  # - name: factory_scenario_17
++  #   episodes: 1
++  #   robot: rto
++  #   map: factory
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 17.json
++
++  # - name: factory_scenario_18
++  #   episodes: 1
++  #   robot: rto
++  #   map: factory
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 18.json         
++
++  # - name: factory_scenario_19
++  #   episodes: 1
++  #   robot: rto
++  #   map: factory
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 19.json
++
++  # - name: factory_scenario_20
++  #   episodes: 1
++  #   robot: rto
++  #   map: factory
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 20.json
++
++  # - name: factory_scenario_21
++  #   episodes: 1
++  #   robot: rto
++  #   map: factory
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 21.json
++
++  # - name: factory_scenario_22
++  #   episodes: 1
++  #   robot: rto
++  #   map: factory
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 22.json
++
++  # - name: factory_scenario_23
++  #   episodes: 1
++  #   robot: rto
++  #   map: factory
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 23.json
++
++  # - name: factory_scenario_24
++  #   episodes: 1
++  #   robot: rto
++  #   map: factory
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 24.json            
++
++  # - name: factory_scenario_25
++  #   episodes: 1
++  #   robot: rto
++  #   map: factory
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 24.json       
+ 
+   - name: arena_hospital_large_scenario_0
+     episodes: 1
+@@ -527,7 +527,7 @@ stages:
+     tm_obstacles: scenario
+     config:
+       SCENARIO:
+-        file: 0.json
++        file: 0_ewan.json
+ 
+   - name: arena_hospital_large_scenario_1
+     episodes: 1
+@@ -537,7 +537,7 @@ stages:
+     tm_obstacles: scenario
+     config:
+       SCENARIO:
+-        file: 1.json
++        file: 1_ewan.json
+ 
+   - name: arena_hospital_large_scenario_2
+     episodes: 1
+@@ -547,7 +547,7 @@ stages:
+     tm_obstacles: scenario
+     config:
+       SCENARIO:
+-        file: 2.json
++        file: 2_ewan.json
+ 
+   - name: arena_hospital_large_scenario_3
+     episodes: 1
+@@ -557,7 +557,7 @@ stages:
+     tm_obstacles: scenario
+     config:
+       SCENARIO:
+-        file: 3.json
++        file: 3_ewan.json
+ 
+   - name: arena_hospital_large_scenario_4
+     episodes: 1
+@@ -567,7 +567,7 @@ stages:
+     tm_obstacles: scenario
+     config:
+       SCENARIO:
+-        file: 4.json
++        file: 4_ewan.json
+ 
+   - name: arena_hospital_large_scenario_5
+     episodes: 1
+@@ -577,7 +577,7 @@ stages:
+     tm_obstacles: scenario
+     config:
+       SCENARIO:
+-        file: 5.json         
++        file: 0_nick_hospital.json         
+ 
+   - name: arena_hospital_large_scenario_6
+     episodes: 1
+@@ -587,7 +587,7 @@ stages:
+     tm_obstacles: scenario
+     config:
+       SCENARIO:
+-        file: 6.json
++        file: 1_nick_hospital.json
+ 
+   - name: arena_hospital_large_scenario_7
+     episodes: 1
+@@ -597,7 +597,7 @@ stages:
+     tm_obstacles: scenario
+     config:
+       SCENARIO:
+-        file: 7.json
++        file: 2_nick_hospital.json
+ 
+   - name: arena_hospital_large_scenario_8
+     episodes: 1
+@@ -607,7 +607,7 @@ stages:
+     tm_obstacles: scenario
+     config:
+       SCENARIO:
+-        file: 8.json
++        file: 3_nick_hospital.json
+ 
+   - name: arena_hospital_large_scenario_9
+     episodes: 1
+@@ -617,7 +617,7 @@ stages:
+     tm_obstacles: scenario
+     config:
+       SCENARIO:
+-        file: 9.json
++        file: 4_nick_hospital.json
+ 
+   - name: arena_hospital_large_scenario_10
+     episodes: 1
+@@ -627,7 +627,7 @@ stages:
+     tm_obstacles: scenario
+     config:
+       SCENARIO:
+-        file: 10.json
++        file: scenario_env4_ankit.json
+ 
+   - name: arena_hospital_large_scenario_11
+     episodes: 1
+@@ -637,7 +637,7 @@ stages:
+     tm_obstacles: scenario
+     config:
+       SCENARIO:
+-        file: 11.json            
++        file: scenario_env5_ankit.json            
+ 
+   - name: arena_hospital_large_scenario_12
+     episodes: 1
+@@ -647,7 +647,7 @@ stages:
+     tm_obstacles: scenario
+     config:
+       SCENARIO:
+-        file: 12.json            
++        file: scenario_env12.json            
+ 
+   - name: arena_hospital_large_scenario_13
+     episodes: 1
+@@ -657,7 +657,7 @@ stages:
+     tm_obstacles: scenario
+     config:
+       SCENARIO:
+-        file: 13.json
++        file: scenario_env13.json
+ 
+   - name: arena_hospital_large_scenario_14
+     episodes: 1
+@@ -667,114 +667,114 @@ stages:
+     tm_obstacles: scenario
+     config:
+       SCENARIO:
+-        file: 14.json
+-
+-  - name: arena_hospital_large_scenario_15
+-    episodes: 1
+-    robot: rto
+-    map: arena_hospital_large
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 15.json
+-
+-  - name: arena_hospital_large_scenario_16
+-    episodes: 1
+-    robot: rto
+-    map: arena_hospital_large
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 16.json
+-
+-  - name: arena_hospital_large_scenario_17
+-    episodes: 1
+-    robot: rto
+-    map: arena_hospital_large
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 17.json
+-
+-  - name: arena_hospital_large_scenario_18
+-    episodes: 1
+-    robot: rto
+-    map: arena_hospital_large
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 18.json         
+-
+-  - name: arena_hospital_large_scenario_19
+-    episodes: 1
+-    robot: rto
+-    map: arena_hospital_large
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 19.json
+-
+-  - name: arena_hospital_large_scenario_20
+-    episodes: 1
+-    robot: rto
+-    map: arena_hospital_large
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 20.json
+-
+-  - name: arena_hospital_large_scenario_21
+-    episodes: 1
+-    robot: rto
+-    map: arena_hospital_large
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 21.json
+-
+-  - name: arena_hospital_large_scenario_22
+-    episodes: 1
+-    robot: rto
+-    map: arena_hospital_large
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 22.json
+-
+-  - name: arena_hospital_large_scenario_23
+-    episodes: 1
+-    robot: rto
+-    map: arena_hospital_large
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 23.json
+-
+-  - name: arena_hospital_large_scenario_24
+-    episodes: 1
+-    robot: rto
+-    map: arena_hospital_large
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 24.json            
+-
+-  - name: arena_hospital_large_scenario_25
+-    episodes: 1
+-    robot: rto
+-    map: arena_hospital_large
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 24.json            
+\ No newline at end of file
++        file: scenario_env14.json
++
++  # - name: arena_hospital_large_scenario_15
++  #   episodes: 1
++  #   robot: rto
++  #   map: arena_hospital_large
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 15.json
++
++  # - name: arena_hospital_large_scenario_16
++  #   episodes: 1
++  #   robot: rto
++  #   map: arena_hospital_large
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 16.json
++
++  # - name: arena_hospital_large_scenario_17
++  #   episodes: 1
++  #   robot: rto
++  #   map: arena_hospital_large
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 17.json
++
++  # - name: arena_hospital_large_scenario_18
++  #   episodes: 1
++  #   robot: rto
++  #   map: arena_hospital_large
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 18.json         
++
++  # - name: arena_hospital_large_scenario_19
++  #   episodes: 1
++  #   robot: rto
++  #   map: arena_hospital_large
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 19.json
++
++  # - name: arena_hospital_large_scenario_20
++  #   episodes: 1
++  #   robot: rto
++  #   map: arena_hospital_large
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 20.json
++
++  # - name: arena_hospital_large_scenario_21
++  #   episodes: 1
++  #   robot: rto
++  #   map: arena_hospital_large
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 21.json
++
++  # - name: arena_hospital_large_scenario_22
++  #   episodes: 1
++  #   robot: rto
++  #   map: arena_hospital_large
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 22.json
++
++  # - name: arena_hospital_large_scenario_23
++  #   episodes: 1
++  #   robot: rto
++  #   map: arena_hospital_large
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 23.json
++
++  # - name: arena_hospital_large_scenario_24
++  #   episodes: 1
++  #   robot: rto
++  #   map: arena_hospital_large
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 24.json            
++
++  # - name: arena_hospital_large_scenario_25
++  #   episodes: 1
++  #   robot: rto
++  #   map: arena_hospital_large
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 24.json            
+\ No newline at end of file
+diff --git a/configs/benchmark/suites/comprehensive_empty.yaml b/configs/benchmark/suites/comprehensive_empty.yaml
+index 8d349bc..d5549bc 100644
+--- a/configs/benchmark/suites/comprehensive_empty.yaml
++++ b/configs/benchmark/suites/comprehensive_empty.yaml
+@@ -1,33 +1,33 @@
+ stages:
+-  - name: empty_scenario_0
+-    episodes: 1
+-    robot: rto
+-    map: map_empty
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 0.json
++  # - name: empty_scenario_0
++  #   episodes: 1
++  #   robot: rto
++  #   map: map_empty
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 0.json
+ 
+-  - name: empty_scenario_1
+-    episodes: 1
+-    robot: rto
+-    map: map_empty
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 1.json
++  # - name: empty_scenario_1
++  #   episodes: 1
++  #   robot: rto
++  #   map: map_empty
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 1.json
+ 
+-  - name: empty_scenario_2
+-    episodes: 1
+-    robot: rto
+-    map: map_empty
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO: 
+-        file: 2.json
++  # - name: empty_scenario_2
++  #   episodes: 1
++  #   robot: rto
++  #   map: map_empty
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO: 
++  #       file: 2.json
+ 
+   - name: empty_scenario_3
+     episodes: 1
+diff --git a/configs/benchmark/suites/comprehensive_factory.yaml b/configs/benchmark/suites/comprehensive_factory.yaml
+index cde432f..96be21e 100644
+--- a/configs/benchmark/suites/comprehensive_factory.yaml
++++ b/configs/benchmark/suites/comprehensive_factory.yaml
+@@ -9,254 +9,253 @@ stages:
+       SCENARIO:
+         file: 0.json
+ 
+-  - name: factory_scenario_1
+-    episodes: 1
+-    robot: rto
+-    map: factory
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 1.json
+-
+-  - name: factory_scenario_2
+-    episodes: 1
+-    robot: rto
+-    map: factory
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 2.json
++  # - name: factory_scenario_1c
++  #   episodes: 1
++  #   robot: rto
++  #   map: factory
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 1.json
+ 
+-  - name: factory_scenario_3
+-    episodes: 1
+-    robot: rto
+-    map: factory
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 3.json
++  # - name: factory_scenario_2
++  #   episodes: 1
++  #   robot: rto
++  #   map: factory
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 2.json
+ 
+-  - name: factory_scenario_4
+-    episodes: 1
+-    robot: rto
+-    map: factory
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 4.json
++  # - name: factory_scenario_3
++  #   episodes: 1
++  #   robot: rto
++  #   map: factory
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 3.json
+ 
+-  - name: factory_scenario_5
+-    episodes: 1
+-    robot: rto
+-    map: factory
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 5.json         
++  # - name: factory_scenario_4
++  #   episodes: 1
++  #   robot: rto
++  #   map: factory
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 4.json
+ 
+-  - name: factory_scenario_6
+-    episodes: 1
+-    robot: rto
+-    map: factory
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 6.json
++  # - name: factory_scenario_5
++  #   episodes: 1
++  #   robot: rto
++  #   map: factory
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 5.json         
+ 
+-  - name: factory_scenario_7
+-    episodes: 1
+-    robot: rto
+-    map: factory
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 7.json
++  # - name: factory_scenario_6
++  #   episodes: 1
++  #   robot: rto
++  #   map: factory
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 6.json
+ 
+-  - name: factory_scenario_8
+-    episodes: 1
+-    robot: rto
+-    map: factory
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 8.json
++  # - name: factory_scenario_7
++  #   episodes: 1
++  #   robot: rto
++  #   map: factory
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 7.json
+ 
+-  - name: factory_scenario_9
+-    episodes: 1
+-    robot: rto
+-    map: factory
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 9.json
++  # - name: factory_scenario_8
++  #   episodes: 1
++  #   robot: rto
++  #   map: factory
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 8.json
+ 
+-  - name: factory_scenario_10
+-    episodes: 1
+-    robot: rto
+-    map: factory
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 10.json
++  # - name: factory_scenario_9
++  #   episodes: 1
++  #   robot: rto
++  #   map: factory
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 9.json
+ 
+-  - name: factory_scenario_11
+-    episodes: 1
+-    robot: rto
+-    map: factory
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 11.json            
++  # - name: factory_scenario_10
++  #   episodes: 1
++  #   robot: rto
++  #   map: factory
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 0_nick.json
+ 
+-  - name: factory_scenario_12
+-    episodes: 1
+-    robot: rto
+-    map: factory
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 12.json            
++  # - name: factory_scenario_11
++  #   episodes: 1
++  #   robot: rto
++  #   map: factory
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 1_nick.json            
+ 
+-  - name: factory_scenario_13
+-    episodes: 1
+-    robot: rto
+-    map: factory
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 13.json
++  # - name: factory_scenario_12
++  #   episodes: 1
++  #   robot: rto
++  #   map: factory
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 2_nick.json            
+ 
+-  - name: factory_scenario_14
+-    episodes: 1
+-    robot: rto
+-    map: factory
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 14.json
++  # - name: factory_scenario_13
++  #   episodes: 1
++  #   robot: rto
++  #   map: factory
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 3_nick.json
+ 
+-  - name: factory_scenario_15
+-    episodes: 1
+-    robot: rto
+-    map: factory
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 15.json
++  # - name: factory_scenario_14
++  #   episodes: 1
++  #   robot: rto
++  #   map: factory
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 4_nick.json
+ 
+-  - name: factory_scenario_16
+-    episodes: 1
+-    robot: rto
+-    map: factory
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 16.json
++  # - name: factory_scenario_15
++  #   episodes: 1
++  #   robot: rto
++  #   map: factory
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 5_nick.json
+ 
+-  - name: factory_scenario_17
+-    episodes: 1
+-    robot: rto
+-    map: factory
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 17.json
++  # - name: factory_scenario_16
++  #   episodes: 1
++  #   robot: rto
++  #   map: factory
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 6_nick.json
+ 
+-  - name: factory_scenario_18
+-    episodes: 1
+-    robot: rto
+-    map: factory
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 18.json         
++  # - name: factory_scenario_17
++  #   episodes: 1
++  #   robot: rto
++  #   map: factory
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 7_nick.json
+ 
+-  - name: factory_scenario_19
+-    episodes: 1
+-    robot: rto
+-    map: factory
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 19.json
++  # - name: factory_scenario_18
++  #   episodes: 1
++  #   robot: rto
++  #   map: factory
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 8_nick.json         
+ 
+-  - name: factory_scenario_20
+-    episodes: 1
+-    robot: rto
+-    map: factory
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 20.json
++  # - name: factory_scenario_19
++  #   episodes: 1
++  #   robot: rto
++  #   map: factory
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 9_nick.json
+ 
+-  - name: factory_scenario_21
+-    episodes: 1
+-    robot: rto
+-    map: factory
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 21.json
++  # - name: factory_scenario_20
++  #   episodes: 1
++  #   robot: rto
++  #   map: factory
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 0_ewan.json
+ 
+-  - name: factory_scenario_22
+-    episodes: 1
+-    robot: rto
+-    map: factory
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 22.json
++  # - name: factory_scenario_21
++  #   episodes: 1
++  #   robot: rto
++  #   map: factory
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 1_ewan.json
+ 
+-  - name: factory_scenario_23
+-    episodes: 1
+-    robot: rto
+-    map: factory
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 23.json
++  # - name: factory_scenario_22
++  #   episodes: 1
++  #   robot: rto
++  #   map: factory
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 2_ewan.json
+ 
+-  - name: factory_scenario_24
+-    episodes: 1
+-    robot: rto
+-    map: factory
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 24.json            
++  # - name: factory_scenario_23
++  #   episodes: 1
++  #   robot: rto
++  #   map: factory
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 3_ewan.json
+ 
+-  - name: factory_scenario_25
+-    episodes: 1
+-    robot: rto
+-    map: factory
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 24.json       
++  # - name: factory_scenario_24
++  #   episodes: 1
++  #   robot: rto
++  #   map: factory
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 4_ewan.json            
+ 
+-  
+\ No newline at end of file
++  # - name: factory_scenario_25
++  #   episodes: 1
++  #   robot: rto
++  #   map: factory
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 24.json       
++   
+\ No newline at end of file
+diff --git a/configs/benchmark/suites/comprehensive_hospital.yaml b/configs/benchmark/suites/comprehensive_hospital.yaml
+index aa7d192..21e0b3d 100644
+--- a/configs/benchmark/suites/comprehensive_hospital.yaml
++++ b/configs/benchmark/suites/comprehensive_hospital.yaml
+@@ -1,260 +1,260 @@
+ stages:    
+-  - name: arena_hospital_large_scenario_0
+-    episodes: 2
+-    robot: rto
+-    map: arena_hospital_large
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 0.json
+-
+-  - name: arena_hospital_large_scenario_1
+-    episodes: 2
+-    robot: rto
+-    map: arena_hospital_large
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 1.json
+-
+-  - name: arena_hospital_large_scenario_2
+-    episodes: 2
+-    robot: rto
+-    map: arena_hospital_large
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 2.json
+-
+-  - name: arena_hospital_large_scenario_3
+-    episodes: 2
+-    robot: rto
+-    map: arena_hospital_large
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 3.json
+-
+-  - name: arena_hospital_large_scenario_4
+-    episodes: 2
+-    robot: rto
+-    map: arena_hospital_large
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 4.json
+-
+-  - name: arena_hospital_large_scenario_5
+-    episodes: 2
+-    robot: rto
+-    map: arena_hospital_large
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 5.json         
++  # - name: arena_hospital_large_scenario_0
++  #   episodes: 1
++  #   robot: rto
++  #   map: arena_hospital_large
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 0.json
+ 
+-  - name: arena_hospital_large_scenario_6
+-    episodes: 2
+-    robot: rto
+-    map: arena_hospital_large
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 6.json
++  # - name: arena_hospital_large_scenario_1
++  #   episodes: 1
++  #   robot: rto
++  #   map: arena_hospital_large
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 1.json
+ 
+-  - name: arena_hospital_large_scenario_7
+-    episodes: 2
+-    robot: rto
+-    map: arena_hospital_large
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 7.json
++  # - name: arena_hospital_large_scenario_2
++  #   episodes: 1
++  #   robot: rto
++  #   map: arena_hospital_large
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 2.json
+ 
+-  - name: arena_hospital_large_scenario_8
+-    episodes: 2
+-    robot: rto
+-    map: arena_hospital_large
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 8.json
++  # - name: arena_hospital_large_scenario_3
++  #   episodes: 1
++  #   robot: rto
++  #   map: arena_hospital_large
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 3.json
+ 
+-  - name: arena_hospital_large_scenario_9
+-    episodes: 2
+-    robot: rto
+-    map: arena_hospital_large
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 9.json
++  # - name: arena_hospital_large_scenario_4
++  #   episodes: 1
++  #   robot: rto
++  #   map: arena_hospital_large
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 4.json
+ 
+-  - name: arena_hospital_large_scenario_10
+-    episodes: 2
+-    robot: rto
+-    map: arena_hospital_large
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: 10.json
++  # - name: arena_hospital_large_scenario_5
++  #   episodes: 1
++  #   robot: rto
++  #   map: arena_hospital_large
++  #   tm_robots: scenario
++  #   tm_obstacles: scenario
++  #   config:
++  #     SCENARIO:
++  #       file: 5.json         
+ 
+-  # - name: arena_hospital_large_scenario_11
+-  #   episodes: 2
++  # - name: arena_hospital_large_scenario_6
++  #   episodes: 1
+   #   robot: rto
+   #   map: arena_hospital_large
+   #   tm_robots: scenario
+   #   tm_obstacles: scenario
+   #   config:
+   #     SCENARIO:
+-  #       file: 11.json            
++  #       file: 6.json
+ 
+-  # - name: arena_hospital_large_scenario_12
+-  #   episodes: 2
++  # - name: arena_hospital_large_scenario_7
++  #   episodes: 1
+   #   robot: rto
+   #   map: arena_hospital_large
+   #   tm_robots: scenario
+   #   tm_obstacles: scenario
+   #   config:
+   #     SCENARIO:
+-  #       file: 12.json            
++  #       file: 7.json
+ 
+-  # - name: arena_hospital_large_scenario_13
+-  #   episodes: 2
++  # - name: arena_hospital_large_scenario_8
++  #   episodes: 1
+   #   robot: rto
+   #   map: arena_hospital_large
+   #   tm_robots: scenario
+   #   tm_obstacles: scenario
+   #   config:
+   #     SCENARIO:
+-  #       file: 13.json
++  #       file: 8.json
+ 
+-  # - name: arena_hospital_large_scenario_14
+-  #   episodes: 2
++  # - name: arena_hospital_large_scenario_9
++  #   episodes: 1
+   #   robot: rto
+   #   map: arena_hospital_large
+   #   tm_robots: scenario
+   #   tm_obstacles: scenario
+   #   config:
+   #     SCENARIO:
+-  #       file: 14.json
++  #       file: 9.json
+ 
+-  # - name: arena_hospital_large_scenario_15
+-  #   episodes: 2
++  # - name: arena_hospital_large_scenario_10
++  #   episodes: 1
+   #   robot: rto
+   #   map: arena_hospital_large
+   #   tm_robots: scenario
+   #   tm_obstacles: scenario
+   #   config:
+   #     SCENARIO:
+-  #       file: 15.json
++  #       file: 10.json
+ 
+-  # - name: arena_hospital_large_scenario_16
+-  #   episodes: 2
++  # - name: arena_hospital_large_scenario_11
++  #   episodes: 1
+   #   robot: rto
+   #   map: arena_hospital_large
+   #   tm_robots: scenario
+   #   tm_obstacles: scenario
+   #   config:
+   #     SCENARIO:
+-  #       file: 16.json
++  #       file: 11.json            
+ 
+-  # - name: arena_hospital_large_scenario_17
+-  #   episodes: 2
++  # - name: arena_hospital_large_scenario_12
++  #   episodes: 1
+   #   robot: rto
+   #   map: arena_hospital_large
+   #   tm_robots: scenario
+   #   tm_obstacles: scenario
+   #   config:
+   #     SCENARIO:
+-  #       file: 17.json
++  #       file: 12.json            
+ 
+-  # - name: arena_hospital_large_scenario_18
+-  #   episodes: 2
++  # - name: arena_hospital_large_scenario_13
++  #   episodes: 1
+   #   robot: rto
+   #   map: arena_hospital_large
+   #   tm_robots: scenario
+   #   tm_obstacles: scenario
+   #   config:
+   #     SCENARIO:
+-  #       file: 18.json         
++  #       file: 13.json
+ 
+-  # - name: arena_hospital_large_scenario_19
+-  #   episodes: 2
++  # - name: arena_hospital_large_scenario_14
++  #   episodes: 1
+   #   robot: rto
+   #   map: arena_hospital_large
+   #   tm_robots: scenario
+   #   tm_obstacles: scenario
+   #   config:
+   #     SCENARIO:
+-  #       file: 19.json
++  #       file: 14.json
+ 
+-  # - name: arena_hospital_large_scenario_20
+-  #   episodes: 2
++  # - name: arena_hospital_large_scenario_15
++  #   episodes: 1
+   #   robot: rto
+   #   map: arena_hospital_large
+   #   tm_robots: scenario
+   #   tm_obstacles: scenario
+   #   config:
+   #     SCENARIO:
+-  #       file: 20.json
++  #       file: 15.json
+ 
+-  # - name: arena_hospital_large_scenario_21
+-  #   episodes: 2
++  # - name: arena_hospital_large_scenario_16
++  #   episodes: 1
+   #   robot: rto
+   #   map: arena_hospital_large
+   #   tm_robots: scenario
+   #   tm_obstacles: scenario
+   #   config:
+   #     SCENARIO:
+-  #       file: 21.json
++  #       file: 16.json
+ 
+-  # - name: arena_hospital_large_scenario_22
+-  #   episodes: 2
++  # - name: arena_hospital_large_scenario_17
++  #   episodes: 1
+   #   robot: rto
+   #   map: arena_hospital_large
+   #   tm_robots: scenario
+   #   tm_obstacles: scenario
+   #   config:
+   #     SCENARIO:
+-  #       file: 22.json
++  #       file: 17.json
+ 
+-  # - name: arena_hospital_large_scenario_23
+-  #   episodes: 2
++  # - name: arena_hospital_large_scenario_18
++  #   episodes: 1
+   #   robot: rto
+   #   map: arena_hospital_large
+   #   tm_robots: scenario
+   #   tm_obstacles: scenario
+   #   config:
+   #     SCENARIO:
+-  #       file: 23.json
++  #       file: 18.json         
+ 
+-  # - name: arena_hospital_large_scenario_24
+-  #   episodes: 2
++  # - name: arena_hospital_large_scenario_19
++  #   episodes: 1
+   #   robot: rto
+   #   map: arena_hospital_large
+   #   tm_robots: scenario
+   #   tm_obstacles: scenario
+   #   config:
+   #     SCENARIO:
+-  #       file: 24.json            
++  #       file: 19.json
+ 
+-  # - name: arena_hospital_large_scenario_25
+-  #   episodes: 2
++  # - name: arena_hospital_large_scenario_20
++  #   episodes: 1
+   #   robot: rto
+   #   map: arena_hospital_large
+   #   tm_robots: scenario
+   #   tm_obstacles: scenario
+   #   config:
+   #     SCENARIO:
+-  #       file: 24.json            
+\ No newline at end of file
++  #       file: 20.json
++
++  - name: arena_hospital_large_scenario_21
++    episodes: 1
++    robot: rto
++    map: arena_hospital_large
++    tm_robots: scenario
++    tm_obstacles: scenario
++    config:
++      SCENARIO:
++        file: 21.json
++
++  - name: arena_hospital_large_scenario_22
++    episodes: 1
++    robot: rto
++    map: arena_hospital_large
++    tm_robots: scenario
++    tm_obstacles: scenario
++    config:
++      SCENARIO:
++        file: 22.json
++
++  - name: arena_hospital_large_scenario_23
++    episodes: 1
++    robot: rto
++    map: arena_hospital_large
++    tm_robots: scenario
++    tm_obstacles: scenario
++    config:
++      SCENARIO:
++        file: 23.json
++
++  - name: arena_hospital_large_scenario_24
++    episodes: 1
++    robot: rto
++    map: arena_hospital_large
++    tm_robots: scenario
++    tm_obstacles: scenario
++    config:
++      SCENARIO:
++        file: 24.json            
++
++  - name: arena_hospital_large_scenario_24_repeated
++    episodes: 1
++    robot: rto
++    map: arena_hospital_large
++    tm_robots: scenario
++    tm_obstacles: scenario
++    config:
++      SCENARIO:
++        file: 24.json            
+\ No newline at end of file
+diff --git a/configs/benchmark/suites/map_empty.yaml b/configs/benchmark/suites/map_empty.yaml
+index 480565b..63c02d0 100644
+--- a/configs/benchmark/suites/map_empty.yaml
++++ b/configs/benchmark/suites/map_empty.yaml
+@@ -1,6 +1,6 @@
+ stages:
+   - name: empty_scenario_0
+-    episodes: 3
++    episodes: 1
+     robot: rto
+     map: map_empty
+     tm_robots: scenario
+@@ -9,47 +9,6 @@ stages:
+       SCENARIO:
+         file: airport_49.json
+ 
+-  - name: empty_scenario_1
+-    episodes: 3
+-    robot: rto
+-    map: map_empty
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: airport_49_2.json
+-
+-  - name: empty_scenario_2
+-    episodes: 3
+-    robot: rto
+-    map: map_empty
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: airport_49_3.json
+-
+-  - name: empty_scenario_3
+-    episodes: 3
+-    robot: rto
+-    map: map_empty
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: airport_49_4.json
+-
+-  - name: empty_scenario_4
+-    episodes: 3
+-    robot: rto
+-    map: map_empty
+-    tm_robots: scenario
+-    tm_obstacles: scenario
+-    config:
+-      SCENARIO:
+-        file: airport_49_5.json
+-
+-
+   # - name: empty_scenario_1
+   #   episodes: 1
+   #   robot: rto
+@@ -100,32 +59,32 @@ stages:
+   #     SCENARIO:
+   #       file: 5.json        
+ 
+-#  - name: empty_scenario_10
+-#    episodes: 1
+-#    robot: rto
+-#    map: map_empty
+-#    tm_robots: scenario
+-#    tm_obstacles: scenario
+-#    config:
+-#      SCENARIO:
+-#        file: 10.json
++  - name: empty_scenario_10
++    episodes: 1
++    robot: rto
++    map: map_empty
++    tm_robots: scenario
++    tm_obstacles: scenario
++    config:
++      SCENARIO:
++        file: 10.json
+ 
+-#  - name: empty_scenario_15
+-#    episodes: 1
+-#    robot: rto
+-#    map: map_empty
+-#    tm_robots: scenario
+-#    tm_obstacles: scenario
+-#    config:
+-#      SCENARIO:
+-#        file: 15.json
++  - name: empty_scenario_15
++    episodes: 1
++    robot: rto
++    map: map_empty
++    tm_robots: scenario
++    tm_obstacles: scenario
++    config:
++      SCENARIO:
++        file: 15.json
+ 
+-#  - name: empty_scenario_20
+-#    episodes: 1
+-#    robot: rto
+-#    map: map_empty
+-#    tm_robots: scenario
+-#    tm_obstacles: scenario
+-#    config:
+-#      SCENARIO:
+-#        file: 20.json          
+\ No newline at end of file
++  - name: empty_scenario_20
++    episodes: 1
++    robot: rto
++    map: map_empty
++    tm_robots: scenario
++    tm_obstacles: scenario
++    config:
++      SCENARIO:
++        file: 20.json          
+\ No newline at end of file
+diff --git a/configs/task_generator.yaml b/configs/task_generator.yaml
+index deb8643..f61d1af 100644
+--- a/configs/task_generator.yaml
++++ b/configs/task_generator.yaml
+@@ -11,7 +11,7 @@ RANDOM:
+     min: 0
+     models:
+     - shelf
+-  seed: 843009320
++  seed: 955617748
+   static:
+     max: 10
+     min: 5
+diff --git a/configs/task_generator_11311.yaml b/configs/task_generator_11311.yaml
+index 7f8cfa8..ed60cb9 100644
+--- a/configs/task_generator_11311.yaml
++++ b/configs/task_generator_11311.yaml
+@@ -11,15 +11,16 @@ RANDOM:
+     min: 0
+     models:
+     - shelf
+-  seed: 189404968
++  seed: 793631527
+   static:
+     max: 10
+     min: 5
+     models:
+     - shelf
+ SCENARIO:
+-  file: 1.json
++  file: CS5_redirecting.json
+ STAGED:
+   curriculum: default.yaml
+   index: 0
+ episodes: -1
++timeout: 90
+diff --git a/configs/task_generator_11312.yaml b/configs/task_generator_11312.yaml
+index 58a9b00..6311795 100644
+--- a/configs/task_generator_11312.yaml
++++ b/configs/task_generator_11312.yaml
+@@ -11,7 +11,7 @@ RANDOM:
+     min: 0
+     models:
+     - shelf
+-  seed: 1236876988
++  seed: 106754000
+   static:
+     max: 10
+     min: 5
+diff --git a/configs/task_generator_11312.yaml.bkup b/configs/task_generator_11312.yaml.bkup
+deleted file mode 100644
+index 604c960..0000000
+--- a/configs/task_generator_11312.yaml.bkup
++++ /dev/null
+@@ -1,25 +0,0 @@
+-PARAMETRIZED:
+-  file: default.xml
+-RANDOM:
+-  dynamic:
+-    max: 15
+-    min: 3
+-    models:
+-    - actor1
+-  interactive:
+-    max: 0
+-    min: 0
+-    models:
+-    - shelf
+-  seed: 843009320
+-  static:
+-    max: 10
+-    min: 5
+-    models:
+-    - shelf
+-SCENARIO:
+-  file: 0_50ped_middle_start_v4.json
+-STAGED:
+-  curriculum: default.yaml
+-  index: 0
+-episodes: -1
+\ No newline at end of file
+diff --git a/launch/start_2ros_2rviz.py b/launch/start_2ros_2rviz.py
+index 492d3f6..211617e 100644
+--- a/launch/start_2ros_2rviz.py
++++ b/launch/start_2ros_2rviz.py
+@@ -7,18 +7,15 @@ import argparse
+ import signal
+ import atexit
+ import time
+-import psutil
+ 
+ 
+ def run(name, num, rec_dir, ff, sets, port):
+-  print("Updated Run")
+   runs = 0
+   attempts_in_a_row = 0
+   rencarnate_safety = 0
+ 
+   i = 0
+   while (i < sets):
+-    returncode = None
+     print(f"[Port {port}] Starting run {runs}/{sets}. {num} episodes per. Force factor {ff}")
+     p = subprocess.Popen([
+       "roslaunch", "arena_bringup", "start_trials.launch",
+@@ -30,41 +27,40 @@ def run(name, num, rec_dir, ff, sets, port):
+     ], env={**os.environ, "ROS_MASTER_URI": f"http://localhost:{port}"})
+     
+     try:
+-        p.wait(timeout=420)
+-        print(f"[Port {port}] p.wait() returned with code {p.returncode}")
++      p.wait(timeout=420) #7 mins
++      print(f"[Port {port}] p.wait() returned with code {p.returncode}")
+     except:
+-        print(f"[Port {port}] Ran out of time. killing attempt")
+-        p.terminate()
+-        p.wait()
+-        continue
+-
+-    if p.returncode == -10:
+-        time.sleep(10)
+-        new_pid = None
+-        for conn in psutil.net_connections():
+-            if conn.laddr.port == port and conn.status == 'LISTEN':
+-                new_pid = conn.pid
+-                break
+-        if new_pid:
+-            new_p = psutil.Process(new_pid).parent()
+-            returncode = new_p.wait()
+-        else:
+-            print(f"[Port {port}] Could not find reincarnated process.")
+-            returncode = -1
+-    else:
+-        returncode = p.returncode
+-
+-    if returncode == -15:
+-        attempts_in_a_row = 0
+-        runs += 1
++      print(f"[Port {port}] Ran out of time. killing attempt")
++      p.terminate()
++      p.wait()
++      continue
++
++    print("starting grace period.")
++    time.sleep(15)
++    print("grace period finished.")
++    
++    print(f"[Port {port}] Finished run {i + 1}/{sets}.\n")
++
++    if p.returncode == -15:
++      print(f"[Port {port}] Reincarnating, waiting briefly then relaunching...")
++      time.sleep(10)
++      rencarnate_safety += 1
++      if (rencarnate_safety > 3):
++        print(f"[Port {port}] Rencarnate triggered for a fourth time. Set {i} is skipped")
+         i += 1
++      continue
++    elif (p.returncode in [0, -14]):
++      attempts_in_a_row = 0
+     else:
+-        attempts_in_a_row += 1
+-        print(f"[Port {port}] Run {i + 1}/{sets} crashed with code {returncode}")
+-        if attempts_in_a_row > 3:
+-            attempts_in_a_row = 0
+-            runs += 1
+-            i += 1
++      attempts_in_a_row += 1
++      print(f"[Port {port}] Run {i + 1}/{sets} crashed with code {p.returncode}")
++      if (attempts_in_a_row <= 2):
++        i -= 1
++      else:
++        attempts_in_a_row = 0
++
++    runs += 1
++    i += 1
+     
+ 
+ def parse_args(args):
+diff --git a/launch/start_arena.launch b/launch/start_arena.launch
+index 92cd914..c7e9841 100755
+--- a/launch/start_arena.launch
++++ b/launch/start_arena.launch
+@@ -83,6 +83,7 @@
+   <param name="show_viz" value="$(arg show_rviz)"/>
+   <param name="entity_manager" value="$(arg entity_manager)" />
+ 
++
+   <rosparam command="load" file="$(find arena_bringup)/params/flatland.yaml" />
+   <rosparam command="load" file="$(find arena_bringup)/params/map_generator.yaml" ns="map_generator" />
+ 
+@@ -115,7 +116,8 @@
+     <arg name="visualization" default="$(arg visualization)" />
+     <arg name="rviz_file" value="$(arg rviz_file)" />
+     <arg name="model" value="$(arg model)" />
+-    <arg name="show_rviz" value="$(arg show_rviz)" />
++    <!-- the arena.rviz node below is the only RViz; a second node named rviz would clash -->
++    <arg name="show_rviz" value="false" />
+     <arg name="headless" value="$(arg headless)" />
+   </include>
+ 
+@@ -123,7 +125,8 @@
+   <include file="$(find arena_bringup)/launch/testing/simulators/gazebo.launch" if="$(eval arg('simulator') == 'gazebo')">
+     <arg name="model" value="$(arg model)" />
+     <arg name="rviz_file" value="$(arg rviz_file)" />
+-    <arg name="show_rviz" default="$(arg show_rviz)" />
++    <!-- the arena.rviz node below is the only RViz; a second node named rviz would clash -->
++    <arg name="show_rviz" value="false" />
+     <arg name="world" value="$(arg world_file)"/>
+     <arg name="pedsim" value="$(arg pedsim)"/>
+     <arg name="headless" value="$(arg headless)" />
+diff --git a/launch/start_trials.launch b/launch/start_trials.launch
+index 6cbf47e..0ea3128 100644
+--- a/launch/start_trials.launch
++++ b/launch/start_trials.launch
+@@ -12,6 +12,9 @@
+ 
+   <arg name="timeout" default="180" />
+   <param name="task_generator_server/timeout" value="$(arg timeout)" if="$(eval arg('timeout') != '')" />
++  <!-- the launch's timeout as given (the server's param above is overwritten by task configs):
++       the benchmark's timeout for stages without one -->
++  <param name="benchmark_run_timeout" value="$(arg timeout)" if="$(eval arg('timeout') != '')" />
+ 
+   <!-- ___________ ARGS ___________ -->
+   <!-- You can launch a single robot and his local_planner with arguments -->
+@@ -27,7 +30,13 @@
+   <arg name="rec_dir" default="" />
+   <arg name="benchmark_launch_file" default="start_trials.launch" />
+   <arg name="man_gap" default="false" />
++  <arg name="man_gap_max_bearing_deg" default="60" doc="manual gap selection: only gaps whose trajectory ends within this angle (deg) of the cursor, seen from the robot, are selectable" />
++  <arg name="man_gap_switch_ratio" default="0.7" doc="manual gap selection: another gap replaces the followed one only if its distance to the cursor is below this fraction of the followed one's" />
++  <arg name="learned_gap_scorer" default="false" doc="dynamic_gap: a learned gap scorer selects the gap instead of DynamicGap (and instead of manual selection); without a usable score the robot holds still" />
++  <arg name="learned_gap_scorer_path" default="" doc="learned gap scorer: the gap_scorer.json written by il_train / il_export_scorer" />
++  <arg name="il_goal_cursor" default="false" doc="manual gap selection driven by dynamic_gap's il_goal_cursor (cursor held toward the goal) instead of a person; needs man_gap:=true" />
+   <arg name="force_factor" default="" />
++  <arg name="ped_vmax" default="" doc="pedestrian maximum speed in m/s for every pedestrian; empty: 0.5 (task_generator default)" />
+ 
+   <arg name="entity_manager" default="pedsim" doc="[pedsim]" />
+   <arg name="pedsim" value="$(eval entity_manager == 'pedsim')" />
+@@ -46,6 +55,12 @@
+   <arg name="record_data_dir" default="auto:" />
+   <param name="record_data_dir" type="str" value="$(arg record_data_dir)" if="$(eval arg('record_data'))"/>
+ 
++  <!-- imitation learning rosbag (manual gap selection), see launch/record_il.launch -->
++  <arg name="record_il" default="false" />
++  <arg name="il_data_root" default="" doc="absolute folder for IL recordings, outside the git repos" />
++  <arg name="il_session" default="" doc="session folder name; empty: date and time" />
++  <arg name="il_operator" default="" />
++
+   <param name="robot_setup_file" value="$(arg robot_setup_file)" />
+   <param name="model" value="$(arg model)" />
+   <param name="inter_planner" value="$(arg inter_planner)"/>
+@@ -62,6 +77,7 @@
+   <arg name="visualization" default="rviz" doc="[rviz, flatland]" />
+   <arg name="show_rviz" default="true" doc="Enables rviz in gazebo" />
+   <arg name="rviz_file" default="nav"/>
++  <arg name="rviz_prefix" default="" doc="launch-prefix for RViz, e.g. gdb for a crash backtrace" />
+   
+   <arg name="auto_reset" default="true"/>
+ 
+@@ -93,7 +109,15 @@
+   <param name="benchmark_launch_file" value="$(arg benchmark_launch_file)" />
+   <param name="rec_dir" value="$(arg rec_dir)" if="$(eval arg('rec_dir') != '')" />
+   <param name="man_gap" value="$(arg man_gap)" />
++  <param name="man_gap_max_bearing_deg" type="double" value="$(arg man_gap_max_bearing_deg)" />
++  <param name="man_gap_switch_ratio" type="double" value="$(arg man_gap_switch_ratio)" />
++  <param name="learned_gap_scorer" type="bool" value="$(arg learned_gap_scorer)" />
++  <param name="learned_gap_scorer_path" type="str" value="$(arg learned_gap_scorer_path)" />
++  <param name="il_goal_cursor" type="bool" value="$(arg il_goal_cursor)" />
+   <param name="force_factor" value="$(arg force_factor)" if="$(eval arg('force_factor') != '')"/>
++  <param name="ped_vmax" type="double" value="$(arg ped_vmax)" if="$(eval arg('ped_vmax') != '')"/>
++  <!-- read once by the task generator (constants.Pedsim.VMAX) when it spawns pedestrians -->
++  <param name="task_generator_node/configuration/pedsim/default_actor_config/VMAX" type="double" value="$(arg ped_vmax)" if="$(eval arg('ped_vmax') != '')"/>
+ 
+   <rosparam command="load" file="$(find arena_bringup)/params/flatland.yaml" />
+   <rosparam command="load" file="$(find arena_bringup)/params/map_generator.yaml" ns="map_generator" />
+@@ -127,7 +151,8 @@
+     <arg name="visualization" default="$(arg visualization)" />
+     <arg name="rviz_file" value="$(arg rviz_file)" />
+     <arg name="model" value="$(arg model)" />
+-    <arg name="show_rviz" value="$(arg show_rviz)" />
++    <!-- the arena.rviz node below is the only RViz; a second node named rviz would clash -->
++    <arg name="show_rviz" value="false" />
+     <arg name="headless" value="$(arg headless)" />
+   </include>
+ 
+@@ -135,7 +160,8 @@
+   <include file="$(find arena_bringup)/launch/testing/simulators/gazebo.launch" if="$(eval arg('simulator') == 'gazebo')">
+     <arg name="model" value="$(arg model)" />
+     <arg name="rviz_file" value="$(arg rviz_file)" />
+-    <arg name="show_rviz" default="$(arg show_rviz)" />
++    <!-- the arena.rviz node below is the only RViz; a second node named rviz would clash -->
++    <arg name="show_rviz" value="false" />
+     <arg name="world" value="$(arg world_file)"/>
+     <arg name="pedsim" value="$(arg pedsim)"/>
+     <arg name="headless" value="$(arg headless)" />
+@@ -169,7 +195,15 @@
+ 
+   <!-- <node type="create_config_file.py" pkg="rviz_utils" name="rviz_config_file_creator" /> -->
+   
+-  <node type="rviz" name="rviz" pkg="rviz" args="-d $(find dynamic_gap)/rviz/arena.rviz" />
++  <node type="rviz" name="rviz" pkg="rviz" args="-d $(find dynamic_gap)/rviz/arena.rviz" launch-prefix="$(arg rviz_prefix)" />
++
++  <node type="il_goal_cursor" name="il_goal_cursor" pkg="dynamic_gap" ns="$(arg model)" output="screen" if="$(arg il_goal_cursor)" />
++
++  <include file="$(find arena_bringup)/launch/record_il.launch" if="$(arg record_il)">
++    <arg name="data_root" value="$(arg il_data_root)" />
++    <arg name="session" value="$(arg il_session)" />
++    <arg name="operator" value="$(arg il_operator)" />
++  </include>
+ 
+   <node type="visualize_robot_model.py" pkg="rviz_utils" name="visualize_robot_model" output="screen" />

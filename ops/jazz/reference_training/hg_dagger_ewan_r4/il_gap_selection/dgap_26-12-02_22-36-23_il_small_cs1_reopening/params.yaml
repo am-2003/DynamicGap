@@ -1,0 +1,175 @@
+action_frequency: 4
+actions:
+  continuous:
+    angular_range:
+    - -3.0
+    - 3.0
+    linear_range:
+    - -2.0
+    - 2.0
+  discrete:
+  - angular: 0.0
+    linear: 1.0
+    name: move_forward
+  - angular: 0.0
+    linear: -0.15
+    name: move_backward
+  - angular: 0.35
+    linear: 0.15
+    name: turn_left
+  - angular: -0.35
+    linear: 0.15
+    name: turn_right
+  - angular: 0.75
+    linear: 0.0
+    name: turn_strong_left
+  - angular: -0.75
+    linear: 0.0
+    name: turn_strong_right
+  - angular: 0.0
+    linear: 0.0
+    name: stop
+benchmark_episodes: -1
+benchmark_launch_file: start_trials.launch
+benchmark_resume: true
+benchmark_run_timeout: 90
+benchmark_suite: il_aditya_ewan_dagger.yaml
+complexity: 1
+debug_mode: true
+desired_resets: 10
+disable_intermediate_planner: false
+entity_manager: pedsim
+flatland_server:
+  debug:
+    verbosity: 1
+force_factor: 0.0
+headless: 2
+il_goal_cursor: false
+il_session_recorder:
+  data_root: /home/abdel/il_data/hg_dagger_ewan_r4
+  instruction: ''
+  min_free_gb: 5
+  namespace: rto
+  operator: aditya_mahesh
+  rviz_config: /home/abdel/aditya_dagger_ws/src/dynamic_gap/rviz/arena.rviz
+  session: dgap_26-12-02_22-36-23_il_small_cs1_reopening
+  split_size_mb: 2048
+inter_planner: bypass
+is_holonomic: true
+laser:
+  angle:
+    increment: 0.0122718463
+    max: 3.14159265359
+    min: -3.14159265359
+  num_beams: 512
+  range: 5.0
+  update_rate: 25
+laser_update_rate: 10
+learned_gap_scorer: true
+learned_gap_scorer_path: /home/abdel/il_data/models/aditya_ewan_hg_dagger_r3_seed0/gap_scorer.json
+local_planner: dgap
+man_gap: true
+man_gap_max_bearing_deg: 60.0
+man_gap_switch_ratio: 0.7
+map_file: gru_learn
+map_generator:
+  algorithm: barn
+  algorithm_config:
+    fill_pct: 0.125
+    smooth_iter: 2
+  episode_per_map: 5
+  map_properties:
+    height: 80
+    resolution: 0.5
+    width: 80
+map_layer_path: /home/abdel/MGS_arena_has_issues/arena_ws/src/arena/simulation-setup/worlds/gru_learn/map/map.world.yaml
+map_path: /home/abdel/MGS_arena_has_issues/arena_ws/src/arena/simulation-setup/worlds/gru_learn/map/map.yaml
+model: rto
+pedsim: true
+pedsim_agents:
+  forcemodel: passthrough
+pedsim_simulator:
+  force_group_coherence: 2.0
+  force_group_gaze: 3.0
+  force_group_repulsion: 1.0
+  force_obstacle: 10.0
+  force_random: 0.1
+  force_social: 5.1
+  force_wall: 2.0
+  paused: false
+  pedsim_update_rate: 30.0
+  scene_file: /home/abdel/MGS_arena_has_issues/arena_ws/src/arena/simulation-setup/worlds/gru_learn/worlds/gru_learn.world
+  sigma_obstacle: 0.2
+  simulation_factor: 1.0
+  update_rate: 24.0
+record_data_dir: dgap_26-12-02_22-36-23/dgap/il_small_cs1_reopening
+reset_remove_all: true
+robot_action_rate: 4
+robot_base_frame: base_link
+robot_model: rto
+robot_name: rto
+robot_radius: 0.225
+robot_sensor_frame: hokuyo_link
+robot_setup_file: ''
+rosdistro: 'noetic
+
+  '
+roslaunch:
+  uris:
+    host_sunstreaker__44363: http://sunstreaker:44363/
+rosnav_move_base: true
+rosversion: '1.17.4
+
+  '
+rto:
+  task_generator_server:
+    PARAMETRIZED_file: default.xml
+    RANDOM_dynamic_max: 0
+    RANDOM_dynamic_min: 0
+    RANDOM_dynamic_models: ''
+    RANDOM_interactive_max: 0
+    RANDOM_interactive_min: 0
+    RANDOM_interactive_models: ''
+    RANDOM_seed: -1
+    RANDOM_static_max: 0
+    RANDOM_static_min: 0
+    RANDOM_static_models: ''
+    SCENARIO_file: default.json
+    STAGED_curriculum: default.yaml
+    STAGED_index: 0
+    episodes: -1
+    goal_radius: 1.0
+    goal_tolerance_angle: 6.283185307179586
+    timeout: 60.0
+run_id: b77ee91a-eeca-11f1-a6dc-8b191ad238c9
+show_viz: true
+simulator: flatland
+step_size: 0.005
+synchronous: true
+task_generator_server:
+  PARAMETRIZED_file: default.xml
+  RANDOM_dynamic_max: 15
+  RANDOM_dynamic_min: 3
+  RANDOM_dynamic_models: actor1
+  RANDOM_interactive_max: 0
+  RANDOM_interactive_min: 0
+  RANDOM_interactive_models: shelf
+  RANDOM_seed: 391771110
+  RANDOM_static_max: 10
+  RANDOM_static_min: 5
+  RANDOM_static_models: shelf
+  SCENARIO_file: CS1_reopening.json
+  STAGED_curriculum: default.yaml
+  STAGED_index: 0
+  episodes: -1
+  goal_radius: 1.0
+  goal_tolerance_angle: 6.283185307179586
+  timeout: 90.0
+tm_modules: benchmark
+tm_obstacles: scenario
+tm_robots: scenario
+train_mode: false
+update_rate: 200
+use_sim_time: true
+viz_pub_rate: 25
+world_path: /home/abdel/MGS_arena_has_issues/arena_ws/src/arena/simulation-setup/worlds/gru_learn/map/map.world.yaml
