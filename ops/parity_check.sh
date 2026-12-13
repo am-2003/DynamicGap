@@ -33,10 +33,11 @@ for f in $(find "$W" -path "*entities/robots/rto*" -name "*.yaml" 2>/dev/null | 
 echo "## eval suite and scenarios"
 S=$(find "$W" -path "*benchmark/suites/il_eval_heldout_v2.yaml" | head -1)
 echo "il_eval_heldout_v2.yaml md5=$(h "$S")"
-SC=$(dirname "$(find "$W" -name CS1_reopening.json | head -1)")
 for f in 0_50ped_middle_start_v3 0_50ped_middle_start_v7 0_50ped_middle_start_v10 smartgap_scenario5 smartgap_scenario7 smartgap_scenario11 \
          0_50ped_middle_start_v2 0_50ped_middle_start_v4 0_50ped_middle_start_v6 0_50ped_middle_start_v8 smartgap_scenario1 smartgap_scenario3 smartgap_scenario6 smartgap_scenario8; do
-    echo "scenario $f.json md5=$(h "$SC/$f.json")"
+    hits=$(find "$W" -name "$f.json" -path "*scenarios*" 2>/dev/null | sort)
+    if [ -z "$hits" ]; then echo "scenario $f.json missing"; fi
+    for x in $hits; do echo "scenario ${x#$W/} md5=$(h "$x")"; done
 done
 
 echo "## models"
