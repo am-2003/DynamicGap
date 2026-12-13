@@ -1,0 +1,7 @@
+The safety filter is now off on jazz: `projection_operator` is `false` in `dgap_local_planner_params.yaml`. The `git diff` in simulation-setup shows only that one line changed. It is identical to the reference diff, including the file hashes, so the config matches the one used in training.
+
+- **Before the change:** nothing was running in `il_aditya`, and I saved the original file as `dgap_local_planner_params.yaml.orig`.
+- **Not tested in a run:** I started nothing. The setting takes effect at the next launch.
+- **Earlier evals:** the filter was on in this config until now. Existing jazz results such as `campaign_hg_iwr_generalization_pedsim_vmax0.5` were presumably run that way and shouldn't be mixed with new filter-off runs.
+
+The report is in `ops/jazz/done/T003_safety_filter_off.md`, and nothing is needed from a person.
