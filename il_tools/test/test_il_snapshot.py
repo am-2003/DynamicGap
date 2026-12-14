@@ -61,8 +61,7 @@ class TestSnapshotLib(unittest.TestCase):
         self.assertEqual(s["obstacles"]["static"], SOURCE["obstacles"]["static"])
         d = s["obstacles"]["dynamic"][0]
         self.assertEqual(d["pos"], [1.5, 15.0, 0.0])  # 2 s back along its velocity
-        self.assertEqual(d["waypoints"][0], d["pos"])
-        self.assertEqual(d["waypoints"][1:], [[5.0, 15.0, 0.0], [0.0, 5.0, 0.0], [0.0, 15.0, 0.0]])
+        self.assertEqual(d["waypoints"], [[5.0, 15.0, 0.0], [0.0, 5.0, 0.0], [0.0, 15.0, 0.0]])  # next first, no spawn
 
     def test_unknown_pedestrian_walks_straight_on(self):
         agents = [{"id": "x", "x": 1.0, "y": 1.0, "vx": 0.0, "vy": 0.5}]

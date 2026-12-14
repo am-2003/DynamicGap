@@ -10,9 +10,11 @@ Scenario format (arena task generator, as in the session scenarios/ folders):
   agent = {"name", "pos": [x, y, 0], "type", "model", "waypoints": [[x, y, 0], ...],
            "waypoint_mode"}
 
-Pedestrians spawn standing still. With lead_s > 0 each one is put lead_s
-seconds back along its velocity, so it is walking when it reaches the
-snapshot position (robot start is moved back the same way with robot_lead_s).
+Pedestrians spawn walking but facing +x and turn at up to 1 rad/s (T007), so
+with lead_s > 0 each one is put lead_s seconds back along its velocity, to be
+on its way when it reaches the snapshot position (robot start is moved back
+the same way with robot_lead_s). waypoint_mode 1 is pedsim's RANDOM mode: the
+first waypoint is visited first, then any other at random.
 """
 
 import json
@@ -126,7 +128,9 @@ def agent_entry(a, source=None, lead_s=0.0, horizon=8.0):
     if len(wps) >= 2:
         k = next_waypoint_index((x, y), (vx, vy), wps, a.get("dest"))
         rest = wps[k:] + wps[:k]
-        entry["waypoints"] = [spawn] + [point(w[0], w[1]) for w in rest]
+        # pedsim's waypoint_mode 1 is RANDOM and starts with waypoints[0]: no spawn point first, or
+        # about half the pedestrians turn back (T007 on jazz)
+        entry["waypoints"] = [point(w[0], w[1]) for w in rest]
         entry["source_next_waypoint"] = k
     else:
         s = math.hypot(vx, vy)
