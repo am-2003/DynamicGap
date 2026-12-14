@@ -1,18 +1,18 @@
 # silverbolt heartbeat
-2026-12-13 18:30:49 EST
+2026-12-13 19:00:52 EST
 
 ```
- 18:30:49 up 9 days,  4:51,  1 user,  load average: 4.64, 4.71, 4.59
-/dev/sda2       1.8T  333G  1.4T  20% /
+ 19:00:52 up 9 days,  5:21,  1 user,  load average: 4.80, 4.76, 4.53
+/dev/sda2       1.8T  334G  1.4T  20% /
 container: Up 3 hours
 running: 2808 bash -ic mkdir -p /root/share/evals   il_eval_campaign '/root/arena_ws/src/planners/dynamic_gap/il_tools/eval_plans/hg_iwr_generalization_vmax025_projoff.y
 2879 python3 /root/arena_ws/src/planners/dynamic_gap/il_tools/il_eval_campaign /root/arena_ws/src/planners/dynamic_gap/il_tools/eval_plans/hg_iwr_generalization
 2880 python3 /root/arena_ws/src/planners/dynamic_gap/il_tools/il_eval_repeat base_bc /root/il_data/models/aditya_ewan_r0_retrain_seed2 --stage il_eval_v3_50ped_
-77900 /usr/bin/python3 /opt/ros/noetic/bin/roslaunch arena_bringup start_trials.launch tm_modules:=benchmark benchmark_resume:=true record_data:=true record_dat
+146780 /usr/bin/python3 /opt/ros/noetic/bin/roslaunch arena_bringup start_trials.launch tm_modules:=benchmark benchmark_resume:=true record_data:=true record_da
 == /root/share/evals/hg_iwr_generalization_vmax025_projoff_1of1.out
-2026-12-13 16:55:50 chunk 1 collision clips: 138 contacts, 69 clips
-2026-12-13 16:55:50 chunk 1/5 exit 0 | so far: {"episodes_run": 30, "valid_episodes": 30, "aborted_episodes": 0, "collision_episodes": 23, "collision_rate": 0.7667, "success_rate": 0.8333, "timeouts":
-2026-12-13 16:55:50 chunk 2/5 starting
+2026-12-13 17:47:54 chunk 2 collision clips: 147 contacts, 80 clips
+2026-12-13 17:47:54 chunk 2/5 exit 0 | so far: {"episodes_run": 60, "valid_episodes": 60, "aborted_episodes": 0, "collision_episodes": 49, "collision_rate": 0.8167, "success_rate": 0.9, "timeouts": 6,
+2026-12-13 17:47:54 chunk 3/5 starting
 == /root/share/evals/hg_iwr_generalization_2of2_pedsim_vmax0.5.out
 | hg_iwr_r14 | 279 | 0.993 | 2 | 0.93 | 0.405 | 50.3 | 32.5 | 0.564 | 1.1 | 1.77 | 0.0018 | 2.8e-05 | 0.00016 | 6e-06 | 0.18 | 0.3 |
 
