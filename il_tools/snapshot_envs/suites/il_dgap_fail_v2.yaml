@@ -1,0 +1,103 @@
+# il_dgap_fail_v2: 9 snapshot episodes (25 s each), made by il_tools/il_snapshot_suite.
+# Each starts from a snapshot saved with il_snapshot (source: /root/share/snapshots_dgap_fail); pedsim_vmax 0.25;
+# goal moved to <= 10.0 m from the start; spawn waypoint dropped (pedestrians head for their next waypoint).
+#    0 il_dgap_fail_v2_00.json <- snap_0_50ped_middle_start_v4_20261213-170258.json | note: in_crowd at 13.2 s (min dist 1.71 m) | source: 0_50ped_middle_start_v4.json
+#    1 il_dgap_fail_v2_01.json <- snap_0_50ped_middle_start_v4_20261213-170314.json | note: in_crowd at 8.3 s (min dist 1.13 m) | source: 0_50ped_middle_start_v4.json
+#    2 il_dgap_fail_v2_02.json <- snap_0_50ped_middle_start_v4_20261213-170342.json | note: in_crowd at 14.1 s (min dist 1.41 m) | source: 0_50ped_middle_start_v4.json
+#    3 il_dgap_fail_v2_03.json <- snap_0_50ped_middle_start_v4_20261213-170412.json | note: in_crowd at 10.7 s (min dist 1.84 m) | source: 0_50ped_middle_start_v4.json
+#    4 il_dgap_fail_v2_04.json <- snap_0_50ped_middle_start_v6_20261213-170128.json | note: contact at 21.6 s (min dist 0.43 m) | source: 0_50ped_middle_start_v6.json
+#    5 il_dgap_fail_v2_05.json <- snap_0_50ped_middle_start_v6_20261213-170446.json | note: in_crowd at 4.9 s (min dist 1.31 m) | source: 0_50ped_middle_start_v6.json
+#    6 il_dgap_fail_v2_06.json <- snap_0_50ped_middle_start_v6_20261213-170525.json | note: in_crowd at 6.9 s (min dist 0.71 m) | source: 0_50ped_middle_start_v6.json
+#    7 il_dgap_fail_v2_07.json <- snap_0_50ped_middle_start_v8_20261213-170608.json | note: in_crowd at 2.3 s (min dist 1.0 m) | source: 0_50ped_middle_start_v8.json
+#    8 il_dgap_fail_v2_08.json <- snap_0_50ped_middle_start_v8_20261213-170653.json | note: in_crowd at 5.5 s (min dist 1.22 m) | source: 0_50ped_middle_start_v8.json
+stages:
+  - name: il_dgap_fail_v2_00
+    episodes: 1
+    robot: rto
+    map: gru_learn
+    tm_robots: scenario
+    tm_obstacles: scenario
+    timeout: 25
+    config:
+      SCENARIO:
+        file: il_dgap_fail_v2_00.json
+  - name: il_dgap_fail_v2_01
+    episodes: 1
+    robot: rto
+    map: gru_learn
+    tm_robots: scenario
+    tm_obstacles: scenario
+    timeout: 25
+    config:
+      SCENARIO:
+        file: il_dgap_fail_v2_01.json
+  - name: il_dgap_fail_v2_02
+    episodes: 1
+    robot: rto
+    map: gru_learn
+    tm_robots: scenario
+    tm_obstacles: scenario
+    timeout: 25
+    config:
+      SCENARIO:
+        file: il_dgap_fail_v2_02.json
+  - name: il_dgap_fail_v2_03
+    episodes: 1
+    robot: rto
+    map: gru_learn
+    tm_robots: scenario
+    tm_obstacles: scenario
+    timeout: 25
+    config:
+      SCENARIO:
+        file: il_dgap_fail_v2_03.json
+  - name: il_dgap_fail_v2_04
+    episodes: 1
+    robot: rto
+    map: gru_learn
+    tm_robots: scenario
+    tm_obstacles: scenario
+    timeout: 25
+    config:
+      SCENARIO:
+        file: il_dgap_fail_v2_04.json
+  - name: il_dgap_fail_v2_05
+    episodes: 1
+    robot: rto
+    map: gru_learn
+    tm_robots: scenario
+    tm_obstacles: scenario
+    timeout: 25
+    config:
+      SCENARIO:
+        file: il_dgap_fail_v2_05.json
+  - name: il_dgap_fail_v2_06
+    episodes: 1
+    robot: rto
+    map: gru_learn
+    tm_robots: scenario
+    tm_obstacles: scenario
+    timeout: 25
+    config:
+      SCENARIO:
+        file: il_dgap_fail_v2_06.json
+  - name: il_dgap_fail_v2_07
+    episodes: 1
+    robot: rto
+    map: gru_learn
+    tm_robots: scenario
+    tm_obstacles: scenario
+    timeout: 25
+    config:
+      SCENARIO:
+        file: il_dgap_fail_v2_07.json
+  - name: il_dgap_fail_v2_08
+    episodes: 1
+    robot: rto
+    map: gru_learn
+    tm_robots: scenario
+    tm_obstacles: scenario
+    timeout: 25
+    config:
+      SCENARIO:
+        file: il_dgap_fail_v2_08.json
