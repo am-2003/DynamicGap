@@ -1,0 +1,15 @@
+T011 is done. The report is in `ops/silverbolt/done/T011_tables_now.md`, with `comparison.md` pasted in full and checked identical to the original. Nothing was started, stopped or changed.
+
+**Chunks with exit -11 (`move_base_flex` crash):**
+
+| stage | base_bc | hg_iwr_r14 |
+|---|---|---|
+| v3 | 0 of 5 | 1 of 7 (rerun) |
+| v10 | 0 of 5 | 0 of 5 |
+| sg7 | 6 of 12 | 8 of 14 |
+
+- **sg7 success rates:** the comparison shows success 1.0 for both models, but that leaves out the crashes. Each crashed sg7 chunk has one invalid episode, which is dropped. The crash rate is similar for both models, at 6 in 139 episodes for base_bc and 8 in 150 for hg_iwr_r14.
+- **sg11 base_bc:** there is no `so far:` line yet, because it is only written when a chunk ends. Chunk 1 of 5 is still running normally, with 24 of 30 episodes done at 18:10 EST. The first line should appear around 18:20.
+- **v7 and sg5:** both show "no finished episodes yet" because those stages were handed to jazz. The pooled table therefore covers only v3, v10 and sg7.
+
+Nothing is needed from a person.
