@@ -1,18 +1,18 @@
 # silverbolt heartbeat
-2026-12-14 06:34:55 EST
+2026-12-14 07:04:58 EST
 
 ```
- 06:34:55 up 9 days, 16:55,  1 user,  load average: 5.50, 4.77, 4.51
+ 07:04:58 up 9 days, 17:25,  1 user,  load average: 4.39, 6.16, 5.60
 /dev/sda2       1.8T  346G  1.4T  20% /
-container: Up 4 hours
+container: Up 5 hours
 running: 161 bash -ic mkdir -p /root/share/evals   il_eval_campaign '/root/arena_ws/src/planners/dynamic_gap/il_tools/eval_plans/hg_iwr_generalization_vmax025_projoff.ya
 231 python3 /root/arena_ws/src/planners/dynamic_gap/il_tools/il_eval_campaign /root/arena_ws/src/planners/dynamic_gap/il_tools/eval_plans/hg_iwr_generalization_
 323797 python3 /root/arena_ws/src/planners/dynamic_gap/il_tools/il_eval_repeat base_bc /root/il_data/models/aditya_ewan_r0_retrain_seed2 --stage il_eval_sg7_35p
-348962 /usr/bin/python3 /opt/ros/noetic/bin/roslaunch arena_bringup start_trials.launch tm_modules:=benchmark benchmark_resume:=true record_data:=true record_da
+419208 /usr/bin/python3 /opt/ros/noetic/bin/roslaunch arena_bringup start_trials.launch tm_modules:=benchmark benchmark_resume:=true record_data:=true record_da
 == /root/share/evals/hg_iwr_generalization_vmax025_projoff_1of2.out
-2026-12-14 05:22:18 chunk 1 collision clips: 4 contacts, 2 clips
-2026-12-14 05:22:18 chunk 1/10 exit 0 | so far: {"episodes_run": 11, "valid_episodes": 10, "aborted_episodes": 0, "collision_episodes": 2, "collision_rate": 0.2, "success_rate": 1.0, "timeouts": 0, "c
-2026-12-14 05:22:18 chunk 2/10 starting
+2026-12-14 06:01:20 chunk 3 collision clips: 20 contacts, 11 clips
+2026-12-14 06:01:20 chunk 3/10 exit 0 | so far: {"episodes_run": 41, "valid_episodes": 40, "aborted_episodes": 0, "collision_episodes": 15, "collision_rate": 0.375, "success_rate": 1.0, "timeouts": 0,
+2026-12-14 06:01:20 chunk 4/10 starting
 == /root/share/evals/hg_iwr_generalization_vmax025_projoff_1of1.out
 2026-12-14 01:15:19 [3/10] base_bc on il_eval_v7_50ped_bottom_right -> /root/share/evals/pedsim_vmax0.25_projop_off/repeat_v7_50ped_bottom_right_base_bc
 2026-12-14 01:15:19 base_bc: 5 x 30 episodes of il_eval_v7_50ped_bottom_right (il_eval_v7_50ped_bottom_right_x30.yaml), port 11312, model /root/il_data/models/aditya_ewan_r0_retrain_seed2
