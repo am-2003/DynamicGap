@@ -1,0 +1,444 @@
+# il_snapshots_v2: 40 snapshot episodes (25 s each), made by il_tools/il_snapshot_suite.
+# Each starts from a snapshot saved with il_snapshot (source: /root/share/snapshots); pedsim_vmax 0.25;
+# goal moved to <= 10.0 m from the start; spawn waypoint dropped (pedestrians head for their next waypoint).
+#    0 il_snapshots_v2_00.json <- snap_0_50ped_middle_start_v2_20261212-151657.json | note: service | source: 0_50ped_middle_start_v2.json
+#    1 il_snapshots_v2_01.json <- snap_0_50ped_middle_start_v2_20261212-151735.json | note: service | source: 0_50ped_middle_start_v2.json
+#    2 il_snapshots_v2_02.json <- snap_0_50ped_middle_start_v2_20261212-151821.json | note: service | source: 0_50ped_middle_start_v2.json
+#    3 il_snapshots_v2_03.json <- snap_0_50ped_middle_start_v2_20261212-151904.json | note: service | source: 0_50ped_middle_start_v2.json
+#    4 il_snapshots_v2_04.json <- snap_0_50ped_middle_start_v2_20261212-151913.json | note: service | source: 0_50ped_middle_start_v2.json
+#    5 il_snapshots_v2_05.json <- snap_0_50ped_middle_start_v2_20261212-151930.json | note: service | source: 0_50ped_middle_start_v2.json
+#    6 il_snapshots_v2_06.json <- snap_0_50ped_middle_start_v4_20261212-152012.json | note: service | source: 0_50ped_middle_start_v4.json
+#    7 il_snapshots_v2_07.json <- snap_0_50ped_middle_start_v4_20261212-152017.json | note: service | source: 0_50ped_middle_start_v4.json
+#    8 il_snapshots_v2_08.json <- snap_0_50ped_middle_start_v4_20261212-152026.json | note: service | source: 0_50ped_middle_start_v4.json
+#    9 il_snapshots_v2_09.json <- snap_0_50ped_middle_start_v4_20261212-152059.json | note: service | source: 0_50ped_middle_start_v4.json
+#   10 il_snapshots_v2_10.json <- snap_0_50ped_middle_start_v4_20261212-152319.json | note: service | source: 0_50ped_middle_start_v4.json
+#   11 il_snapshots_v2_11.json <- snap_0_50ped_middle_start_v4_20261212-152350.json | note: service | source: 0_50ped_middle_start_v4.json
+#   12 il_snapshots_v2_12.json <- snap_0_50ped_middle_start_v6_20261212-152429.json | note: service | source: 0_50ped_middle_start_v6.json
+#   13 il_snapshots_v2_13.json <- snap_0_50ped_middle_start_v6_20261212-152432.json | note: service | source: 0_50ped_middle_start_v6.json
+#   14 il_snapshots_v2_14.json <- snap_0_50ped_middle_start_v6_20261212-152442.json | note: service | source: 0_50ped_middle_start_v6.json
+#   15 il_snapshots_v2_15.json <- snap_0_50ped_middle_start_v6_20261212-152517.json | note: service | source: 0_50ped_middle_start_v6.json
+#   16 il_snapshots_v2_16.json <- snap_0_50ped_middle_start_v6_20261212-152523.json | note: service | source: 0_50ped_middle_start_v6.json
+#   17 il_snapshots_v2_17.json <- snap_0_50ped_middle_start_v6_20261212-152555.json | note: service | source: 0_50ped_middle_start_v6.json
+#   18 il_snapshots_v2_18.json <- snap_0_50ped_middle_start_v6_20261212-152557.json | note: service | source: 0_50ped_middle_start_v6.json
+#   19 il_snapshots_v2_19.json <- snap_0_50ped_middle_start_v6_20261212-152600.json | note: service | source: 0_50ped_middle_start_v6.json
+#   20 il_snapshots_v2_20.json <- snap_0_50ped_middle_start_v6_20261212-152632.json | note: service | source: 0_50ped_middle_start_v6.json
+#   21 il_snapshots_v2_21.json <- snap_0_50ped_middle_start_v6_20261212-152714.json | note: service | source: 0_50ped_middle_start_v6.json
+#   22 il_snapshots_v2_22.json <- snap_0_50ped_middle_start_v8_20261212-152749.json | note: service | source: 0_50ped_middle_start_v8.json
+#   23 il_snapshots_v2_23.json <- snap_0_50ped_middle_start_v8_20261212-152838.json | note: service | source: 0_50ped_middle_start_v8.json
+#   24 il_snapshots_v2_24.json <- snap_0_50ped_middle_start_v8_20261212-152847.json | note: service | source: 0_50ped_middle_start_v8.json
+#   25 il_snapshots_v2_25.json <- snap_0_50ped_middle_start_v8_20261212-153000.json | note: service | source: 0_50ped_middle_start_v8.json
+#   26 il_snapshots_v2_26.json <- snap_0_50ped_middle_start_v8_20261212-153009.json | note: service | source: 0_50ped_middle_start_v8.json
+#   27 il_snapshots_v2_27.json <- snap_smartgap_scenario6_20261212-151253.json | note: service | source: smartgap_scenario6.json
+#   28 il_snapshots_v2_28.json <- snap_smartgap_scenario6_20261212-151322.json | note: service | source: smartgap_scenario6.json
+#   29 il_snapshots_v2_29.json <- snap_smartgap_scenario6_20261212-151330.json | note: service | source: smartgap_scenario6.json
+#   30 il_snapshots_v2_30.json <- snap_smartgap_scenario6_20261212-151334.json | note: service | source: smartgap_scenario6.json
+#   31 il_snapshots_v2_31.json <- snap_smartgap_scenario6_20261212-151338.json | note: service | source: smartgap_scenario6.json
+#   32 il_snapshots_v2_32.json <- snap_smartgap_scenario6_20261212-151351.json | note: service | source: smartgap_scenario6.json
+#   33 il_snapshots_v2_33.json <- snap_smartgap_scenario6_20261212-151417.json | note: service | source: smartgap_scenario6.json
+#   34 il_snapshots_v2_34.json <- snap_smartgap_scenario8_20261212-151431.json | note: service | source: smartgap_scenario8.json
+#   35 il_snapshots_v2_35.json <- snap_smartgap_scenario8_20261212-151438.json | note: service | source: smartgap_scenario8.json
+#   36 il_snapshots_v2_36.json <- snap_smartgap_scenario8_20261212-151523.json | note: service | source: smartgap_scenario8.json
+#   37 il_snapshots_v2_37.json <- snap_smartgap_scenario8_20261212-151532.json | note: service | source: smartgap_scenario8.json
+#   38 il_snapshots_v2_38.json <- snap_smartgap_scenario8_20261212-151612.json | note: service | source: smartgap_scenario8.json
+#   39 il_snapshots_v2_39.json <- snap_smartgap_scenario8_20261212-151623.json | note: service | source: smartgap_scenario8.json
+stages:
+  - name: il_snapshots_v2_00
+    episodes: 1
+    robot: rto
+    map: gru_learn
+    tm_robots: scenario
+    tm_obstacles: scenario
+    timeout: 25
+    config:
+      SCENARIO:
+        file: il_snapshots_v2_00.json
+  - name: il_snapshots_v2_01
+    episodes: 1
+    robot: rto
+    map: gru_learn
+    tm_robots: scenario
+    tm_obstacles: scenario
+    timeout: 25
+    config:
+      SCENARIO:
+        file: il_snapshots_v2_01.json
+  - name: il_snapshots_v2_02
+    episodes: 1
+    robot: rto
+    map: gru_learn
+    tm_robots: scenario
+    tm_obstacles: scenario
+    timeout: 25
+    config:
+      SCENARIO:
+        file: il_snapshots_v2_02.json
+  - name: il_snapshots_v2_03
+    episodes: 1
+    robot: rto
+    map: gru_learn
+    tm_robots: scenario
+    tm_obstacles: scenario
+    timeout: 25
+    config:
+      SCENARIO:
+        file: il_snapshots_v2_03.json
+  - name: il_snapshots_v2_04
+    episodes: 1
+    robot: rto
+    map: gru_learn
+    tm_robots: scenario
+    tm_obstacles: scenario
+    timeout: 25
+    config:
+      SCENARIO:
+        file: il_snapshots_v2_04.json
+  - name: il_snapshots_v2_05
+    episodes: 1
+    robot: rto
+    map: gru_learn
+    tm_robots: scenario
+    tm_obstacles: scenario
+    timeout: 25
+    config:
+      SCENARIO:
+        file: il_snapshots_v2_05.json
+  - name: il_snapshots_v2_06
+    episodes: 1
+    robot: rto
+    map: gru_learn
+    tm_robots: scenario
+    tm_obstacles: scenario
+    timeout: 25
+    config:
+      SCENARIO:
+        file: il_snapshots_v2_06.json
+  - name: il_snapshots_v2_07
+    episodes: 1
+    robot: rto
+    map: gru_learn
+    tm_robots: scenario
+    tm_obstacles: scenario
+    timeout: 25
+    config:
+      SCENARIO:
+        file: il_snapshots_v2_07.json
+  - name: il_snapshots_v2_08
+    episodes: 1
+    robot: rto
+    map: gru_learn
+    tm_robots: scenario
+    tm_obstacles: scenario
+    timeout: 25
+    config:
+      SCENARIO:
+        file: il_snapshots_v2_08.json
+  - name: il_snapshots_v2_09
+    episodes: 1
+    robot: rto
+    map: gru_learn
+    tm_robots: scenario
+    tm_obstacles: scenario
+    timeout: 25
+    config:
+      SCENARIO:
+        file: il_snapshots_v2_09.json
+  - name: il_snapshots_v2_10
+    episodes: 1
+    robot: rto
+    map: gru_learn
+    tm_robots: scenario
+    tm_obstacles: scenario
+    timeout: 25
+    config:
+      SCENARIO:
+        file: il_snapshots_v2_10.json
+  - name: il_snapshots_v2_11
+    episodes: 1
+    robot: rto
+    map: gru_learn
+    tm_robots: scenario
+    tm_obstacles: scenario
+    timeout: 25
+    config:
+      SCENARIO:
+        file: il_snapshots_v2_11.json
+  - name: il_snapshots_v2_12
+    episodes: 1
+    robot: rto
+    map: gru_learn
+    tm_robots: scenario
+    tm_obstacles: scenario
+    timeout: 25
+    config:
+      SCENARIO:
+        file: il_snapshots_v2_12.json
+  - name: il_snapshots_v2_13
+    episodes: 1
+    robot: rto
+    map: gru_learn
+    tm_robots: scenario
+    tm_obstacles: scenario
+    timeout: 25
+    config:
+      SCENARIO:
+        file: il_snapshots_v2_13.json
+  - name: il_snapshots_v2_14
+    episodes: 1
+    robot: rto
+    map: gru_learn
+    tm_robots: scenario
+    tm_obstacles: scenario
+    timeout: 25
+    config:
+      SCENARIO:
+        file: il_snapshots_v2_14.json
+  - name: il_snapshots_v2_15
+    episodes: 1
+    robot: rto
+    map: gru_learn
+    tm_robots: scenario
+    tm_obstacles: scenario
+    timeout: 25
+    config:
+      SCENARIO:
+        file: il_snapshots_v2_15.json
+  - name: il_snapshots_v2_16
+    episodes: 1
+    robot: rto
+    map: gru_learn
+    tm_robots: scenario
+    tm_obstacles: scenario
+    timeout: 25
+    config:
+      SCENARIO:
+        file: il_snapshots_v2_16.json
+  - name: il_snapshots_v2_17
+    episodes: 1
+    robot: rto
+    map: gru_learn
+    tm_robots: scenario
+    tm_obstacles: scenario
+    timeout: 25
+    config:
+      SCENARIO:
+        file: il_snapshots_v2_17.json
+  - name: il_snapshots_v2_18
+    episodes: 1
+    robot: rto
+    map: gru_learn
+    tm_robots: scenario
+    tm_obstacles: scenario
+    timeout: 25
+    config:
+      SCENARIO:
+        file: il_snapshots_v2_18.json
+  - name: il_snapshots_v2_19
+    episodes: 1
+    robot: rto
+    map: gru_learn
+    tm_robots: scenario
+    tm_obstacles: scenario
+    timeout: 25
+    config:
+      SCENARIO:
+        file: il_snapshots_v2_19.json
+  - name: il_snapshots_v2_20
+    episodes: 1
+    robot: rto
+    map: gru_learn
+    tm_robots: scenario
+    tm_obstacles: scenario
+    timeout: 25
+    config:
+      SCENARIO:
+        file: il_snapshots_v2_20.json
+  - name: il_snapshots_v2_21
+    episodes: 1
+    robot: rto
+    map: gru_learn
+    tm_robots: scenario
+    tm_obstacles: scenario
+    timeout: 25
+    config:
+      SCENARIO:
+        file: il_snapshots_v2_21.json
+  - name: il_snapshots_v2_22
+    episodes: 1
+    robot: rto
+    map: gru_learn
+    tm_robots: scenario
+    tm_obstacles: scenario
+    timeout: 25
+    config:
+      SCENARIO:
+        file: il_snapshots_v2_22.json
+  - name: il_snapshots_v2_23
+    episodes: 1
+    robot: rto
+    map: gru_learn
+    tm_robots: scenario
+    tm_obstacles: scenario
+    timeout: 25
+    config:
+      SCENARIO:
+        file: il_snapshots_v2_23.json
+  - name: il_snapshots_v2_24
+    episodes: 1
+    robot: rto
+    map: gru_learn
+    tm_robots: scenario
+    tm_obstacles: scenario
+    timeout: 25
+    config:
+      SCENARIO:
+        file: il_snapshots_v2_24.json
+  - name: il_snapshots_v2_25
+    episodes: 1
+    robot: rto
+    map: gru_learn
+    tm_robots: scenario
+    tm_obstacles: scenario
+    timeout: 25
+    config:
+      SCENARIO:
+        file: il_snapshots_v2_25.json
+  - name: il_snapshots_v2_26
+    episodes: 1
+    robot: rto
+    map: gru_learn
+    tm_robots: scenario
+    tm_obstacles: scenario
+    timeout: 25
+    config:
+      SCENARIO:
+        file: il_snapshots_v2_26.json
+  - name: il_snapshots_v2_27
+    episodes: 1
+    robot: rto
+    map: gru_learn
+    tm_robots: scenario
+    tm_obstacles: scenario
+    timeout: 25
+    config:
+      SCENARIO:
+        file: il_snapshots_v2_27.json
+  - name: il_snapshots_v2_28
+    episodes: 1
+    robot: rto
+    map: gru_learn
+    tm_robots: scenario
+    tm_obstacles: scenario
+    timeout: 25
+    config:
+      SCENARIO:
+        file: il_snapshots_v2_28.json
+  - name: il_snapshots_v2_29
+    episodes: 1
+    robot: rto
+    map: gru_learn
+    tm_robots: scenario
+    tm_obstacles: scenario
+    timeout: 25
+    config:
+      SCENARIO:
+        file: il_snapshots_v2_29.json
+  - name: il_snapshots_v2_30
+    episodes: 1
+    robot: rto
+    map: gru_learn
+    tm_robots: scenario
+    tm_obstacles: scenario
+    timeout: 25
+    config:
+      SCENARIO:
+        file: il_snapshots_v2_30.json
+  - name: il_snapshots_v2_31
+    episodes: 1
+    robot: rto
+    map: gru_learn
+    tm_robots: scenario
+    tm_obstacles: scenario
+    timeout: 25
+    config:
+      SCENARIO:
+        file: il_snapshots_v2_31.json
+  - name: il_snapshots_v2_32
+    episodes: 1
+    robot: rto
+    map: gru_learn
+    tm_robots: scenario
+    tm_obstacles: scenario
+    timeout: 25
+    config:
+      SCENARIO:
+        file: il_snapshots_v2_32.json
+  - name: il_snapshots_v2_33
+    episodes: 1
+    robot: rto
+    map: gru_learn
+    tm_robots: scenario
+    tm_obstacles: scenario
+    timeout: 25
+    config:
+      SCENARIO:
+        file: il_snapshots_v2_33.json
+  - name: il_snapshots_v2_34
+    episodes: 1
+    robot: rto
+    map: gru_learn
+    tm_robots: scenario
+    tm_obstacles: scenario
+    timeout: 25
+    config:
+      SCENARIO:
+        file: il_snapshots_v2_34.json
+  - name: il_snapshots_v2_35
+    episodes: 1
+    robot: rto
+    map: gru_learn
+    tm_robots: scenario
+    tm_obstacles: scenario
+    timeout: 25
+    config:
+      SCENARIO:
+        file: il_snapshots_v2_35.json
+  - name: il_snapshots_v2_36
+    episodes: 1
+    robot: rto
+    map: gru_learn
+    tm_robots: scenario
+    tm_obstacles: scenario
+    timeout: 25
+    config:
+      SCENARIO:
+        file: il_snapshots_v2_36.json
+  - name: il_snapshots_v2_37
+    episodes: 1
+    robot: rto
+    map: gru_learn
+    tm_robots: scenario
+    tm_obstacles: scenario
+    timeout: 25
+    config:
+      SCENARIO:
+        file: il_snapshots_v2_37.json
+  - name: il_snapshots_v2_38
+    episodes: 1
+    robot: rto
+    map: gru_learn
+    tm_robots: scenario
+    tm_obstacles: scenario
+    timeout: 25
+    config:
+      SCENARIO:
+        file: il_snapshots_v2_38.json
+  - name: il_snapshots_v2_39
+    episodes: 1
+    robot: rto
+    map: gru_learn
+    tm_robots: scenario
+    tm_obstacles: scenario
+    timeout: 25
+    config:
+      SCENARIO:
+        file: il_snapshots_v2_39.json
