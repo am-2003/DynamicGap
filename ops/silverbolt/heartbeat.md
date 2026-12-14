@@ -1,18 +1,18 @@
 # silverbolt heartbeat
-2026-12-14 18:10:34 EST
+2026-12-14 18:40:38 EST
 
 ```
- 18:10:34 up 10 days,  4:31,  1 user,  load average: 6.21, 5.00, 4.89
-/dev/sda2       1.8T  358G  1.4T  21% /
+ 18:40:38 up 10 days,  5:01,  1 user,  load average: 5.72, 4.90, 4.65
+/dev/sda2       1.8T  359G  1.4T  21% /
 container: Up 16 hours
 running: 1134295 bash -ic mkdir -p /root/share/evals   il_eval_campaign '/root/arena_ws/src/planners/dynamic_gap/il_tools/eval_plans/hg_iwr_sg11_vmax025_projoff.yaml' --
 1134367 python3 /root/arena_ws/src/planners/dynamic_gap/il_tools/il_eval_campaign /root/arena_ws/src/planners/dynamic_gap/il_tools/eval_plans/hg_iwr_sg11_vmax02
 1134368 python3 /root/arena_ws/src/planners/dynamic_gap/il_tools/il_eval_repeat base_bc /root/il_data/models/aditya_ewan_r0_retrain_seed2 --stage il_eval_sg11_5
-1135999 /usr/bin/python3 /opt/ros/noetic/bin/roslaunch arena_bringup start_trials.launch tm_modules:=benchmark benchmark_resume:=true record_data:=true record_d
+1212271 /usr/bin/python3 /opt/ros/noetic/bin/roslaunch arena_bringup start_trials.launch tm_modules:=benchmark benchmark_resume:=true record_data:=true record_d
 == /root/share/evals/hg_iwr_sg11_vmax025_projoff_1of1.out
-2026-12-14 16:31:11 [1/2] base_bc on il_eval_sg11_50ped -> /root/share/evals/pedsim_vmax0.25_projop_off/repeat_sg11_50ped_base_bc
-2026-12-14 16:31:11 base_bc: 5 x 30 episodes of il_eval_sg11_50ped (il_eval_sg11_50ped_x30.yaml), port 11312, model /root/il_data/models/aditya_ewan_r0_retrain_seed2
-2026-12-14 16:31:11 chunk 1/5 starting
+2026-12-14 17:31:14 chunk 1 collision clips: 162 contacts, 85 clips
+2026-12-14 17:31:14 chunk 1/5 exit 0 | so far: {"episodes_run": 30, "valid_episodes": 30, "aborted_episodes": 0, "collision_episodes": 30, "collision_rate": 1.0, "success_rate": 0.8667, "timeouts": 4,
+2026-12-14 17:31:14 chunk 2/5 starting
 == /root/share/evals/hg_iwr_generalization_vmax025_projoff_1of2.out
 | hg_iwr_r14 | 472 | 1.0 | 0 | 4.14 | 0.737 | 42.1 | 24.9 | 0.349 | 5.9 | 1.37 | 0.12 | 0.56 | 7.5e-05 | 7e-31 | 3.2e-08 | 0.44 |
 
