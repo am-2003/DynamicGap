@@ -1,0 +1,10 @@
+sg11 is queued for both models (`base_bc`, then `hg_iwr_r14`) and will start by itself once shard 1/2 finishes on silverbolt. I didn't touch the running shard, and it is still going.
+
+- **Stage:** it is `il_eval_sg11_50ped`, with 50 pedestrians on map `gru_learn`. The suite md5 still matches. sg11 has no shelves, so it is listed plain with chunk 30.
+- **Plan:** `hg_iwr_sg11_vmax025_projoff.yaml` differs from the original only in its name and stages. The dry run gives exactly 2 jobs, and the original plan file is unchanged.
+- **Waiting script:** `~/start_sg11_after_shard.sh` is running detached (PID 1979095). I tested its checks for a finished shard, an idle container and the two settings. The `xhost` and launch steps will run for the first time when the shard ends.
+- **Shard 1/2 now:** it is on job 5 of 6 (`base_bc` on sg7), in chunk 10 of 10. Top-up chunks are likely after that, then `hg_iwr_r14` on sg7 and the comparison.
+
+**If something goes wrong:** sg11 won't start if the shard dies before its comparison step or the PC reboots. After a reboot the script has to be started again by hand. `~/start_sg11_after_shard.log` ends with `finished` on success, and an `ERROR:` line means it stopped early and sg11 may not be running.
+
+Nothing is needed from a person now. The full report is in `ops/silverbolt/done/T010_queue_sg11_after_shard.md`.
