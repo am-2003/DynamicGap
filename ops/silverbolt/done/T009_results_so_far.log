@@ -1,0 +1,16 @@
+The pooling is finished and the report is written to `ops/silverbolt/done/T009_results_so_far.md`. Nothing was started, stopped, moved or deleted.
+
+| stage | model | valid | success | timeouts | any_contact | contacts/ep | closest median (m) | time to goal (s) |
+|---|---|---|---|---|---|---|---|---|
+| v3_50ped_bottom_left | base_bc | 150 | 84.7 % | 23 | 85.3 % | 5.42 | 0.258 | 53.25 |
+| v3_50ped_bottom_left | hg_iwr_r14 | 180 | 100 % | 0 | 91.1 % | 4.27 | 0.182 | 30.35 |
+| v10_50ped_bottom_right | base_bc | 150 | 100 % | 0 | 77.3 % | 1.94 | 0.259 | 22.66 |
+| v10_50ped_bottom_right | hg_iwr_r14 | 150 | 100 % | 0 | 36.7 % | 0.69 | 0.619 | 22.97 |
+| sg7_35ped_shelves | base_bc (still running) | 71 | 100 % | 0 | 39.4 % | 2.21 | 0.619 | 58.98 |
+
+- **v10:** hg_iwr_r14 has contact in about half as many episodes as base_bc, at the same time to goal.
+- **v3:** the result is mixed. hg_iwr_r14 has no timeouts and is faster, but it has contact in slightly more episodes and passes closer to pedestrians. No significance test was run on any stage.
+- **sg7 crashes:** `move_base_flex` segfaulted in 4 of the 7 finished chunks. Those crashed episodes are dropped as invalid, so the 100 % success does not count them.
+- **sg7 timing:** base_bc can reach at most 116 valid episodes in its planned chunks, below the 130 minimum, so the campaign will add more. At the current rate that is roughly 2.5 more hours before hg_iwr_r14 starts on sg7.
+
+Nothing is needed from a person.
