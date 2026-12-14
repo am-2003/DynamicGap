@@ -1,18 +1,18 @@
 # silverbolt heartbeat
-2026-12-14 01:33:23 EST
+2026-12-14 02:04:25 EST
 
 ```
- 01:33:23 up 9 days, 11:54,  1 user,  load average: 3.59, 4.06, 3.90
-/dev/sda2       1.8T  340G  1.4T  20% /
+ 02:04:25 up 9 days, 12:25,  1 user,  load average: 5.85, 5.04, 4.61
+/dev/sda2       1.8T  341G  1.4T  20% /
 container: Up 10 hours
 running: 2808 bash -ic mkdir -p /root/share/evals   il_eval_campaign '/root/arena_ws/src/planners/dynamic_gap/il_tools/eval_plans/hg_iwr_generalization_vmax025_projoff.y
 2879 python3 /root/arena_ws/src/planners/dynamic_gap/il_tools/il_eval_campaign /root/arena_ws/src/planners/dynamic_gap/il_tools/eval_plans/hg_iwr_generalization
 575227 python3 /root/arena_ws/src/planners/dynamic_gap/il_tools/il_eval_repeat hg_iwr_r14 /root/il_data/models/aditya_ewan_hg_iwr_r14_seed0 --stage il_eval_v3_5
-576857 /usr/bin/python3 /opt/ros/noetic/bin/roslaunch arena_bringup start_trials.launch tm_modules:=benchmark benchmark_resume:=true record_data:=true record_da
+622924 /usr/bin/python3 /opt/ros/noetic/bin/roslaunch arena_bringup start_trials.launch tm_modules:=benchmark benchmark_resume:=true record_data:=true record_da
 == /root/share/evals/hg_iwr_generalization_vmax025_projoff_1of1.out
-2026-12-14 00:15:15 chunk 3 done before, skipped
-2026-12-14 00:15:15 chunk 4 done before, skipped
-2026-12-14 00:15:15 chunk 5/6 starting
+2026-12-14 00:45:34 chunk 5 collision clips: 116 contacts, 64 clips
+2026-12-14 00:45:34 chunk 5/6 exit 0 | so far: {"episodes_run": 150, "valid_episodes": 150, "aborted_episodes": 0, "collision_episodes": 135, "collision_rate": 0.9, "success_rate": 1.0, "timeouts": 0,
+2026-12-14 00:45:34 chunk 6/6 starting
 == /root/share/evals/hg_iwr_generalization_2of2_pedsim_vmax0.5.out
 | hg_iwr_r14 | 279 | 0.993 | 2 | 0.93 | 0.405 | 50.3 | 32.5 | 0.564 | 1.1 | 1.77 | 0.0018 | 2.8e-05 | 0.00016 | 6e-06 | 0.18 | 0.3 |
 
