@@ -1,18 +1,18 @@
 # jazz heartbeat
-2026-12-14 03:07:27 EST
+2026-12-14 03:37:30 EST
 
 ```
- 03:07:27 up 21 days, 10:11,  1 user,  load average: 11.64, 9.42, 8.22
-/dev/nvme1n1p2  1.9T  184G  1.6T  11% /
-container: Up 33 hours
+ 03:37:30 up 21 days, 10:41,  1 user,  load average: 9.35, 8.18, 7.97
+/dev/nvme1n1p2  1.9T  185G  1.6T  11% /
+container: Up 34 hours
 running: 276774 bash -ic mkdir -p /root/share/evals   il_eval_campaign '/root/arena_ws/src/planners/dynamic_gap/il_tools/eval_plans/hg_iwr_generalization_vmax025_projoff
 276846 python3 /root/arena_ws/src/planners/dynamic_gap/il_tools/il_eval_campaign /root/arena_ws/src/planners/dynamic_gap/il_tools/eval_plans/hg_iwr_generalizati
 276847 python3 /root/arena_ws/src/planners/dynamic_gap/il_tools/il_eval_repeat base_bc /root/il_data/models/aditya_ewan_r0_retrain_seed2 --stage il_eval_v7_50pe
-316005 /usr/bin/python3 /opt/ros/noetic/bin/roslaunch arena_bringup start_trials.launch tm_modules:=benchmark benchmark_resume:=true record_data:=true record_da
+377124 /usr/bin/python3 /opt/ros/noetic/bin/roslaunch arena_bringup start_trials.launch tm_modules:=benchmark benchmark_resume:=true record_data:=true record_da
 == /root/share/evals/hg_iwr_generalization_vmax025_projoff_2of2.out
-2026-12-14 01:40:14 chunk 1 collision clips: 46 contacts, 27 clips
-2026-12-14 01:40:14 chunk 1/5 exit 0 | so far: {"episodes_run": 16, "valid_episodes": 15, "aborted_episodes": 0, "collision_episodes": 15, "collision_rate": 1.0, "success_rate": 1.0, "timeouts": 0, "c
-2026-12-14 01:40:14 chunk 2/5 starting
+2026-12-14 02:28:35 chunk 2 collision clips: 99 contacts, 57 clips
+2026-12-14 02:28:35 chunk 2/5 exit 0 | so far: {"episodes_run": 46, "valid_episodes": 45, "aborted_episodes": 0, "collision_episodes": 43, "collision_rate": 0.9556, "success_rate": 1.0, "timeouts": 0,
+2026-12-14 02:28:35 chunk 3/5 starting
 == /root/share/evals/hg_iwr_generalization_1of2_pedsim_vmax0.5.out
 | hg_iwr_r14 | 437 | 1.0 | 0 | 1.22 | 0.453 | 40.5 | 25.8 | 0.541 | 1.81 | 1.68 | 5.5e-15 | 2.2e-18 | 6.6e-22 | 5e-46 | 1.3e-11 | 3.9e-16 |
 
