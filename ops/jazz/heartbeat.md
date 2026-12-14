@@ -1,18 +1,18 @@
 # jazz heartbeat
-2026-12-14 12:23:52 EST
+2026-12-14 12:53:55 EST
 
 ```
- 12:23:52 up 21 days, 19:27,  1 user,  load average: 6.04, 7.65, 8.01
-/dev/nvme1n1p2  1.9T  197G  1.6T  12% /
-container: Up 42 hours
+ 12:53:55 up 21 days, 19:58,  1 user,  load average: 7.02, 6.67, 6.64
+/dev/nvme1n1p2  1.9T  198G  1.6T  12% /
+container: Up 43 hours
 running: 276774 bash -ic mkdir -p /root/share/evals   il_eval_campaign '/root/arena_ws/src/planners/dynamic_gap/il_tools/eval_plans/hg_iwr_generalization_vmax025_projoff
 276846 python3 /root/arena_ws/src/planners/dynamic_gap/il_tools/il_eval_campaign /root/arena_ws/src/planners/dynamic_gap/il_tools/eval_plans/hg_iwr_generalizati
 833963 python3 /root/arena_ws/src/planners/dynamic_gap/il_tools/il_eval_repeat base_bc /root/il_data/models/aditya_ewan_r0_retrain_seed2 --stage il_eval_sg5_35p
-835728 /usr/bin/python3 /opt/ros/noetic/bin/roslaunch arena_bringup start_trials.launch tm_modules:=benchmark benchmark_resume:=true record_data:=true record_da
+857452 /usr/bin/python3 /opt/ros/noetic/bin/roslaunch arena_bringup start_trials.launch tm_modules:=benchmark benchmark_resume:=true record_data:=true record_da
 == /root/share/evals/hg_iwr_generalization_vmax025_projoff_2of2.out
-2026-12-14 11:12:43 [3/4] base_bc on il_eval_sg5_35ped_shelves -> /root/share/evals/pedsim_vmax0.25_projop_off/repeat_sg5_35ped_shelves_base_bc
-2026-12-14 11:12:43 base_bc: 10 x 15 episodes of il_eval_sg5_35ped_shelves (il_eval_sg5_35ped_shelves_x15.yaml), port 11312, model /root/il_data/models/aditya_ewan_r0_retrain_seed2
-2026-12-14 11:12:43 chunk 1/10 starting
+2026-12-14 11:40:21 chunk 1 collision clips: 19 contacts, 10 clips
+2026-12-14 11:40:21 chunk 1/10 exit 0 | so far: {"episodes_run": 8, "valid_episodes": 7, "aborted_episodes": 0, "collision_episodes": 5, "collision_rate": 0.7143, "success_rate": 1.0, "timeouts": 0, "
+2026-12-14 11:40:21 chunk 2/10 starting
 == /root/share/evals/hg_iwr_generalization_1of2_pedsim_vmax0.5.out
 | hg_iwr_r14 | 437 | 1.0 | 0 | 1.22 | 0.453 | 40.5 | 25.8 | 0.541 | 1.81 | 1.68 | 5.5e-15 | 2.2e-18 | 6.6e-22 | 5e-46 | 1.3e-11 | 3.9e-16 |
 
