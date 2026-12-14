@@ -1,17 +1,18 @@
 # jazz heartbeat
-2026-12-14 02:37:24 EST
+2026-12-14 03:07:27 EST
 
 ```
- 02:37:24 up 21 days,  9:41,  1 user,  load average: 1.71, 4.70, 5.49
-/dev/nvme1n1p2  1.9T  183G  1.6T  11% /
+ 03:07:27 up 21 days, 10:11,  1 user,  load average: 11.64, 9.42, 8.22
+/dev/nvme1n1p2  1.9T  184G  1.6T  11% /
 container: Up 33 hours
 running: 276774 bash -ic mkdir -p /root/share/evals   il_eval_campaign '/root/arena_ws/src/planners/dynamic_gap/il_tools/eval_plans/hg_iwr_generalization_vmax025_projoff
 276846 python3 /root/arena_ws/src/planners/dynamic_gap/il_tools/il_eval_campaign /root/arena_ws/src/planners/dynamic_gap/il_tools/eval_plans/hg_iwr_generalizati
 276847 python3 /root/arena_ws/src/planners/dynamic_gap/il_tools/il_eval_repeat base_bc /root/il_data/models/aditya_ewan_r0_retrain_seed2 --stage il_eval_v7_50pe
+316005 /usr/bin/python3 /opt/ros/noetic/bin/roslaunch arena_bringup start_trials.launch tm_modules:=benchmark benchmark_resume:=true record_data:=true record_da
 == /root/share/evals/hg_iwr_generalization_vmax025_projoff_2of2.out
-2026-12-14 00:22:07 [1/4] base_bc on il_eval_v7_50ped_bottom_right -> /root/share/evals/pedsim_vmax0.25_projop_off/repeat_v7_50ped_bottom_right_base_bc
-2026-12-14 00:22:07 base_bc: 5 x 30 episodes of il_eval_v7_50ped_bottom_right (il_eval_v7_50ped_bottom_right_x30.yaml), port 11312, model /root/il_data/models/aditya_ewan_r0_retrain_seed2
-2026-12-14 00:22:07 chunk 1/5 starting
+2026-12-14 01:40:14 chunk 1 collision clips: 46 contacts, 27 clips
+2026-12-14 01:40:14 chunk 1/5 exit 0 | so far: {"episodes_run": 16, "valid_episodes": 15, "aborted_episodes": 0, "collision_episodes": 15, "collision_rate": 1.0, "success_rate": 1.0, "timeouts": 0, "c
+2026-12-14 01:40:14 chunk 2/5 starting
 == /root/share/evals/hg_iwr_generalization_1of2_pedsim_vmax0.5.out
 | hg_iwr_r14 | 437 | 1.0 | 0 | 1.22 | 0.453 | 40.5 | 25.8 | 0.541 | 1.81 | 1.68 | 5.5e-15 | 2.2e-18 | 6.6e-22 | 5e-46 | 1.3e-11 | 3.9e-16 |
 
