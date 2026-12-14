@@ -1,0 +1,13 @@
+The switch to shard 1/2 is set up and waiting, but it hasn't happened yet because job 2 (`hg_iwr_r14` on v3) is still running. `~/switch_to_shard1of2.sh` is running detached (PID 1009397) and will act once `status.csv` has 2 rows. Its syntax is checked, but the stop, move and restart steps are untested until then.
+
+- **Checks:** `status.csv` has 1 row and the plan's md5 matches the expected value. This shard covers v3, v10 and sg7. The other checksums are in the report for jazz to compare.
+- **Job 2:** it has 120 valid episodes and needs 130. Chunk 5 gave none because `move_base_flex` crashed, so the campaign is already rerunning it. I expect job 2 to finish around 02:15–02:30 EST if nothing else crashes.
+- **Changes from the task:**
+    - Job 3's partial output is moved from inside the container, because root owns those folders.
+    - If the container restart, the move or `xhost` fails, the script stops without starting anything. The PC would then sit idle with an `ERROR` line in `~/switch_to_shard1of2.log`.
+- **v3 may not be fully skipped:** if the chunk 5 rerun also gives no episodes, the restarted shard will try that chunk again before v10.
+- **Until the switch is done:** don't restart the container, start another simulation, or log out of the desktop on this PC.
+
+Afterwards, `~/switch_to_shard1of2.log` should end with `switch finished`, and `campaign.log` should show job `[3/6]` as `base_bc` on v10.
+
+The report is in `ops/silverbolt/done/T007_hand_v7_sg5_to_jazz.md`.
