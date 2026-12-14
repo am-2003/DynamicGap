@@ -1,18 +1,18 @@
 # jazz heartbeat
-2026-12-14 09:08:44 EST
+2026-12-14 09:53:34 EST
 
 ```
- 09:08:44 up 21 days, 16:12,  1 user,  load average: 6.14, 5.14, 5.20
-/dev/nvme1n1p2  1.9T  192G  1.6T  11% /
-container: Up 39 hours
+ 09:53:34 up 21 days, 16:57,  1 user,  load average: 6.22, 7.99, 6.93
+/dev/nvme1n1p2  1.9T  193G  1.6T  11% /
+container: Up 40 hours
 running: 276774 bash -ic mkdir -p /root/share/evals   il_eval_campaign '/root/arena_ws/src/planners/dynamic_gap/il_tools/eval_plans/hg_iwr_generalization_vmax025_projoff
 276846 python3 /root/arena_ws/src/planners/dynamic_gap/il_tools/il_eval_campaign /root/arena_ws/src/planners/dynamic_gap/il_tools/eval_plans/hg_iwr_generalizati
 561037 python3 /root/arena_ws/src/planners/dynamic_gap/il_tools/il_eval_repeat hg_iwr_r14 /root/il_data/models/aditya_ewan_hg_iwr_r14_seed0 --stage il_eval_v7_5
-621968 /usr/bin/python3 /opt/ros/noetic/bin/roslaunch arena_bringup start_trials.launch tm_modules:=benchmark benchmark_resume:=true record_data:=true record_da
+637610 /usr/bin/python3 /opt/ros/noetic/bin/roslaunch arena_bringup start_trials.launch tm_modules:=benchmark benchmark_resume:=true record_data:=true record_da
 == /root/share/evals/hg_iwr_generalization_vmax025_projoff_2of2.out
-2026-12-14 07:23:22 chunk 2 collision clips: 42 contacts, 27 clips
-2026-12-14 07:23:22 chunk 2/5 exit 0 | so far: {"episodes_run": 33, "valid_episodes": 31, "aborted_episodes": 0, "collision_episodes": 23, "collision_rate": 0.7419, "success_rate": 1.0, "timeouts": 0,
-2026-12-14 07:23:22 chunk 3/5 starting
+2026-12-14 08:40:49 chunk 3 collision clips: 13 contacts, 7 clips
+2026-12-14 08:40:49 chunk 3/5 exit 0 | so far: {"episodes_run": 39, "valid_episodes": 36, "aborted_episodes": 0, "collision_episodes": 28, "collision_rate": 0.7778, "success_rate": 1.0, "timeouts": 0,
+2026-12-14 08:40:49 chunk 4/5 starting
 == /root/share/evals/hg_iwr_generalization_1of2_pedsim_vmax0.5.out
 | hg_iwr_r14 | 437 | 1.0 | 0 | 1.22 | 0.453 | 40.5 | 25.8 | 0.541 | 1.81 | 1.68 | 5.5e-15 | 2.2e-18 | 6.6e-22 | 5e-46 | 1.3e-11 | 3.9e-16 |
 
