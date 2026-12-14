@@ -1,0 +1,12 @@
+The results so far are in `ops/silverbolt/done/T008_results_so_far.md`. I started, stopped, moved and deleted nothing. Only one stage, `v3_50ped_bottom_left`, has data on this PC:
+
+| stage | model | valid | success | timeouts | any_contact | contacts/ep | closest median (m) | time to goal (s) |
+|---|---|---|---|---|---|---|---|---|
+| v3_50ped_bottom_left | base_bc | 150 | 0.847 | 23 | 128 | 5.42 | 0.258 | 53.25 |
+| v3_50ped_bottom_left | hg_iwr_r14 | 150 | 1.000 | 0 | 135 | 4.26 | 0.182 | 30.31 |
+
+- **Reading the numbers:** hg_iwr_r14 reaches the goal every time and faster, with fewer contacts per episode. However, slightly more of its episodes have a contact, and its median closest distance is smaller. I ran no significance test. Time to goal covers only episodes that reached the goal.
+- **Planner crash:** in hg_iwr_r14's first chunk 5, `move_base_flex` segfaulted during the first episode. That chunk gave no episodes and lost about 73 minutes. It was rerun successfully, and the crashed attempt is not in the table, so the 100% success does not count it.
+- **Still running:** hg_iwr_r14's last 30 episodes are recording normally and should finish around 02:15 EST. `switch_to_shard1of2.log` shows the switch script still waiting for that job.
+
+Nothing is needed from a person.
