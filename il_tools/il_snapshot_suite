@@ -54,14 +54,35 @@ def move_goal(scen, goal_dist):
     return d, goal_dist
 
 
+def drop_spawn_waypoint(scen):
+    """Remove a first waypoint equal to the spawn when at least two waypoints follow. pedsim's
+    waypoint_mode 1 is RANDOM: with [spawn, next, previous] the spawn is reached at once and then
+    'previous' is picked about half the time, so pedestrians turned back. With [next, previous] the
+    first destination is always 'next' (pedsim starts with waypoints[0]) and then it alternates."""
+    n = 0
+    for d in scen["obstacles"].get("dynamic", []):
+        w = d.get("waypoints") or []
+        if len(w) >= 3 and math.hypot(w[0][0] - d["pos"][0], w[0][1] - d["pos"][1]) < 0.05:
+            d["waypoints"] = w[1:]
+            n += 1
+    return n
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("snapshot_dir", nargs="?", default="/root/share/snapshots")
     ap.add_argument("--name", default="il_snapshots_v1", help="suite name and scenario file prefix")
-    ap.add_argument("--timeout", type=float, default=15.0, help="seconds per episode")
+    ap.add_argument("--timeout", type=float, default=25.0, help="seconds per episode")
     ap.add_argument("--episodes", type=int, default=1, help="episodes per snapshot")
-    ap.add_argument("--goal-dist", type=float, default=6.0, help="max start-goal distance in m (0: keep the goal)")
+    ap.add_argument("--goal-dist", type=float, default=10.0, help="max start-goal distance in m (0: keep the goal)")
     ap.add_argument("--map", default="gru_learn")
+    ap.add_argument("--peds", type=int, help="only snapshots with exactly this many pedestrians (stages with fewer "
+                    "pedestrians after more leave stale circles in RViz's pedestrian display)")
+    ap.add_argument("--select", help="which snapshots to use, by position in the sorted list: a Y/N string "
+                    "(e.g. YNNY...) or a comma list of indices (0-based); default all")
+    ap.add_argument("--keep-spawn-waypoint", action="store_true",
+                    help="keep the spawn point as the first waypoint (default: drop it; with pedsim's RANDOM "
+                         "waypoint_mode 1 it made about half the pedestrians turn back toward where they came from)")
     ap.add_argument("--robot", default="rto")
     ap.add_argument("--src-root", default="/root/arena_ws/src")
     ap.add_argument("--scenarios-dir")
@@ -74,6 +95,15 @@ def main():
                    if not f.endswith(".meta.json"))
     if not snaps:
         sys.exit("no snap_*.json in " + args.snapshot_dir)
+    if args.select:
+        sel = args.select.strip()
+        if set(sel.upper()) <= {"Y", "N"}:
+            if len(sel) != len(snaps):
+                sys.exit("--select has {} Y/N but there are {} snapshots".format(len(sel), len(snaps)))
+            snaps = [f for f, c in zip(snaps, sel.upper()) if c == "Y"]
+        else:
+            idx = [int(x) for x in sel.split(",") if x.strip()]
+            snaps = [snaps[i] for i in idx]
     scen_dir = args.scenarios_dir or find_dir(args.src_root, "CS1_reopening.json")
     suite_dir = args.suites_dir or find_dir(args.src_root, "il_dataset_small_v1.yaml")
     if not scen_dir or not suite_dir:
@@ -83,14 +113,20 @@ def main():
         sys.exit("{} exists; use another --name or --force".format(suite_path))
 
     stages, notes = [], []
-    for i, f in enumerate(snaps):
+    i = -1
+    for f in snaps:
         with open(f) as fh:
             scen = json.load(fh)
         meta = {}
         if os.path.exists(f[:-5] + ".meta.json"):
             with open(f[:-5] + ".meta.json") as fh:
                 meta = json.load(fh)
+        if args.peds is not None and len(scen["obstacles"].get("dynamic", [])) != args.peds:
+            print("   skip {} ({} pedestrians)".format(os.path.basename(f), len(scen["obstacles"].get("dynamic", []))))
+            continue
+        dropped = 0 if args.keep_spawn_waypoint else drop_spawn_waypoint(scen)
         old, new = move_goal(scen, args.goal_dist)
+        i += 1
         out = "{}_{:02d}.json".format(args.name, i)
         n_ped = len(scen["obstacles"].get("dynamic", []))
         n_static = len(scen["obstacles"].get("static", []))
@@ -111,11 +147,14 @@ def main():
             with open(dst, "w") as fh:
                 json.dump(scen, fh, indent=2)
 
+    if not stages:
+        sys.exit("no snapshots left after --select/--peds: nothing written")
     lines = [
         "# {}: {} snapshot episodes ({} s each), made by il_tools/il_snapshot_suite.".format(
             args.name, len(stages) * args.episodes, int(args.timeout)),
-        "# Each starts from a snapshot saved with il_snapshot during MGS collection on training",
-        "# scenarios (il_bc_snapshot_v1, pedsim_vmax 0.25); goal moved to <= {} m from the start.".format(args.goal_dist),
+        "# Each starts from a snapshot saved with il_snapshot (source: {}); pedsim_vmax 0.25;".format(os.path.abspath(args.snapshot_dir)),
+        "# goal moved to <= {} m from the start; spawn waypoint {}.".format(
+            args.goal_dist, "kept" if args.keep_spawn_waypoint else "dropped (pedestrians head for their next waypoint)"),
     ] + notes + ["stages:"]
     for i, out in stages:
         lines += [
