@@ -1,14 +1,13 @@
 # jazz heartbeat
-2026-12-14 02:07:21 EST
+2026-12-14 02:37:24 EST
 
 ```
- 02:07:21 up 21 days,  9:11,  1 user,  load average: 5.22, 5.19, 5.74
+ 02:37:24 up 21 days,  9:41,  1 user,  load average: 1.71, 4.70, 5.49
 /dev/nvme1n1p2  1.9T  183G  1.6T  11% /
-container: Up 32 hours
+container: Up 33 hours
 running: 276774 bash -ic mkdir -p /root/share/evals   il_eval_campaign '/root/arena_ws/src/planners/dynamic_gap/il_tools/eval_plans/hg_iwr_generalization_vmax025_projoff
 276846 python3 /root/arena_ws/src/planners/dynamic_gap/il_tools/il_eval_campaign /root/arena_ws/src/planners/dynamic_gap/il_tools/eval_plans/hg_iwr_generalizati
 276847 python3 /root/arena_ws/src/planners/dynamic_gap/il_tools/il_eval_repeat base_bc /root/il_data/models/aditya_ewan_r0_retrain_seed2 --stage il_eval_v7_50pe
-278608 /usr/bin/python3 /opt/ros/noetic/bin/roslaunch arena_bringup start_trials.launch tm_modules:=benchmark benchmark_resume:=true record_data:=true record_da
 == /root/share/evals/hg_iwr_generalization_vmax025_projoff_2of2.out
 2026-12-14 00:22:07 [1/4] base_bc on il_eval_v7_50ped_bottom_right -> /root/share/evals/pedsim_vmax0.25_projop_off/repeat_v7_50ped_bottom_right_base_bc
 2026-12-14 00:22:07 base_bc: 5 x 30 episodes of il_eval_v7_50ped_bottom_right (il_eval_v7_50ped_bottom_right_x30.yaml), port 11312, model /root/il_data/models/aditya_ewan_r0_retrain_seed2
