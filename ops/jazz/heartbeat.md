@@ -1,18 +1,18 @@
 # jazz heartbeat
-2026-12-14 21:25:38 EST
+2026-12-14 21:55:41 EST
 
 ```
- 21:25:38 up 22 days,  4:29,  1 user,  load average: 4.08, 5.04, 5.57
-/dev/nvme1n1p2  1.9T  207G  1.6T  12% /
+ 21:55:41 up 22 days,  4:59,  1 user,  load average: 7.24, 5.71, 5.56
+/dev/nvme1n1p2  1.9T  208G  1.6T  12% /
 container: Up 2 days
 running: 276774 bash -ic mkdir -p /root/share/evals   il_eval_campaign '/root/arena_ws/src/planners/dynamic_gap/il_tools/eval_plans/hg_iwr_generalization_vmax025_projoff
 276846 python3 /root/arena_ws/src/planners/dynamic_gap/il_tools/il_eval_campaign /root/arena_ws/src/planners/dynamic_gap/il_tools/eval_plans/hg_iwr_generalizati
 1227330 python3 /root/arena_ws/src/planners/dynamic_gap/il_tools/il_eval_repeat hg_iwr_r14 /root/il_data/models/aditya_ewan_hg_iwr_r14_seed0 --stage il_eval_sg5
-1288048 /usr/bin/python3 /opt/ros/noetic/bin/roslaunch arena_bringup start_trials.launch tm_modules:=benchmark benchmark_resume:=true record_data:=true record_d
+1298880 /usr/bin/python3 /opt/ros/noetic/bin/roslaunch arena_bringup start_trials.launch tm_modules:=benchmark benchmark_resume:=true record_data:=true record_d
 == /root/share/evals/hg_iwr_generalization_vmax025_projoff_2of2.out
-2026-12-14 19:58:57 chunk 3 collision clips: 0 contacts, 0 clips
-2026-12-14 19:58:57 chunk 3/10 exit 0 | so far: {"episodes_run": 21, "valid_episodes": 18, "aborted_episodes": 0, "collision_episodes": 4, "collision_rate": 0.2222, "success_rate": 0.9444, "timeouts":
-2026-12-14 19:58:57 chunk 4/10 starting
+2026-12-14 20:35:13 chunk 4 collision clips: 11 contacts, 4 clips
+2026-12-14 20:35:13 chunk 4/10 exit 0 | so far: {"episodes_run": 23, "valid_episodes": 19, "aborted_episodes": 0, "collision_episodes": 5, "collision_rate": 0.2632, "success_rate": 0.9474, "timeouts":
+2026-12-14 20:35:13 chunk 5/10 starting
 == /root/share/evals/hg_iwr_generalization_1of2_pedsim_vmax0.5.out
 | hg_iwr_r14 | 437 | 1.0 | 0 | 1.22 | 0.453 | 40.5 | 25.8 | 0.541 | 1.81 | 1.68 | 5.5e-15 | 2.2e-18 | 6.6e-22 | 5e-46 | 1.3e-11 | 3.9e-16 |
 
