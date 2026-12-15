@@ -1,17 +1,18 @@
 # silverbolt heartbeat
-2026-12-14 21:40:57 EST
+2026-12-14 22:11:01 EST
 
 ```
- 21:40:57 up 10 days,  8:01,  1 user,  load average: 1.49, 3.00, 4.11
-/dev/sda2       1.8T  362G  1.4T  21% /
-container: Up 19 hours
+ 22:11:01 up 10 days,  8:31,  1 user,  load average: 5.35, 5.21, 4.97
+/dev/sda2       1.8T  363G  1.4T  21% /
+container: Up 20 hours
 running: 1134295 bash -ic mkdir -p /root/share/evals   il_eval_campaign '/root/arena_ws/src/planners/dynamic_gap/il_tools/eval_plans/hg_iwr_sg11_vmax025_projoff.yaml' --
 1134367 python3 /root/arena_ws/src/planners/dynamic_gap/il_tools/il_eval_campaign /root/arena_ws/src/planners/dynamic_gap/il_tools/eval_plans/hg_iwr_sg11_vmax02
 1134368 python3 /root/arena_ws/src/planners/dynamic_gap/il_tools/il_eval_repeat base_bc /root/il_data/models/aditya_ewan_r0_retrain_seed2 --stage il_eval_sg11_5
+1460885 /usr/bin/python3 /opt/ros/noetic/bin/roslaunch arena_bringup start_trials.launch tm_modules:=benchmark benchmark_resume:=true record_data:=true record_d
 == /root/share/evals/hg_iwr_sg11_vmax025_projoff_1of1.out
-2026-12-14 19:37:51 chunk 3 collision clips: 182 contacts, 102 clips
-2026-12-14 19:37:51 chunk 3/5 exit 0 | so far: {"episodes_run": 90, "valid_episodes": 90, "aborted_episodes": 0, "collision_episodes": 89, "collision_rate": 0.9889, "success_rate": 0.8556, "timeouts":
-2026-12-14 19:37:51 chunk 4/5 starting
+2026-12-14 20:43:30 chunk 4 collision clips: 183 contacts, 96 clips
+2026-12-14 20:43:30 chunk 4/5 exit 0 | so far: {"episodes_run": 120, "valid_episodes": 120, "aborted_episodes": 0, "collision_episodes": 117, "collision_rate": 0.975, "success_rate": 0.8667, "timeouts
+2026-12-14 20:43:30 chunk 5/5 starting
 == /root/share/evals/hg_iwr_generalization_vmax025_projoff_1of2.out
 | hg_iwr_r14 | 472 | 1.0 | 0 | 4.14 | 0.737 | 42.1 | 24.9 | 0.349 | 5.9 | 1.37 | 0.12 | 0.56 | 7.5e-05 | 7e-31 | 3.2e-08 | 0.44 |
 
