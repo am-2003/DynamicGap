@@ -1,0 +1,5 @@
+stage,model,chunks_run,chunks_exit_minus11,episodes_run,valid
+il_eval_sg5_35ped_shelves,base_bc,16,13,147,134
+il_eval_sg5_35ped_shelves,hg_iwr_r14,20,17,131,114
+il_eval_v7_50ped_bottom_right,base_bc,6,2,144,142
+il_eval_v7_50ped_bottom_right,hg_iwr_r14,7,3,159,156
