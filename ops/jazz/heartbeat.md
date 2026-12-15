@@ -1,18 +1,18 @@
 # jazz heartbeat
-2026-12-14 20:25:31 EST
+2026-12-14 20:55:34 EST
 
 ```
- 20:25:31 up 22 days,  3:29,  1 user,  load average: 5.10, 5.89, 6.20
-/dev/nvme1n1p2  1.9T  206G  1.6T  12% /
+ 20:55:34 up 22 days,  3:59,  1 user,  load average: 6.74, 5.94, 6.15
+/dev/nvme1n1p2  1.9T  207G  1.6T  12% /
 container: Up 2 days
 running: 276774 bash -ic mkdir -p /root/share/evals   il_eval_campaign '/root/arena_ws/src/planners/dynamic_gap/il_tools/eval_plans/hg_iwr_generalization_vmax025_projoff
 276846 python3 /root/arena_ws/src/planners/dynamic_gap/il_tools/il_eval_campaign /root/arena_ws/src/planners/dynamic_gap/il_tools/eval_plans/hg_iwr_generalizati
 1227330 python3 /root/arena_ws/src/planners/dynamic_gap/il_tools/il_eval_repeat hg_iwr_r14 /root/il_data/models/aditya_ewan_hg_iwr_r14_seed0 --stage il_eval_sg5
-1246412 /usr/bin/python3 /opt/ros/noetic/bin/roslaunch arena_bringup start_trials.launch tm_modules:=benchmark benchmark_resume:=true record_data:=true record_d
+1268211 /usr/bin/python3 /opt/ros/noetic/bin/roslaunch arena_bringup start_trials.launch tm_modules:=benchmark benchmark_resume:=true record_data:=true record_d
 == /root/share/evals/hg_iwr_generalization_vmax025_projoff_2of2.out
-2026-12-14 18:59:34 chunk 1 collision clips: 3 contacts, 2 clips
-2026-12-14 18:59:34 chunk 1/10 exit 0 | so far: {"episodes_run": 6, "valid_episodes": 5, "aborted_episodes": 0, "collision_episodes": 2, "collision_rate": 0.4, "success_rate": 1.0, "timeouts": 0, "con
-2026-12-14 18:59:34 chunk 2/10 starting
+2026-12-14 19:28:44 chunk 2 collision clips: 7 contacts, 3 clips
+2026-12-14 19:28:44 chunk 2/10 exit 0 | so far: {"episodes_run": 14, "valid_episodes": 12, "aborted_episodes": 0, "collision_episodes": 4, "collision_rate": 0.3333, "success_rate": 0.9167, "timeouts":
+2026-12-14 19:28:44 chunk 3/10 starting
 == /root/share/evals/hg_iwr_generalization_1of2_pedsim_vmax0.5.out
 | hg_iwr_r14 | 437 | 1.0 | 0 | 1.22 | 0.453 | 40.5 | 25.8 | 0.541 | 1.81 | 1.68 | 5.5e-15 | 2.2e-18 | 6.6e-22 | 5e-46 | 1.3e-11 | 3.9e-16 |
 
