@@ -1,29 +1,29 @@
 # jazz heartbeat
-2026-12-14 19:25:25 EST
+2026-12-14 19:55:28 EST
 
 ```
- 19:25:25 up 22 days,  2:29,  1 user,  load average: 9.11, 8.42, 7.89
-/dev/nvme1n1p2  1.9T  205G  1.6T  12% /
+ 19:55:28 up 22 days,  2:59,  1 user,  load average: 5.59, 6.39, 6.69
+/dev/nvme1n1p2  1.9T  206G  1.6T  12% /
 container: Up 2 days
 running: 276774 bash -ic mkdir -p /root/share/evals   il_eval_campaign '/root/arena_ws/src/planners/dynamic_gap/il_tools/eval_plans/hg_iwr_generalization_vmax025_projoff
 276846 python3 /root/arena_ws/src/planners/dynamic_gap/il_tools/il_eval_campaign /root/arena_ws/src/planners/dynamic_gap/il_tools/eval_plans/hg_iwr_generalizati
-1191118 python3 /root/arena_ws/src/planners/dynamic_gap/il_tools/il_eval_repeat base_bc /root/il_data/models/aditya_ewan_r0_retrain_seed2 --stage il_eval_sg5_35
-1192882 /usr/bin/python3 /opt/ros/noetic/bin/roslaunch arena_bringup start_trials.launch tm_modules:=benchmark benchmark_resume:=true record_data:=true record_d
+1227330 python3 /root/arena_ws/src/planners/dynamic_gap/il_tools/il_eval_repeat hg_iwr_r14 /root/il_data/models/aditya_ewan_hg_iwr_r14_seed0 --stage il_eval_sg5
+1229095 /usr/bin/python3 /opt/ros/noetic/bin/roslaunch arena_bringup start_trials.launch tm_modules:=benchmark benchmark_resume:=true record_data:=true record_d
 == /root/share/evals/hg_iwr_generalization_vmax025_projoff_2of2.out
-2026-12-14 18:08:33 chunk 14 done before, skipped
-2026-12-14 18:08:33 chunk 15 done before, skipped
-2026-12-14 18:08:33 chunk 16/16 starting
+2026-12-14 18:27:53 [4/4] hg_iwr_r14 on il_eval_sg5_35ped_shelves -> /root/share/evals/pedsim_vmax0.25_projop_off/repeat_sg5_35ped_shelves_hg_iwr_r14
+2026-12-14 18:27:53 hg_iwr_r14: 10 x 15 episodes of il_eval_sg5_35ped_shelves (il_eval_sg5_35ped_shelves_x15.yaml), port 11312, model /root/il_data/models/aditya_ewan_hg_iwr_r14_seed0
+2026-12-14 18:27:53 chunk 1/10 starting
 == /root/share/evals/hg_iwr_generalization_1of2_pedsim_vmax0.5.out
 | hg_iwr_r14 | 437 | 1.0 | 0 | 1.22 | 0.453 | 40.5 | 25.8 | 0.541 | 1.81 | 1.68 | 5.5e-15 | 2.2e-18 | 6.6e-22 | 5e-46 | 1.3e-11 | 3.9e-16 |
 
 wrote /root/share/evals/campaign_hg_iwr_generalization/comparison.csv and comparison.md
 == /root/share/evals/pedsim_vmax0.25_projop_off/campaign_hg_iwr_generalization_pedsim_vmax0.25_projop_off/campaign.log
-2026-12-14 15:51:43   81 valid < 130: top-up chunk 1 (165 episodes requested)
-2026-12-14 16:24:23   85 valid < 130: top-up chunk 2 (180 episodes requested)
 2026-12-14 16:44:00   97 valid < 130: top-up chunk 3 (195 episodes requested)
 2026-12-14 17:20:37   97 valid < 130: top-up chunk 4 (210 episodes requested)
 2026-12-14 17:49:24   104 valid < 130: top-up chunk 5 (225 episodes requested)
 2026-12-14 18:08:32   119 valid < 130: top-up chunk 6 (240 episodes requested)
+2026-12-14 18:27:53   exit 0 after 7.3 h, 134 valid episodes
+2026-12-14 18:27:53 [4/4] hg_iwr_r14 on il_eval_sg5_35ped_shelves -> /root/share/evals/pedsim_vmax0.25_projop_off/repeat_sg5_35ped_shelves_hg_iwr_r14
 == /root/share/evals/campaign_hg_iwr_generalization_pedsim_vmax0.5/campaign.log
 2026-12-09 17:49:21   123 valid < 130: top-up chunk 2 (180 episodes requested)
 2026-12-09 18:12:29   exit 0 after 5.0 h, 137 valid episodes
