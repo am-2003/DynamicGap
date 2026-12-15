@@ -1,17 +1,18 @@
 # jazz heartbeat
-2026-12-14 23:55:54 EST
+2026-12-15 00:25:57 EST
 
 ```
- 23:55:54 up 22 days,  7:00,  1 user,  load average: 7.05, 7.78, 7.75
-/dev/nvme1n1p2  1.9T  210G  1.6T  12% /
+ 00:25:57 up 22 days,  7:30,  1 user,  load average: 5.39, 5.58, 6.00
+/dev/nvme1n1p2  1.9T  211G  1.6T  12% /
 container: Up 2 days
 running: 276774 bash -ic mkdir -p /root/share/evals   il_eval_campaign '/root/arena_ws/src/planners/dynamic_gap/il_tools/eval_plans/hg_iwr_generalization_vmax025_projoff
 276846 python3 /root/arena_ws/src/planners/dynamic_gap/il_tools/il_eval_campaign /root/arena_ws/src/planners/dynamic_gap/il_tools/eval_plans/hg_iwr_generalizati
 1227330 python3 /root/arena_ws/src/planners/dynamic_gap/il_tools/il_eval_repeat hg_iwr_r14 /root/il_data/models/aditya_ewan_hg_iwr_r14_seed0 --stage il_eval_sg5
+1433667 /usr/bin/python3 /opt/ros/noetic/bin/roslaunch arena_bringup start_trials.launch tm_modules:=benchmark benchmark_resume:=true record_data:=true record_d
 == /root/share/evals/hg_iwr_generalization_vmax025_projoff_2of2.out
-2026-12-14 22:33:41 chunk 8 collision clips: 9 contacts, 3 clips
-2026-12-14 22:33:41 chunk 8/10 exit 0 | so far: {"episodes_run": 57, "valid_episodes": 49, "aborted_episodes": 0, "collision_episodes": 15, "collision_rate": 0.3061, "success_rate": 0.9592, "timeouts"
-2026-12-14 22:33:41 chunk 9/10 starting
+2026-12-14 22:56:19 chunk 9 collision clips: 9 contacts, 5 clips
+2026-12-14 22:56:19 chunk 9/10 exit 0 | so far: {"episodes_run": 72, "valid_episodes": 64, "aborted_episodes": 0, "collision_episodes": 19, "collision_rate": 0.2969, "success_rate": 0.9688, "timeouts"
+2026-12-14 22:56:19 chunk 10/10 starting
 == /root/share/evals/hg_iwr_generalization_1of2_pedsim_vmax0.5.out
 | hg_iwr_r14 | 437 | 1.0 | 0 | 1.22 | 0.453 | 40.5 | 25.8 | 0.541 | 1.81 | 1.68 | 5.5e-15 | 2.2e-18 | 6.6e-22 | 5e-46 | 1.3e-11 | 3.9e-16 |
 
