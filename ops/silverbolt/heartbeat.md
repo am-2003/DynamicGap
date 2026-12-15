@@ -1,18 +1,18 @@
 # silverbolt heartbeat
-2026-12-14 23:11:07 EST
+2026-12-14 23:41:11 EST
 
 ```
- 23:11:07 up 10 days,  9:31,  1 user,  load average: 3.48, 4.38, 4.41
-/dev/sda2       1.8T  364G  1.4T  21% /
+ 23:41:11 up 10 days, 10:02,  1 user,  load average: 4.41, 4.88, 4.82
+/dev/sda2       1.8T  365G  1.4T  21% /
 container: Up 21 hours
 running: 1134295 bash -ic mkdir -p /root/share/evals   il_eval_campaign '/root/arena_ws/src/planners/dynamic_gap/il_tools/eval_plans/hg_iwr_sg11_vmax025_projoff.yaml' --
 1134367 python3 /root/arena_ws/src/planners/dynamic_gap/il_tools/il_eval_campaign /root/arena_ws/src/planners/dynamic_gap/il_tools/eval_plans/hg_iwr_sg11_vmax02
 1544293 python3 /root/arena_ws/src/planners/dynamic_gap/il_tools/il_eval_repeat hg_iwr_r14 /root/il_data/models/aditya_ewan_hg_iwr_r14_seed0 --stage il_eval_sg1
-1545925 /usr/bin/python3 /opt/ros/noetic/bin/roslaunch arena_bringup start_trials.launch tm_modules:=benchmark benchmark_resume:=true record_data:=true record_d
+1589401 /usr/bin/python3 /opt/ros/noetic/bin/roslaunch arena_bringup start_trials.launch tm_modules:=benchmark benchmark_resume:=true record_data:=true record_d
 == /root/share/evals/hg_iwr_sg11_vmax025_projoff_1of1.out
-2026-12-14 21:49:25 [2/2] hg_iwr_r14 on il_eval_sg11_50ped -> /root/share/evals/pedsim_vmax0.25_projop_off/repeat_sg11_50ped_hg_iwr_r14
-2026-12-14 21:49:25 hg_iwr_r14: 5 x 30 episodes of il_eval_sg11_50ped (il_eval_sg11_50ped_x30.yaml), port 11312, model /root/il_data/models/aditya_ewan_hg_iwr_r14_seed0
-2026-12-14 21:49:25 chunk 1/5 starting
+2026-12-14 22:19:03 chunk 1 collision clips: 87 contacts, 51 clips
+2026-12-14 22:19:03 chunk 1/5 exit 0 | so far: {"episodes_run": 30, "valid_episodes": 30, "aborted_episodes": 0, "collision_episodes": 26, "collision_rate": 0.8667, "success_rate": 1.0, "timeouts": 0,
+2026-12-14 22:19:03 chunk 2/5 starting
 == /root/share/evals/hg_iwr_generalization_vmax025_projoff_1of2.out
 | hg_iwr_r14 | 472 | 1.0 | 0 | 4.14 | 0.737 | 42.1 | 24.9 | 0.349 | 5.9 | 1.37 | 0.12 | 0.56 | 7.5e-05 | 7e-31 | 3.2e-08 | 0.44 |
 
