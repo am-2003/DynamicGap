@@ -1,29 +1,29 @@
 # jazz heartbeat
-2026-12-15 02:56:14 EST
+2026-12-15 03:26:17 EST
 
 ```
- 02:56:14 up 22 days, 10:00,  1 user,  load average: 4.78, 6.14, 6.05
+ 03:26:17 up 22 days, 10:30,  1 user,  load average: 5.53, 5.37, 5.39
 /dev/nvme1n1p2  1.9T  213G  1.6T  12% /
 container: Up 2 days
 running: 276774 bash -ic mkdir -p /root/share/evals   il_eval_campaign '/root/arena_ws/src/planners/dynamic_gap/il_tools/eval_plans/hg_iwr_generalization_vmax025_projoff
 276846 python3 /root/arena_ws/src/planners/dynamic_gap/il_tools/il_eval_campaign /root/arena_ws/src/planners/dynamic_gap/il_tools/eval_plans/hg_iwr_generalizati
-1492803 python3 /root/arena_ws/src/planners/dynamic_gap/il_tools/il_eval_repeat hg_iwr_r14 /root/il_data/models/aditya_ewan_hg_iwr_r14_seed0 --stage il_eval_sg5
-1494569 /usr/bin/python3 /opt/ros/noetic/bin/roslaunch arena_bringup start_trials.launch tm_modules:=benchmark benchmark_resume:=true record_data:=true record_d
+1509229 python3 /root/arena_ws/src/planners/dynamic_gap/il_tools/il_eval_repeat hg_iwr_r14 /root/il_data/models/aditya_ewan_hg_iwr_r14_seed0 --stage il_eval_sg5
+1510990 /usr/bin/python3 /opt/ros/noetic/bin/roslaunch arena_bringup start_trials.launch tm_modules:=benchmark benchmark_resume:=true record_data:=true record_d
 == /root/share/evals/hg_iwr_generalization_vmax025_projoff_2of2.out
-2026-12-15 01:47:33 chunk 13 done before, skipped
-2026-12-15 01:47:33 chunk 14 done before, skipped
-2026-12-15 01:47:33 chunk 15/15 starting
+2026-12-15 02:20:30 chunk 14 done before, skipped
+2026-12-15 02:20:30 chunk 15 done before, skipped
+2026-12-15 02:20:30 chunk 16/16 starting
 == /root/share/evals/hg_iwr_generalization_1of2_pedsim_vmax0.5.out
 | hg_iwr_r14 | 437 | 1.0 | 0 | 1.22 | 0.453 | 40.5 | 25.8 | 0.541 | 1.81 | 1.68 | 5.5e-15 | 2.2e-18 | 6.6e-22 | 5e-46 | 1.3e-11 | 3.9e-16 |
 
 wrote /root/share/evals/campaign_hg_iwr_generalization/comparison.csv and comparison.md
 == /root/share/evals/pedsim_vmax0.25_projop_off/campaign_hg_iwr_generalization_pedsim_vmax0.25_projop_off/campaign.log
-2026-12-14 18:27:53 [4/4] hg_iwr_r14 on il_eval_sg5_35ped_shelves -> /root/share/evals/pedsim_vmax0.25_projop_off/repeat_sg5_35ped_shelves_hg_iwr_r14
 2026-12-14 23:31:02   66 valid < 130: top-up chunk 1 (165 episodes requested)
 2026-12-15 00:06:04   67 valid < 130: top-up chunk 2 (180 episodes requested)
 2026-12-15 00:38:02   71 valid < 130: top-up chunk 3 (195 episodes requested)
 2026-12-15 01:13:00   74 valid < 130: top-up chunk 4 (210 episodes requested)
 2026-12-15 01:47:33   76 valid < 130: top-up chunk 5 (225 episodes requested)
+2026-12-15 02:20:30   80 valid < 130: top-up chunk 6 (240 episodes requested)
 == /root/share/evals/campaign_hg_iwr_generalization_pedsim_vmax0.5/campaign.log
 2026-12-09 17:49:21   123 valid < 130: top-up chunk 2 (180 episodes requested)
 2026-12-09 18:12:29   exit 0 after 5.0 h, 137 valid episodes
