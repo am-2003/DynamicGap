@@ -1,0 +1,23 @@
+I didn't make or upload the two videos: all four source episode videos are completely black, so there's nothing to show side by side. The report is marked `needs-human` and is in `ops/silverbolt/done/T013_sg7_side_by_side.md`.
+
+**Pair checks:** both pairs pass.
+- The `metrics.csv` rows match your numbers for both pairs.
+- Both models used the same scenario file (byte-identical), the same robot start `[3,2]` and goal `[27,23]`, and the same 35 pedestrian spawn points and routes.
+- One caveat: the random seed is different for every run. With this scenario, the seed only decides whether each pedestrian is an adult or an elder (80/20). So a given pedestrian can be a different type in the BC and IWR runs, though spawns, routes and the 0.25 speed cap match.
+
+**Why the videos are black:** RViz crashes when it starts because it can't get OpenGL from the display (`OgreGLSupport.cpp:56 ... Problems getting GL version string using glGetString`).
+- All 60 runs under `pedsim_vmax0.25_projop_off` have this error, and so does every eval log I checked on silverbolt since 2026-11-01.
+- The full-run screen recording I checked shows only the RViz splash for about 0.3 s, then black.
+- The metrics don't depend on RViz, so they're fine, but the eval videos and collision clips from these runs are probably all black. I directly checked only the 4 episode clips and one full-run recording.
+- There's already a folder `_failed_noGL_v7_base_bc` from 2026-12-08, so this has probably happened before.
+
+**What needs a person:**
+1. **Fix RViz's OpenGL access in `il_aditya` and re-run, if you want real videos.** Things to check:
+   - whether X access is open on the display the evals use;
+   - which display the campaign launcher gives the container, since `:90`–`:93` exist as well as `:1`;
+   - whether `glxinfo` works inside the container.
+
+   A re-run produces new episodes rather than replaying these exact ones, so it needs Aditya's approval as new eval work.
+2. **Or approve a different deliverable:** top-down plots of the robot path, pedestrians and contacts, drawn from each episode's recorded `session_0.bag`.
+
+Nothing was uploaded to OneDrive. The only leftover is the empty folder `~/il_share/review_sg7_vmax025/`, which I left in place. Nothing is running in the container now.
