@@ -1,0 +1,24 @@
+I've exported the metrics for all 8 `repeat_*` folders of the 0.25 / filter-off campaign, and every file's valid count matches the episodes in its campaign's `comparison.md`. I changed nothing in the eval folders and started no simulation. The report is at `ops/silverbolt/done/T012_export_metrics.md`.
+
+**Files** (in `ops/silverbolt/export_vmax025/`, 231 KB in total, so no columns were dropped):
+
+| File | Rows | Valid | `comparison.md` episodes |
+|---|---|---|---|
+| `repeat_sg11_50ped_base_bc.csv` | 150 | 150 | 150 |
+| `repeat_sg11_50ped_hg_iwr_r14.csv` | 170 | 169 | 169 |
+| `repeat_v3_50ped_bottom_left_base_bc.csv` | 150 | 150 | 150 |
+| `repeat_v3_50ped_bottom_left_hg_iwr_r14.csv` | 180 | 180 | 180 |
+| `repeat_v10_50ped_bottom_right_base_bc.csv` | 150 | 150 | 150 |
+| `repeat_v10_50ped_bottom_right_hg_iwr_r14.csv` | 150 | 150 | 150 |
+| `repeat_sg7_35ped_shelves_base_bc.csv` | 139 | 133 | 133 |
+| `repeat_sg7_35ped_shelves_hg_iwr_r14.csv` | 150 | 142 | 142 |
+
+The folder also has `crashes.csv` (8 rows) and the two copied files, `campaign_hg_iwr_generalization_pedsim_vmax0.25_projop_off_comparison.md` and `..._sg11_comparison.md`.
+
+- **How the tables were pooled:** I used the same file pattern and order as `il_eval_compare`, so the `chunk05_retry*` folders are included. Every original column and row is kept, and I added `model` and `chunk` columns.
+- **Crashes:** `move_base_flex` died with exit -11 in 6 of 12 chunks for sg7 base_bc and 8 of 14 for sg7 hg_iwr_r14. It happened in 2 of 7 for sg11 hg_iwr_r14 and 1 of 7 for v3 hg_iwr_r14, and never in the other runs. Two crashed chunks (`chunk05` in v3 and sg11 hg_iwr_r14) left no `metrics.csv` and were rerun. They count as chunks run but add no episodes.
+- **Missing stages:** v7 and sg5 have no folders on silverbolt. The main campaign's `comparison.md` lists them as "no finished episodes yet".
+
+Decision for you: `metrics.csv` already has a `valid` column (True/False) and a `stage` column.
+- **`stage`:** it matched the folder name on every row, so I didn't add a second copy.
+- **`valid`:** to avoid two columns with the same name, the requested 0/1 flag is called `valid_compare`, and the original `valid` is unchanged. In this data the two always agree, because every aborted row is also marked invalid. If the analysis expects a 0/1 column named `valid`, say so and I'll rename the original (e.g. to `valid_raw`) and put the flag under `valid`.

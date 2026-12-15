@@ -1,0 +1,9 @@
+stage,model,chunks_run,chunks_exit_minus11,episodes_run,valid
+il_eval_sg11_50ped,base_bc,5,0,150,150
+il_eval_sg11_50ped,hg_iwr_r14,7,2,170,169
+il_eval_sg7_35ped_shelves,base_bc,12,6,139,133
+il_eval_sg7_35ped_shelves,hg_iwr_r14,14,8,150,142
+il_eval_v10_50ped_bottom_right,base_bc,5,0,150,150
+il_eval_v10_50ped_bottom_right,hg_iwr_r14,5,0,150,150
+il_eval_v3_50ped_bottom_left,base_bc,5,0,150,150
+il_eval_v3_50ped_bottom_left,hg_iwr_r14,7,1,180,180
