@@ -1,0 +1,442 @@
+#!/usr/bin/env python3
+"""Generate open-space crowd scenarios where pedestrians get in the robot's way, plus one suite.
+
+  il_crowd_scenarios [--name il_crowd_v1] [--map gru_learn] [--peds 50,75,100,150]
+                     [--layouts cross,oncoming,cluster,mixed] [--variants 1] [--path-len 14]
+                     [--timeout 180] [--seed 0] [--preview DIR] [--dry-run] [--force]
+
+No walls are added: everything is placed in the map's free space, away from its obstacles.
+For each (pedestrian count, layout, variant) one scenario: a straight, obstacle-free start -> goal
+line of about --path-len m, and every pedestrian placed so that it crosses or stands on that line:
+
+  cross     pedestrians walk back and forth ACROSS the start-goal line (LOOP between two points
+            on either side of it), spread along its length
+  oncoming  pedestrians walk back and forth ALONG the line, towards and away from the robot,
+            spread across a band around it
+  cluster   groups of 5-10 milling around a few points on the line (RANDOM among nearby points)
+  mixed     a third of each
+  scatter   pedestrians spread over the whole map, each walking between --scatter-wps random
+            points at least --scatter-leg m apart (RANDOM order), so they never stop and the
+            crowd keeps reshuffling across the robot's route
+
+Pedestrians spawn at least --start-free m from the robot start and 1.5 m from the goal, at
+least 0.7 m apart, and every spawn and waypoint has --clearance m to static obstacles.
+Stages are ordered by pedestrians actually placed, lowest first (RViz leaves stale circles when the count
+drops between stages).
+
+Writes <scenarios>/<name>_<peds>p_<layout>_<v>.json and <suites>/<name>.yaml (folders found like
+il_snapshot_suite: from CS1_reopening.json and il_dataset_small_v1.yaml under /root/arena_ws/src).
+--preview DIR also draws one PNG per scenario (map, start, goal, spawns, routes) and an index.
+
+Run the suite (detached), plain DynamicGap:
+  docker exec -d il_aditya bash -ic 'roslaunch arena_bringup start_trials.launch tm_modules:=benchmark \
+      benchmark_suite:=<name>.yaml ped_vmax:=0.25 > /root/il_data/<name>_launch.log 2>&1'
+  add man_gap:=true to drive it yourself (MGS). Stop: docker exec il_aditya pkill -INT -f benchmark_resume:=true
+"""
+
+import argparse
+import glob
+import json
+import math
+import os
+import random
+import sys
+
+import numpy as np
+
+
+# ---------------------------------------------------------------- map
+
+class FreeMap:
+    """Occupancy map with a distance-to-obstacle grid (metres)."""
+
+    def __init__(self, occ, resolution, origin):
+        self.occ = occ  # bool, True = obstacle/unknown, row 0 = top of image
+        self.res = float(resolution)
+        self.ox, self.oy = float(origin[0]), float(origin[1])
+        self.h, self.w = occ.shape
+        self.dist = self._distance(occ) * self.res
+
+    @staticmethod
+    def _distance(occ):
+        try:
+            import cv2
+            free = (~occ).astype(np.uint8)
+            return cv2.distanceTransform(free, cv2.DIST_L2, 5)
+        except ImportError:
+            from scipy.ndimage import distance_transform_edt
+            return distance_transform_edt(~occ)
+
+    @classmethod
+    def load(cls, yaml_path):
+        import yaml
+        with open(yaml_path) as f:
+            meta = yaml.safe_load(f)
+        img_path = meta["image"]
+        if not os.path.isabs(img_path):
+            img_path = os.path.join(os.path.dirname(yaml_path), img_path)
+        img = cls._read_image(img_path).astype(np.float64) / 255.0
+        p = img if meta.get("negate", 0) else 1.0 - img
+        occ = p > float(meta.get("free_thresh", 0.196))  # occupied or unknown
+        return cls(occ, meta["resolution"], meta.get("origin", [0, 0, 0]))
+
+    @staticmethod
+    def _read_image(path):
+        try:
+            import cv2
+            im = cv2.imread(path, cv2.IMREAD_GRAYSCALE)
+            if im is not None:
+                return im
+        except ImportError:
+            pass
+        from PIL import Image
+        return np.array(Image.open(path).convert("L"))
+
+    def to_cell(self, x, y):
+        c = int((x - self.ox) / self.res)
+        r = self.h - 1 - int((y - self.oy) / self.res)
+        return r, c
+
+    def clearance(self, x, y):
+        r, c = self.to_cell(x, y)
+        if r < 0 or c < 0 or r >= self.h or c >= self.w:
+            return 0.0
+        return float(self.dist[r, c])
+
+    def bounds(self):
+        return self.ox, self.oy, self.ox + self.w * self.res, self.oy + self.h * self.res
+
+    def line_clear(self, a, b, clearance, step=0.1):
+        n = max(2, int(math.hypot(b[0] - a[0], b[1] - a[1]) / step))
+        for i in range(n + 1):
+            t = i / n
+            if self.clearance(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t) < clearance:
+                return False
+        return True
+
+
+# ---------------------------------------------------------------- geometry
+
+def pick_start_goal(fm, rng, path_len, clearance=1.0, band=3.0, tries=20000):
+    """Start and goal about path_len apart, the straight line between them obstacle-free with
+    `band` m of free space on both sides (open space around the route)."""
+    x0, y0, x1, y1 = fm.bounds()
+    best = None
+    for _ in range(tries):
+        sx, sy = rng.uniform(x0, x1), rng.uniform(y0, y1)
+        if fm.clearance(sx, sy) < clearance:
+            continue
+        th = rng.uniform(-math.pi, math.pi)
+        L = path_len * rng.uniform(0.9, 1.1)
+        gx, gy = sx + L * math.cos(th), sy + L * math.sin(th)
+        if fm.clearance(gx, gy) < clearance:
+            continue
+        # prefer routes through the middle of the map (crowds can come from every side)
+        mx, my = (sx + gx) / 2, (sy + gy) / 2
+        if _ < tries * 0.7 and not (x0 + 0.3 * (x1 - x0) <= mx <= x1 - 0.3 * (x1 - x0)
+                                    and y0 + 0.3 * (y1 - y0) <= my <= y1 - 0.3 * (y1 - y0)):
+            continue
+        if not fm.line_clear((sx, sy), (gx, gy), band):
+            # keep the most open candidate in case none reaches the full band
+            if best is None:
+                for b in (band * 0.75, band * 0.5):
+                    if fm.line_clear((sx, sy), (gx, gy), b):
+                        best = ((sx, sy), (gx, gy), b)
+                        break
+            continue
+        return (sx, sy), (gx, gy), band
+    if best:
+        return best
+    raise SystemExit("no obstacle-free start-goal line of %.1f m found on this map" % path_len)
+
+
+class Frame:
+    """Coordinates along (u) and across (v) the start-goal line."""
+
+    def __init__(self, s, g):
+        self.s = s
+        self.L = math.hypot(g[0] - s[0], g[1] - s[1])
+        self.ux, self.uy = (g[0] - s[0]) / self.L, (g[1] - s[1]) / self.L
+        self.vx, self.vy = -self.uy, self.ux
+
+    def xy(self, u, v):
+        return (self.s[0] + u * self.ux + v * self.vx, self.s[1] + u * self.uy + v * self.vy)
+
+
+def r3(v):
+    return round(float(v), 3)
+
+
+def ped(name, pos, waypoints, mode):
+    return {"name": name, "pos": [r3(pos[0]), r3(pos[1]), 0.0], "type": "adult",
+            "model": "person_single_circle", "waypoint_mode": mode,
+            "waypoints": [[r3(w[0]), r3(w[1]), 0.0] for w in waypoints]}
+
+
+# ---------------------------------------------------------------- layouts
+
+def make_peds(fm, fr, s, g, n, layout, rng, band, clearance, start_free, min_sep=0.7, n_wps=6, min_leg=6.0):
+    """Return a list of (pos, waypoints, mode)."""
+    if layout == "mixed":
+        k = [n // 3, n // 3, n - 2 * (n // 3)]
+        out = []
+        for lay, m in zip(("cross", "oncoming", "cluster"), k):
+            out += make_peds(fm, fr, s, g, m, lay, rng, band, clearance, start_free, min_sep, n_wps, min_leg)
+        return out
+
+    placed = []
+
+    def ok_point(p):
+        return fm.clearance(*p) >= clearance
+
+    def ok_spawn(p):
+        if not ok_point(p):
+            return False
+        if math.hypot(p[0] - s[0], p[1] - s[1]) < start_free or math.hypot(p[0] - g[0], p[1] - g[1]) < 1.5:
+            return False
+        return all(math.hypot(p[0] - q[0], p[1] - q[1]) >= min_sep for q, _, _ in placed)
+
+    L = fr.L
+    half = max(2.5, band)  # how far to either side of the line the crowd reaches
+
+    def add(gen, count, tries=400):
+        for _ in range(count):
+            for _ in range(tries):
+                item = gen()
+                if item and ok_spawn(item[0]) and all(ok_point(w) for w in item[1]):
+                    placed.append(item)
+                    break
+
+    if layout == "cross":
+        def gen():
+            u = rng.uniform(0.15 * L, 1.0 * L)
+            reach = rng.uniform(half, half + 3.0)
+            a, b = fr.xy(u + rng.uniform(-1, 1), -reach), fr.xy(u + rng.uniform(-1, 1), reach)
+            if rng.random() < 0.5:
+                a, b = b, a
+            t = rng.uniform(0.0, 1.0)
+            pos = (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)
+            return pos, [b, a], 0  # LOOP: first to b, then back to a, ...
+        add(gen, n)
+
+    elif layout == "oncoming":
+        def gen():
+            v = rng.gauss(0.0, half / 2.0)
+            far, near = fr.xy(L + rng.uniform(1, 4), v + rng.uniform(-1, 1)), fr.xy(rng.uniform(-3, 0.5), v + rng.uniform(-1, 1))
+            t = rng.uniform(0.15, 1.0)
+            pos = fr.xy(t * L, v)
+            return pos, [near, far], 0  # walk towards the robot first
+        add(gen, n)
+
+    elif layout == "cluster":
+        n_groups = max(1, min(8, int(round(n / 12.0))))
+        centers = [fr.xy(L * (0.25 + 0.6 * (i + rng.uniform(0.2, 0.8)) / n_groups), rng.uniform(-1.2, 1.2))
+                   for i in range(n_groups)]
+        per = [n // n_groups + (1 if i < n % n_groups else 0) for i in range(n_groups)]
+        for c, m in zip(centers, per):
+            rad = 0.8 + 0.15 * m
+
+            def gen(c=c, rad=rad):
+                a = rng.uniform(0, 2 * math.pi)
+                r = rad * math.sqrt(rng.random())
+                pos = (c[0] + r * math.cos(a), c[1] + r * math.sin(a))
+                wps = []
+                for _ in range(4):
+                    a2, r2 = rng.uniform(0, 2 * math.pi), rad * 1.3 * math.sqrt(rng.random())
+                    wps.append((c[0] + r2 * math.cos(a2), c[1] + r2 * math.sin(a2)))
+                return pos, wps, 1  # RANDOM among nearby points: milling
+            add(gen, m)
+    elif layout == "scatter":
+        x0, y0, x1, y1 = fm.bounds()
+
+        def rand_free():
+            for _ in range(200):
+                q = (rng.uniform(x0, x1), rng.uniform(y0, y1))
+                if ok_point(q):
+                    return q
+            return None
+
+        def gen():
+            pos = rand_free()
+            if pos is None:
+                return None
+            # RANDOM mode picks any waypoint next, so every pair (and the spawn) needs a clear straight line
+            wps, last = [], pos
+            for _ in range(400):
+                if len(wps) == n_wps:
+                    break
+                q = rand_free()
+                if (q and math.hypot(q[0] - last[0], q[1] - last[1]) >= min_leg
+                        and all(fm.line_clear(q, w, 0.4) for w in [pos] + wps)):
+                    wps.append(q)
+                    last = q
+            if len(wps) < 2:
+                return None
+            return pos, wps, 1  # RANDOM: keeps walking to random far-apart points
+        add(gen, n)
+    else:
+        raise SystemExit("unknown layout " + layout)
+    return placed
+
+
+# ---------------------------------------------------------------- output
+
+def find_dir(root, filename):
+    for dirpath, _, files in os.walk(root):
+        if filename in files:
+            return dirpath
+    return None
+
+
+def find_map_yaml(root, name):
+    for dirpath, _, files in os.walk(root):
+        if "map.yaml" in files and name in (os.path.basename(dirpath), os.path.basename(os.path.dirname(dirpath))):
+            return os.path.join(dirpath, "map.yaml")
+    return None
+
+
+def draw_preview(fm, scen, path, title):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    x0, y0, x1, y1 = fm.bounds()
+    fig, ax = plt.subplots(figsize=(6, 6 * (y1 - y0) / max(1e-6, x1 - x0) + 0.4))
+    ax.imshow(~fm.occ, cmap="gray", extent=(x0, x1, y0, y1), origin="upper", vmin=0, vmax=1)
+    for d in scen["obstacles"]["dynamic"]:
+        p, w = d["pos"], d["waypoints"]
+        pts = [p] + w if d["waypoint_mode"] == 0 else [p]
+        if d["waypoint_mode"] == 0:
+            ax.plot([q[0] for q in pts], [q[1] for q in pts], "-", color="tab:orange", lw=0.5, alpha=0.5)
+        ax.add_patch(plt.Circle(p[:2], 0.3, color="tab:blue", alpha=0.8))
+    r = scen["robots"][0]
+    ax.plot([r["start"][0], r["goal"][0]], [r["start"][1], r["goal"][1]], "--", color="tab:green", lw=1)
+    ax.plot(*r["start"][:2], "o", color="tab:green", ms=9)
+    ax.plot(*r["goal"][:2], "*", color="tab:red", ms=13)
+    pad = 6
+    xs = [d["pos"][0] for d in scen["obstacles"]["dynamic"]] + [r["start"][0], r["goal"][0]]
+    ys = [d["pos"][1] for d in scen["obstacles"]["dynamic"]] + [r["start"][1], r["goal"][1]]
+    ax.set_xlim(max(x0, min(xs) - pad), min(x1, max(xs) + pad))
+    ax.set_ylim(max(y0, min(ys) - pad), min(y1, max(ys) + pad))
+    ax.set_aspect("equal")
+    ax.set_title(title, fontsize=9)
+    fig.tight_layout()
+    fig.savefig(path, dpi=90)
+    plt.close(fig)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--name", default="il_crowd_v1")
+    ap.add_argument("--map", default="gru_learn")
+    ap.add_argument("--map-yaml", help="path to the map's map.yaml (default: found under --root)")
+    ap.add_argument("--root", default="/root/arena_ws/src")
+    ap.add_argument("--peds", default="50,75,100,150", help="pedestrian counts, comma-separated")
+    ap.add_argument("--layouts", default="cross,oncoming,cluster,mixed")
+    ap.add_argument("--variants", type=int, default=1, help="scenarios per (count, layout), each with its own start/goal")
+    ap.add_argument("--path-len", type=float, default=14.0, help="start-goal distance in m")
+    ap.add_argument("--band", type=float, default=3.0, help="free space wanted on each side of the start-goal line (m)")
+    ap.add_argument("--clearance", type=float, default=0.6, help="min distance of spawns/waypoints to static obstacles (m)")
+    ap.add_argument("--start-free", type=float, default=2.5, help="no pedestrian spawns within this distance of the robot start (m)")
+    ap.add_argument("--scatter-wps", type=int, default=6, help="scatter: waypoints per pedestrian")
+    ap.add_argument("--scatter-leg", type=float, default=6.0, help="scatter: min distance between consecutive waypoints (m)")
+    ap.add_argument("--timeout", type=float, default=180.0)
+    ap.add_argument("--episodes", type=int, default=1)
+    ap.add_argument("--robot", default="rto")
+    ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--scenarios-dir")
+    ap.add_argument("--suites-dir")
+    ap.add_argument("--preview", help="folder for preview PNGs")
+    ap.add_argument("--dry-run", action="store_true", help="print what would be written, write only previews")
+    ap.add_argument("--force", action="store_true", help="overwrite an existing suite/scenarios of this name")
+    args = ap.parse_args()
+
+    map_yaml = args.map_yaml or find_map_yaml(args.root, args.map)
+    if not map_yaml:
+        sys.exit("map.yaml for map '%s' not found under %s (use --map-yaml)" % (args.map, args.root))
+    fm = FreeMap.load(map_yaml)
+
+    scen_dir = args.scenarios_dir or find_dir(args.root, "CS1_reopening.json")
+    suite_dir = args.suites_dir or find_dir(args.root, "il_dataset_small_v1.yaml")
+    if not args.dry_run and (not scen_dir or not suite_dir):
+        sys.exit("scenario or suite folder not found (use --scenarios-dir / --suites-dir)")
+    suite_path = os.path.join(suite_dir or ".", args.name + ".yaml")
+    if not args.dry_run and os.path.exists(suite_path) and not args.force:
+        sys.exit("%s exists (use another --name, or --force)" % suite_path)
+
+    counts = sorted(int(x) for x in args.peds.split(","))
+    layouts = [x.strip() for x in args.layouts.split(",") if x.strip()]
+    rng = random.Random(args.seed)
+    if args.preview:
+        os.makedirs(args.preview, exist_ok=True)
+
+    stages, rows = [], []
+    # one start/goal per (layout, variant), reused across counts so densities compare like for like
+    routes = {}
+    for lay in layouts:
+        for v in range(args.variants):
+            routes[(lay, v)] = pick_start_goal(fm, rng, args.path_len, band=args.band)
+
+    for n in counts:
+        for lay in layouts:
+            for v in range(args.variants):
+                s, g, band = routes[(lay, v)]
+                fr = Frame(s, g)
+                srng = random.Random("%d-%d-%s-%d" % (args.seed, n, lay, v))
+                placed = make_peds(fm, fr, s, g, n, lay, srng, band, args.clearance, args.start_free,
+                                   n_wps=args.scatter_wps, min_leg=args.scatter_leg)
+                stem = "%s_%03dp_%s_%d" % (args.name, n, lay, v)
+                yaw = math.atan2(g[1] - s[1], g[0] - s[0])
+                scen = {"robots": [{"start": [r3(s[0]), r3(s[1]), r3(yaw)], "goal": [r3(g[0]), r3(g[1]), r3(yaw)]}],
+                        "obstacles": {"static": [], "dynamic": [ped("agent%d" % i, p, w, m) for i, (p, w, m) in enumerate(placed)]}}
+                short = n - len(placed)
+                rows.append((stem, n, len(placed), lay, round(fr.L, 1), round(band, 1)))
+                if short:
+                    print("warning: %s placed %d of %d pedestrians (not enough free space)" % (stem, len(placed), n))
+                if not args.dry_run:
+                    path = os.path.join(scen_dir, stem + ".json")
+                    if os.path.exists(path) and not args.force:
+                        sys.exit("%s exists (use another --name, or --force)" % path)
+                    with open(path, "w") as f:
+                        json.dump(scen, f, indent=1)
+                if args.preview:
+                    draw_preview(fm, scen, os.path.join(args.preview, stem + ".png"),
+                                 "%s: %d peds, %s, %.0f m" % (stem, len(placed), lay, fr.L))
+                stages.append({"name": stem, "episodes": args.episodes, "robot": args.robot, "map": args.map,
+                               "tm_robots": "scenario", "tm_obstacles": "scenario", "timeout": args.timeout,
+                               "config": {"SCENARIO": {"file": stem + ".json"}}, "_n": len(placed)})
+
+    # order by pedestrians actually placed (RViz keeps stale circles when the count drops)
+    order = sorted(range(len(stages)), key=lambda i: stages[i]["_n"])
+    stages = [stages[i] for i in order]
+    rows = [rows[i] for i in order]
+    for st in stages:
+        del st["_n"]
+    import yaml
+    header = ("# %s: open-space crowd scenarios from il_crowd_scenarios (seed %d, map %s).\n"
+              "# Pedestrians placed on/around the start-goal line: layouts %s; counts %s; %d variant(s).\n"
+              % (args.name, args.seed, args.map, ",".join(layouts), ",".join(map(str, counts)), args.variants))
+    text = header + yaml.safe_dump({"stages": stages}, sort_keys=False)
+    if args.dry_run:
+        print("dry run: would write %d scenarios to %s and %s" % (len(stages), scen_dir, suite_path))
+    else:
+        with open(suite_path, "w") as f:
+            f.write(text)
+        print("wrote %d scenarios to %s and %s" % (len(stages), scen_dir, suite_path))
+    print("%-34s %5s %6s %-9s %6s %5s" % ("stage", "peds", "placed", "layout", "len_m", "band"))
+    for r in rows:
+        print("%-34s %5d %6d %-9s %6.1f %5.1f" % r)
+    if args.preview:
+        with open(os.path.join(args.preview, "index.html"), "w") as f:
+            f.write("<html><body style='font-family:sans-serif'>\n")
+            for r in rows:
+                f.write("<div style='display:inline-block;margin:4px'><img src='%s.png' width=420><br>%s</div>\n" % (r[0], r[0]))
+            f.write("</body></html>\n")
+    if not args.dry_run:
+        print("\nrun (detached):\n  docker exec -d il_aditya bash -ic 'roslaunch arena_bringup start_trials.launch "
+              "tm_modules:=benchmark benchmark_suite:=%s.yaml ped_vmax:=0.25 > /root/il_data/%s_launch.log 2>&1'"
+              "\n  add man_gap:=true to drive (MGS). stop: docker exec il_aditya pkill -INT -f benchmark_resume:=true"
+              % (args.name, args.name))
+
+
+if __name__ == "__main__":
+    main()

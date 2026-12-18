@@ -1,0 +1,200 @@
+#!/usr/bin/env python3
+"""Keep or skip benchmark stages while watching them in RViz.
+
+Two services (std_srvs/Trigger), called by the gap selection tool's keys
+(docker/patch_rviz_keep_skip_keys.py) or from a terminal:
+  k  /rto/il_keep/keep   add the stage on screen to the keep list
+  n  /rto/il_keep/skip   end the episode now (task generator's /reset_task): the next
+                         stage starts, or the stage's next episode if it has several
+
+Run it in the container, before or during a benchmark run; it serves every later run too:
+  docker exec -d il_aditya bash -ic 'rosrun dynamic_gap il_keep --loop'
+  [--keep-file /root/share/snapshots/keep.txt] [--ns /rto]        stop: pkill -f il_tools/il_keep
+--loop is needed because the benchmark relaunches ROS (at the start and at map changes): it
+starts a new service node for every ROS master.
+
+Keep list: one stage name per line, in the order they were kept, each name once. To undo a
+keep, delete its line.
+
+Which stage is on screen: run and stage index from the benchmark's resume_<port>.lock, the name
+from the suite file. It must agree with /benchmark_stage, which the benchmark sets when the stage
+starts; while they differ the stage is changing and nothing is written.
+"""
+
+import argparse
+import fcntl
+import os
+import subprocess
+import sys
+import threading
+import time
+
+import yaml
+
+DEFAULT_KEEP_FILE = "/root/share/snapshots/keep.txt"
+MIN_STAGE_S = 1.0  # a skip this soon after a reset was meant for the stage before
+
+
+def read_lock(path):
+    """(run id, stage index) from the benchmark's lock file: "runid contest suite headless [timeout]"."""
+    with open(path) as f:
+        fields = f.read().split()
+    return fields[0], int(fields[2])
+
+
+def stage_name(suite_path, index):
+    with open(suite_path) as f:
+        return yaml.safe_load(f)["stages"][index]["name"]
+
+
+def add_to_keep(path, name):
+    """Append name unless it is listed. Returns (added, number of names in the list)."""
+    folder = os.path.dirname(os.path.abspath(path))
+    os.makedirs(folder, exist_ok=True)
+    new = not os.path.exists(path)
+    with open(path, "a+") as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        f.seek(0)
+        text = f.read()
+        names = [line.strip() for line in text.splitlines() if line.strip()]
+        added = name not in names
+        if added:
+            f.write(("" if not text or text.endswith("\n") else "\n") + name + "\n")
+    if new:
+        try:  # written as root in the container: give it to the share's owner
+            st = os.stat(folder)
+            os.chown(path, st.st_uid, st.st_gid)
+        except OSError:
+            pass
+    return added, len(names) + added
+
+
+class KeepNode:
+    def __init__(self):
+        import rospkg
+        import rospy
+        from std_msgs.msg import Int16
+        from std_srvs.srv import Empty, Trigger, TriggerResponse
+        self.rospy, self.Response = rospy, TriggerResponse
+        self.keep_file = rospy.get_param("~keep_file", DEFAULT_KEEP_FILE)
+        self.bench = os.path.join(rospkg.RosPack().get_path("arena_bringup"), "configs", "benchmark")
+        port = os.environ["ROS_MASTER_URI"].split(":")[-1].rstrip("/")
+        self.lock_file = os.path.join(self.bench, "resume_{}.lock".format(port))
+        self.begin_id = self.reset_id = None
+        self.reset_wall = 0.0
+        self.skip_mutex = threading.Lock()
+        rospy.Subscriber("/scenario_reset_begin", Int16, self._on_begin)
+        rospy.Subscriber("/scenario_reset", Int16, self._on_reset)
+        self.reset_task = rospy.ServiceProxy("/reset_task", Empty)
+        rospy.Service("~keep", Trigger, self._keep)
+        rospy.Service("~skip", Trigger, self._skip)
+        threading.Thread(target=self._watch_master, daemon=True).start()
+        rospy.loginfo("il_keep: ready, keep list %s", self.keep_file)
+
+    def _on_begin(self, msg):
+        self.begin_id = msg.data
+
+    def _on_reset(self, msg):
+        self.reset_id, self.reset_wall = msg.data, time.time()
+
+    def _watch_master(self):
+        """Stop when the ROS master goes away or is replaced; --loop then starts a new node."""
+        run_id = master_param("/run_id")
+        while not self.rospy.is_shutdown():
+            time.sleep(1.0)
+            if master_param("/run_id") != run_id:
+                self.rospy.signal_shutdown("the ROS master was replaced")
+
+    def stage(self):
+        """Name of the stage on screen. Raises RuntimeError with the reason if it is not certain."""
+        started = self.rospy.get_param("/benchmark_stage", None)
+        if started is None or not os.path.exists(self.lock_file):
+            raise RuntimeError("no benchmark stage is running")
+        if self.resetting():
+            raise RuntimeError("the stage is changing, press again")
+        suite = self.rospy.get_param("/benchmark_suite", "")
+        if not suite:
+            with open(os.path.join(self.bench, "config.yaml")) as f:
+                suite = yaml.safe_load(f)["suite"]["config"]
+        _, index = read_lock(self.lock_file)
+        name = stage_name(os.path.join(self.bench, "suites", suite), index)
+        if name != started:
+            raise RuntimeError("the stage is changing, press again")
+        return name
+
+    def resetting(self):
+        return self.begin_id is None or self.reset_id is None or self.begin_id != self.reset_id
+
+    def _keep(self, _req):
+        try:
+            name = self.stage()
+            added, n = add_to_keep(self.keep_file, name)
+        except Exception as e:
+            self.rospy.logwarn("il_keep: not kept: %s", e)
+            return self.Response(False, "NOT kept: {}".format(e))
+        msg = "{} {} ({} in the list)".format("Kept" if added else "Already kept:", name, n)
+        self.rospy.loginfo("il_keep: %s", msg)
+        return self.Response(True, msg)
+
+    def _skip(self, _req):
+        if not self.skip_mutex.acquire(blocking=False):
+            return self.Response(False, "NOT skipped: already skipping")
+        try:
+            name = self.stage()
+            if time.time() - self.reset_wall < MIN_STAGE_S:
+                raise RuntimeError("{} has only just started, press again".format(name))
+            try:
+                self.reset_task()
+            except self.rospy.ServiceException:
+                # the last stage, or the next one needs a relaunch: the task generator shuts down
+                return self.Response(True, "Skipped {}: the run ends or relaunches".format(name))
+            msg = "Skipped {}, now {}".format(name, self.rospy.get_param("/benchmark_stage", "?"))
+            self.rospy.loginfo("il_keep: %s", msg)
+            return self.Response(True, msg)
+        except Exception as e:
+            self.rospy.logwarn("il_keep: not skipped: %s", e)
+            return self.Response(False, "NOT skipped: {}".format(e))
+        finally:
+            self.skip_mutex.release()
+
+
+def master_param(name):
+    """A parameter from the ROS master, None if there is no master or no such parameter."""
+    import rosgraph
+    try:
+        return rosgraph.Master("/il_keep_wait").getParam(name)
+    except Exception:
+        return None
+
+
+def loop(args):
+    port = os.environ.get("ROS_MASTER_URI", "http://localhost:11311").split(":")[-1].rstrip("/")
+    single = open("/tmp/il_keep_{}.lock".format(port), "w")
+    try:
+        fcntl.flock(single, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        sys.exit("il_keep --loop is already running")
+    while True:
+        while master_param("/benchmark_stage") is None:
+            time.sleep(1.0)
+        subprocess.call([sys.executable, os.path.realpath(__file__), "__ns:=" + args.ns, "__name:=il_keep",
+                         "_keep_file:=" + args.keep_file])
+        time.sleep(1.0)
+
+
+def main():
+    if any(a.startswith(("__", "_keep_file:=")) for a in sys.argv[1:]):
+        import rospy
+        rospy.init_node("il_keep")
+        KeepNode()
+        rospy.spin()
+        return
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--loop", action="store_true", required=True, help="serve every benchmark run until stopped")
+    ap.add_argument("--keep-file", default=DEFAULT_KEEP_FILE)
+    ap.add_argument("--ns", default="/rto", help="the gap selection tool's Topic Prefix")
+    loop(ap.parse_args())
+
+
+if __name__ == "__main__":
+    main()
