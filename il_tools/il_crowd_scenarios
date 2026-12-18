@@ -18,7 +18,7 @@ line of about --path-len m, and every pedestrian placed so that it crosses or st
 
 Pedestrians spawn at least --start-free m from the robot start and 1.5 m from the goal, at
 least 0.7 m apart, and every spawn and waypoint has --clearance m to static obstacles.
-Stages are ordered by pedestrian count, lowest first (RViz leaves stale circles when the count
+Stages are ordered by pedestrians actually placed, lowest first (RViz leaves stale circles when the count
 drops between stages).
 
 Writes <scenarios>/<name>_<peds>p_<layout>_<v>.json and <suites>/<name>.yaml (folders found like
@@ -364,8 +364,14 @@ def main():
                                  "%s: %d peds, %s, %.0f m" % (stem, len(placed), lay, fr.L))
                 stages.append({"name": stem, "episodes": args.episodes, "robot": args.robot, "map": args.map,
                                "tm_robots": "scenario", "tm_obstacles": "scenario", "timeout": args.timeout,
-                               "config": {"SCENARIO": {"file": stem + ".json"}}})
+                               "config": {"SCENARIO": {"file": stem + ".json"}}, "_n": len(placed)})
 
+    # order by pedestrians actually placed (RViz keeps stale circles when the count drops)
+    order = sorted(range(len(stages)), key=lambda i: stages[i]["_n"])
+    stages = [stages[i] for i in order]
+    rows = [rows[i] for i in order]
+    for st in stages:
+        del st["_n"]
     import yaml
     header = ("# %s: open-space crowd scenarios from il_crowd_scenarios (seed %d, map %s).\n"
               "# Pedestrians placed on/around the start-goal line: layouts %s; counts %s; %d variant(s).\n"
