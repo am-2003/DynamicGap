@@ -1,0 +1,34 @@
+T014 is **partially done**. Both suites were set up exactly like jazz's and each ran once with video, but neither got through all its stages. HG-IWR had **no collision-free successes in either suite**: v1 0 of 9 stages run, v2 0 of 8.
+
+**Why stages are missing:** `il_eval_model` stops a run after a fixed amount of wall-clock time that assumes the sim runs at real time. On silverbolt the sim slowed to 0.5–0.6× real time at 50 peds, about 0.3× at 75, about 0.2× at 100 and 0.08× at 150. The host itself was mostly idle (96 cores, about 9% used). So:
+- **v1** ran 9 of 16 stages (all of 50p and 75p, plus 100p cluster). The other three 100p stages and all four 150p stages never ran.
+- **v2** ran 7 of 8 stages fully. The last one (150p scatter_1) was cut off after 25.7 s of sim time.
+
+I didn't restart anything or change `il_eval_model`. To get the missing stages, someone has to decide between two options:
+- **Rerun only the missing stages:** at these speeds the time limit would probably cut them off again.
+- **Scale the tool's time limit for slow sims:** this is a code change.
+
+**Results** (contacts are `il_eval`'s planner collision count from `metrics.csv`):
+
+| | goal reached | collision-free | contacts |
+|---|---|---|---|
+| v1 (9 stages run) | 5/9 | 0/9 | 369 |
+| v2 (8 stages) | 7/8 | 0/8 | 77 |
+
+- In v1, the four stages that didn't reach the goal timed out. The 100p cluster stage had the most contacts (103), with the closest pedestrian at 0.01 m.
+- In v2, the 150p scatter_0 stage reached the goal in 41 s but with 22 contacts.
+- These contact counts aren't directly comparable with jazz's DynamicGap numbers, which use the 0.55 m distance rule (`score_positions.py`). Example: one v2 stage has 1 contact while the closest pedestrian was 0.53 m away. I kept the sessions, so `score_positions.py` can still be run on them.
+
+**Setup checks:**
+- The v1 table matches jazz's exactly, and v2 has 8 stages, each pedestrian with 6 waypoints in random mode.
+- The md5s of all 24 scenario files and both suite files are in the report for comparison with jazz.
+- Pedestrian speed is 0.25, `projection_operator` is false, and the model checksum is 5f37989ee5.
+- On silverbolt the scenario tool would have written into the `map_empty` map's folder instead of `gru_learn`'s, so I passed `--scenarios-dir` to put the files where jazz's are.
+
+**Video:** the 60-second frame check showed the crowd scene, not a black screen.
+- Labelled mp4s are in `~/il_share/iwr_crowd_v1/` (261 MB) and `~/il_share/iwr_crowd_v2/` (159 MB).
+- Both are uploaded to `gtonedrive:il_crowd_v1_iwr_2026-12-18/` and `gtonedrive:il_crowd_v2_iwr_2026-12-18/`. Sizes match the originals.
+- Stills (one per stage that ran) and a `highlight.mp4` per suite (0.62 MB and 0.78 MB) are in `ops/silverbolt/crowd_v1_iwr_stills/` and `crowd_v2_iwr_stills/`.
+- The upload tool (snap rclone) couldn't read root-owned files in the share, so I gave the two video folders to the host user first.
+
+Nothing is left running on silverbolt. The report is at `ops/silverbolt/done/T014_iwr_on_crowd_v1_v2.md`, for `poll.sh` to commit.
