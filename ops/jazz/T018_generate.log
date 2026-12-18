@@ -1,0 +1,14 @@
+wrote 8 scenarios to /root/arena_ws/src/arena/simulation-setup/worlds/gru_learn/scenarios and /root/arena_ws/src/arena/arena-rosnav/arena_bringup/configs/benchmark/suites/il_crowd_v2.yaml
+stage                               peds placed layout     len_m  band
+il_crowd_v2_050p_scatter_0            50     50 scatter     13.5   3.0
+il_crowd_v2_050p_scatter_1            50     50 scatter     15.0   3.0
+il_crowd_v2_075p_scatter_0            75     75 scatter     13.5   3.0
+il_crowd_v2_075p_scatter_1            75     75 scatter     15.0   3.0
+il_crowd_v2_100p_scatter_0           100    100 scatter     13.5   3.0
+il_crowd_v2_100p_scatter_1           100    100 scatter     15.0   3.0
+il_crowd_v2_150p_scatter_0           150    150 scatter     13.5   3.0
+il_crowd_v2_150p_scatter_1           150    150 scatter     15.0   3.0
+
+run (detached):
+  docker exec -d il_aditya bash -ic 'roslaunch arena_bringup start_trials.launch tm_modules:=benchmark benchmark_suite:=il_crowd_v2.yaml ped_vmax:=0.25 > /root/il_data/il_crowd_v2_launch.log 2>&1'
+  add man_gap:=true to drive (MGS). stop: docker exec il_aditya pkill -INT -f benchmark_resume:=true
