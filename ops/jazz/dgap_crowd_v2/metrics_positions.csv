@@ -1,0 +1,9 @@
+episode,stage,peds,peds_in_sim,layout,result,duration_s,goal_dist_m,contacts,contact_s,first_contact_s,min_ped_m,min_scan_m,cmd_gap_s,cf_success,spawn_min_ped_m,peds_stuck,spawn_pairs_lt_0p4m,wall_s,sim_s,rtf,wall_start,wall_end
+0,il_crowd_v2_050p_scatter_0,50,50,scatter,GOAL,18.0,0.75,0,0,,1.103,0.801,0.12,True,3.88,0,0,31.1,18.0,0.58,1797632424.046,1797632453.87
+1,il_crowd_v2_050p_scatter_1,50,50,scatter,GOAL,20.0,0.91,0,0,,0.956,0.655,0.12,True,3.88,0,0,34.1,20.0,0.59,1797632455.136,1797632487.876
+2,il_crowd_v2_075p_scatter_0,75,75,scatter,GOAL,40.0,0.88,0,0,,0.843,0.546,0.11,True,2.97,0,0,134.1,40.0,0.3,1797632489.196,1797632621.723
+3,il_crowd_v2_075p_scatter_1,75,75,scatter,GOAL,46.5,0.84,0,0,,0.583,0.287,0.11,True,2.89,0,0,157.2,46.5,0.3,1797632623.334,1797632778.693
+4,il_crowd_v2_100p_scatter_0,100,100,scatter,GOAL,73.0,0.96,2,0.66,35.8,0.491,0.202,0.11,False,2.79,0,0,409.6,73.0,0.18,1797632780.522,1797633188.014
+5,il_crowd_v2_100p_scatter_1,100,100,scatter,GOAL,67.5,0.65,2,1.11,49.4,0.402,0.116,0.11,False,2.96,0,0,381.1,67.5,0.18,1797633190.092,1797633568.652
+6,il_crowd_v2_150p_scatter_0,150,150,scatter,GOAL,129.5,0.98,25,17.18,3.9,0.012,0.0,0.1,False,2.34,0,0,1577.2,129.5,0.08,1797633571.188,1797635145.382
+7,il_crowd_v2_150p_scatter_1,150,150,scatter,GOAL,66.0,0.84,23,15.13,3.7,0.06,0.001,0.11,False,3.12,0,0,nan,nan,,1797635148.403,1797635950.094

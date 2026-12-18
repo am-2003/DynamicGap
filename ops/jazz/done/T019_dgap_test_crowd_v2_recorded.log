@@ -1,0 +1,104 @@
+_v2 run (T019, copy of the T017 script). 7c7 < R="/root/il_data/dgap_crowd_v1/"; d=glob.glob(R+"il_gap_selection/dgap_*")[0] --- > R="/root/ ...
+17:22:19 RUN Bash: sleep 240; date +%s; docker exec il_aditya bash -c 'd=$(ls -d /root/il_data/dgap_crowd_v2/il_gap_selection/dgap_*); cut -d, -f1-4,8 $d/episodes.csv | tail -3; ls -la $d /root/il_data/dgap_crowd_v2/video/screen.mkv | tail -12; pgrep -f benchmark_resume:=true | wc -l'
+17:24:19   -> Command did not complete within its 120s timeout and was moved to the background (ID: baettbrpy). Output is being written to: /tmp/claude-1001/-home-zaro-ops-dynamicgap/14906986-5aaf-42d4-a1da-375b5f6eb9b0/tasks/baettbrpy.output. You will be notified when it completes. If it is still running after 1 ...
+17:24:23 RUN Bash: docker exec il_aditya bash -c 'ffmpeg -hide_banner -filters 2>/dev/null | grep -w drawtext; fc-list | grep -i "dejavusans-bold\|DejaVuSans.ttf" | head -3; ls /root/share | head'; which ffmpeg rclone; ls ~/aditya_il_share/
+17:24:24   -> T.C drawtext V->V Draw text on top of video frames using libfreetype library. /usr/share/fonts/truetype/dejavu/DejaVuSans.ttf: DejaVu Sans:style=Book /usr/share/fonts/truetype/ttf-dejavu/DejaVuSans.ttf: DejaVu Sans:style=Book /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf: DejaVu Sans:style=Bo ...
+17:24:24 AGENT: Now the video script (labels, stills, highlight), to run in the container once scoring is done.
+17:24:35 RUN Write: /home/zaro/ops_dynamicgap/ops/jazz/dgap_crowd_v2/make_video.py
+17:24:35   -> File created successfully at: /home/zaro/ops_dynamicgap/ops/jazz/dgap_crowd_v2/make_video.py (file state is current in your context — no need to Read it back)
+17:24:36 RUN Bash: cat /tmp/claude-1001/-home-zaro-ops-dynamicgap/14906986-5aaf-42d4-a1da-375b5f6eb9b0/tasks/baettbrpy.output
+17:24:36   -> (Bash completed with no output)
+17:24:40 AGENT: Escaping in drawtext is error-prone, so I'll switch to `textfile=`.
+17:24:44 RUN Bash: python3 - <<'EOF' p="make_video.py"; s=open(p).read() s=s.replace(''' return f"{r['stage']} | {r['peds']} peds | {res}".replace(":","\\\\:").replace(",","\\\\,")''',''' return f"{r['stage']} | {r['peds']} peds | {res}"''') s=s.replace(''' dt.append(f"drawtext=fontfile={F}:text='{lab(r)}':enable='between(t\\\\,{a:.2f}\\\\,{b:.2f})':''',''' tf=V+f"label_{r['episode']}.txt"; open(tf,"w").write(lab(r)) dt.append(f"drawtext=fontfile={F}:textfile={tf}:enable='between(t,{a:.2f},{b:.2f})':''') open(p,"w").write(s) EOF grep -n "lab(r)\|return f\|drawtext" make_video.py; cat /tmp/claude-1001/-home-zaro- ...
+17:24:44   -> 11:def lab(r): 13: return f"{r['stage']} | {r['peds']} peds | {res}" 18: tf=V+f"label_{r['episode']}.txt"; open(tf,"w").write(lab(r)) 19: dt.append(f"drawtext=fontfile={F}:textfile={tf}:enable='between(t,{a:.2f},{b:.2f})':x=20:y=20:fontsize=34:fontcolor=white:box=1:boxcolor=black@0.65:boxborderw=10" ...
+17:24:48 RUN Bash: sed -i -e 's/fontsize=34/fontsize=26/' -e 's/c=h\["va"\]+float(h\["first_contact_s"\]); why="first contact"/c=h["va"]+float(h["first_contact_s"])\/(float(h["rtf"]) if h["rtf"] else 1.0); why="first contact (sim s scaled by the stage RTF)"/' make_video.py && grep -n "fontsize\|first_contact" make_video.py | cut -c1-200; sleep 60; cat /tmp/claude-1001/-home-zaro-ops-dynamicgap/14906986-5aaf-42d4-a1da-375b5f6eb9b0/tasks/baettbrpy.output
+17:25:48   -> 19: dt.append(f"drawtext=fontfile={F}:textfile={tf}:enable='between(t,{a:.2f},{b:.2f})':x=20:y=20:fontsize=26:fontcolor=white:box=1:boxcolor=black@0.65:boxborderw=10") 27:if col: h=max(col,key=lambda r:(int(r["peds"]),-float(r["min_ped_m"]))); c=h["va"]+float(h["first_contact_s"])/(float(h["rtf"]) i ...
+17:25:51 RUN Bash: date; timeout 30 docker exec il_aditya bash -c 'd=$(ls -d /root/il_data/dgap_crowd_v2/il_gap_selection/dgap_*); cut -d, -f1-4,8 $d/episodes.csv | tail -3; ls -la $d | tail -6; ls -la /root/il_data/dgap_crowd_v2/video/screen.mkv; pgrep -f benchmark_resume:=true | wc -l; uptime'
+17:25:51   -> Fri Dec 18 05:25:51 PM EST 2026 reset,2,1797632489.196,43.470,"[13.331 begin,3,1797632621.723,83.465,"[13.331 reset,3,1797632623.334,83.470,"[16.419 -rw-r--r-- 1 root root 4219 Dec 18 16:20 params.yaml drwxr-xr-x 2 root root 4096 Dec 18 16:23 scenarios -rw-r--r-- 1 root root 131615531 Dec 18 16:25 s ...
+17:25:54 AGENT: Stage 3 of 8 is running, at an RTF of about 0.3 with 75 peds. I'll wait in the background until the launch exits.
+17:25:57 RUN Bash: for i in $(seq 1 120); do n=$(docker exec il_aditya pgrep -f "bin/roslaunch" | wc -l); if [ "$n" = 0 ]; then echo "$(date +%T) roslaunch gone"; break; fi; sleep 30; done; docker exec il_aditya bash -c 'd=$(ls -d /root/il_data/dgap_crowd_v2/il_gap_selection/dgap_*); cut -d, -f1-4,8 $d/episodes.csv; ls -la $d /root/il_data/dgap_crowd_v2/video; pgrep -af "roslaunch|il_eval|rviz|ffmpeg|record_view"; grep -n "exit code\|has died" /root/il_data/il_crowd_v2_dgap_launch.log | grep -v "exit code -15\|exit code 0" | cut -c1-200'
+17:25:57   -> Command running in background with ID: bbpbk63lq. Output is being written to: /tmp/claude-1001/-home-zaro-ops-dynamicgap/14906986-5aaf-42d4-a1da-375b5f6eb9b0/tasks/bbpbk63lq.output. You will be notified when it completes. To check interim output, use Read on that file path.
+17:25:59 RUN Bash: sleep 100; cat /tmp/claude-1001/-home-zaro-ops-dynamicgap/14906986-5aaf-42d4-a1da-375b5f6eb9b0/tasks/baettbrpy.output
+17:27:39   -> 1797632779 begin,3,1797632621.723,83.465,"[13.331 reset,3,1797632623.334,83.470,"[16.419 begin,4,1797632778.693,129.965,"[16.419 /root/il_data/dgap_crowd_v2/il_gap_selection/dgap_26-12-18_16-20-15_il_crowd_v2_050p_scatter_0: total 140152 drwxr-xr-x 4 root root 4096 Dec 18 16:20 . drwxr-xr-x 4 root r ...
+17:27:42 RUN Bash: sleep 540; docker exec il_aditya bash -c 'd=$(ls -d /root/il_data/dgap_crowd_v2/il_gap_selection/dgap_*); cut -d, -f1-4,8 $d/episodes.csv | tail -2'
+17:36:42   -> begin,5,1797633188.014,202.965,"[13.331 reset,5,1797633190.092,202.970,"[16.419
+17:36:44 AGENT: Stage 6 of 8 (100p_1) is running. The 150-ped stages are next.
+17:36:45 RUN Bash: sleep 590; docker exec il_aditya bash -c 'd=$(ls -d /root/il_data/dgap_crowd_v2/il_gap_selection/dgap_*); cut -d, -f1-4,8 $d/episodes.csv | tail -2'
+17:46:35   -> begin,6,1797633568.652,270.465,"[16.419 reset,6,1797633571.188,270.470,"[13.331
+17:46:37 RUN Bash: sleep 590; docker exec il_aditya bash -c 'd=$(ls -d /root/il_data/dgap_crowd_v2/il_gap_selection/dgap_*); cut -d, -f1-4,8 $d/episodes.csv | tail -2'; cat /tmp/claude-1001/-home-zaro-ops-dynamicgap/14906986-5aaf-42d4-a1da-375b5f6eb9b0/tasks/bbpbk63lq.output
+17:56:27   -> begin,6,1797633568.652,270.465,"[16.419 reset,6,1797633571.188,270.470,"[13.331
+17:56:29 RUN Bash: date +%s; timeout 30 docker exec il_aditya bash -ic 'rostopic echo -n1 /clock' 2>/dev/null | grep " secs"; docker exec il_aditya uptime
+17:56:31   -> 1797634589 secs: 354 16:56:31 up 26 days, 1:00, 0 users, load average: 8.60, 8.40, 8.20
+17:56:34 AGENT: At 150 peds the sim runs at about 0.08× real time, so the last two stages will take roughly another hour. Updating the preliminary report while I wait.
+17:56:36 RUN Edit: /home/zaro/ops_dynamicgap/ops/jazz/done/T019_dgap_test_crowd_v2_recorded.md
+17:56:36   -> The file /home/zaro/ops_dynamicgap/ops/jazz/done/T019_dgap_test_crowd_v2_recorded.md has been updated successfully. (file state is current in your context — no need to Read it back)
+17:56:37 RUN Bash: sleep 595; docker exec il_aditya bash -c 'd=$(ls -d /root/il_data/dgap_crowd_v2/il_gap_selection/dgap_*); cut -d, -f1-4,8 $d/episodes.csv | tail -2'
+18:06:33   -> begin,7,1797635145.382,399.965,"[13.331 reset,7,1797635148.403,399.965,"[16.419
+18:06:34 AGENT: The last stage (150p_1) started at about 18:05.
+18:06:36 RUN Bash: sleep 595; docker exec il_aditya bash -c 'd=$(ls -d /root/il_data/dgap_crowd_v2/il_gap_selection/dgap_*); cut -d, -f1-4,8 $d/episodes.csv | tail -2'; cat /tmp/claude-1001/-home-zaro-ops-dynamicgap/14906986-5aaf-42d4-a1da-375b5f6eb9b0/tasks/bbpbk63lq.output
+18:16:31   -> begin,7,1797635145.382,399.965,"[13.331 reset,7,1797635148.403,399.965,"[16.419
+18:16:33 RUN Bash: sleep 595; docker exec il_aditya bash -c 'd=$(ls -d /root/il_data/dgap_crowd_v2/il_gap_selection/dgap_*); cut -d, -f1-4,8 $d/episodes.csv | tail -2'; cat /tmp/claude-1001/-home-zaro-ops-dynamicgap/14906986-5aaf-42d4-a1da-375b5f6eb9b0/tasks/bbpbk63lq.output
+18:26:28   -> reset,7,1797635148.403,399.965,"[16.419 begin,8,1797635950.094,465.965,"[16.419 18:19:38 roslaunch gone event,episode,wall_time,sim_time,stage begin,0,1797632423.218,5.455, reset,0,1797632424.046,5.465,"[13.331 begin,1,1797632453.870,23.465,"[13.331 reset,1,1797632455.136,23.475,"[16.419 begin,2,179 ...
+18:26:30 AGENT: All 8 stages finished at 18:19, and the recorder wrote `video_done`. Starting the scoring, detached and logging to a file.
+18:26:32 RUN Bash: docker cp /home/zaro/ops_dynamicgap/ops/jazz/dgap_crowd_v2/score_positions.py il_aditya:/root/il_data/dgap_crowd_v2/score_positions.py && docker cp /home/zaro/ops_dynamicgap/ops/jazz/dgap_crowd_v2/make_video.py il_aditya:/root/il_data/dgap_crowd_v2/make_video.py && docker exec -d il_aditya bash -ic 'cd /root/il_data/dgap_crowd_v2 && python3 score_positions.py > score.log 2>&1; echo EXIT $? >> score.log'; date; docker exec il_aditya bash -c 'pgrep -af "Xvfb|score_positions"; sed -n 1110,1125p /root/il_data/il_crowd_v2_dgap_launch.log | cut -c1-160'
+18:26:32   -> Fri Dec 18 06:26:32 PM EST 2026 1657852 bash -c Xvfb :95 -screen 0 1400x1050x24 -nolisten tcp > /root/il_data/dgap_crowd_v2/video/xvfb.log 2>&1 1657858 Xvfb :95 -screen 0 1400x1050x24 -nolisten tcp 1682468 bash -ic cd /root/il_data/dgap_crowd_v2 && python3 score_positions.py > score.log 2>&1; echo E ...
+18:26:35 AGENT: Normal shutdown at the end of the suite. Stopping the Xvfb I started, since the recording is finished.
+18:26:36 RUN Bash: docker exec il_aditya pkill -f "Xvfb :95"; sleep 2; docker exec il_aditya pgrep -af "Xvfb|roslaunch|rviz|ffmpeg"; echo rc=$?; docker exec il_aditya ffprobe -v error -show_entries format=duration -of csv=p=0 /root/il_data/dgap_crowd_v2/video/screen.mkv; docker exec il_aditya cat /root/il_data/dgap_crowd_v2/video/video_start_wall.txt
+18:26:39   -> rc=1 3548.950000 1797632417.608338119
+18:26:41 RUN Bash: for i in $(seq 1 57); do docker exec il_aditya grep -q EXIT /root/il_data/dgap_crowd_v2/score.log 2>/dev/null && break; sleep 10; done; date; docker exec il_aditya cat /root/il_data/dgap_crowd_v2/score.log
+18:36:17   -> Fri Dec 18 06:36:16 PM EST 2026 Characters replaced when decoding message pedsim_msgs/PedsimAgentsDataframe (will print only once): 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte
+18:36:19 RUN Bash: for i in $(seq 1 58); do docker exec il_aditya grep -q EXIT /root/il_data/dgap_crowd_v2/score.log 2>/dev/null && break; sleep 10; done; date; docker exec il_aditya bash -c 'cat /root/il_data/dgap_crowd_v2/score.log; pgrep -af score_positions; ps -o pid,etime,rss,pcpu -C python3 | head'
+18:46:05   -> Fri Dec 18 06:46:05 PM EST 2026 Characters replaced when decoding message pedsim_msgs/PedsimAgentsDataframe (will print only once): 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte 1682468 bash -ic cd /root/il_data/dgap_crowd_v2 && python3 score_positions.py > score.log 2>&1; e ...
+18:46:12 AGENT: Scoring is slow: about 20 min so far, CPU-bound on deserializing the bags (T017's took longer than 18 min too). Still waiting.
+18:46:13 RUN Bash: for i in $(seq 1 58); do docker exec il_aditya grep -q EXIT /root/il_data/dgap_crowd_v2/score.log 2>/dev/null && break; sleep 10; done; date; docker exec il_aditya bash -c 'cat /root/il_data/dgap_crowd_v2/score.log; ps -o pid,etime,rss,pcpu -C python3 | head -3'
+18:48:45   -> Fri Dec 18 06:48:45 PM EST 2026 Characters replaced when decoding message pedsim_msgs/PedsimAgentsDataframe (will print only once): 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte episode stage peds peds_in_sim layout result duration_s goal_dist_m contacts contact_s first_cont ...
+18:48:46 AGENT: Scoring is done. Now building the labelled video, stills and highlight (detached).
+18:48:48 RUN Bash: mkdir -p ~/aditya_il_share/dgap_crowd_v2 /home/zaro/ops_dynamicgap/ops/jazz/crowd_v2_stills; docker exec il_aditya bash -c 'ls -ld /root/share/dgap_crowd_v2'; docker exec -d il_aditya bash -c 'cd /root/il_data/dgap_crowd_v2 && python3 make_video.py /root/share/dgap_crowd_v2/ /root/il_data/dgap_crowd_v2/video/stills/ > make_video.log 2>&1; echo EXIT $? >> make_video.log'; date
+18:48:49   -> drwxrwxr-x 2 1001 1001 4096 Dec 18 17:48 /root/share/dgap_crowd_v2 Fri Dec 18 06:48:49 PM EST 2026
+18:48:50 RUN Bash: sleep 60; docker exec il_aditya bash -c 'cat /root/il_data/dgap_crowd_v2/make_video.log; ls -la /root/share/dgap_crowd_v2/'
+18:49:50   -> total 68876 drwxrwxr-x 2 1001 1001 4096 Dec 18 17:48 . drwxrwxr-x 20 1001 1001 4096 Dec 18 17:48 .. -rw-r--r-- 1 root root 70516784 Dec 18 17:49 dgap_crowd_v2.mp4
+18:49:53 RUN Bash: for i in $(seq 1 58); do docker exec il_aditya grep -q EXIT /root/il_data/dgap_crowd_v2/make_video.log && break; sleep 10; done; date; docker exec il_aditya bash -c 'cat /root/il_data/dgap_crowd_v2/make_video.log; ls -la /root/share/dgap_crowd_v2/ /root/il_data/dgap_crowd_v2/video/stills/'
+18:53:56   -> Fri Dec 18 06:53:55 PM EST 2026 highlight: il_crowd_v2_150p_scatter_0 first contact (sim s scaled by the stage RTF) video t=1190.3..1215.3s il_crowd_v2_050p_scatter_0 video 6.4-36.3s il_crowd_v2_050p_scatter_1 video 37.5-70.3s il_crowd_v2_075p_scatter_0 video 71.6-204.1s il_crowd_v2_075p_scatter_1 v ...
+18:53:58 AGENT: All deliverables built. Copying the stills and highlight to the ops folder and checking a still.
+18:54:01 RUN Bash: cd /home/zaro/ops_dynamicgap/ops/jazz; docker cp il_aditya:/root/il_data/dgap_crowd_v2/video/stills/. crowd_v2_stills/ && ls -la crowd_v2_stills; docker exec il_aditya bash -c 'ffmpeg -loglevel error -y -ss 12 -i /root/il_data/dgap_crowd_v2/video/stills/highlight.mp4 -frames:v 1 /tmp/hl.png; ffprobe -v error -show_entries stream=width,height,codec_name -show_entries format=duration -of csv=p=0 /root/il_data/dgap_crowd_v2/video/stills/highlight.mp4 /root/share/dgap_crowd_v2/dgap_crowd_v2.mp4' ; docker cp il_aditya:/tmp/hl.png /tmp/t019/hl.png
+18:54:01   -> total 1212 drwxrwxr-x 2 zaro zaro 4096 Dec 18 18:54 . drwxrwxr-x 14 zaro zaro 4096 Dec 18 18:48 .. -rw-r--r-- 1 zaro zaro 660455 Dec 18 18:53 highlight.mp4 -rw-r--r-- 1 zaro zaro 58190 Dec 18 18:53 il_crowd_v2_050p_scatter_0.jpg -rw-r--r-- 1 zaro zaro 60854 Dec 18 18:53 il_crowd_v2_050p_scatter_1.jp ...
+18:54:03 RUN Bash: for f in /home/zaro/ops_dynamicgap/ops/jazz/crowd_v2_stills/highlight.mp4 ~/aditya_il_share/dgap_crowd_v2/dgap_crowd_v2.mp4; do docker run --rm 2>/dev/null true; done; docker exec il_aditya bash -c 'for f in /root/il_data/dgap_crowd_v2/video/stills/highlight.mp4 /root/share/dgap_crowd_v2/dgap_crowd_v2.mp4; do ffprobe -v error -select_streams v -show_entries stream=width,height,codec_name -show_entries format=duration -of csv=p=0 $f; done'
+18:54:04 RUN Read: /tmp/t019/hl.png
+18:54:04   -> h264,720,540 25.000000 h264,1280,960 3548.950000
+18:54:04   -> 
+18:54:06 AGENT: The label renders, and the highlight shows the robot in the crowd. Uploading the video to OneDrive.
+18:54:08 RUN Bash: cd ~; timeout 1500 rclone --config ~/aditya_rclone.conf copy ~/aditya_il_share/dgap_crowd_v2/dgap_crowd_v2.mp4 gtonedrive:il_crowd_v2_dgap_2026-12-18/ 2>&1 | tail -5; echo rc=${PIPESTATUS[0]}; rclone --config ~/aditya_rclone.conf ls gtonedrive:il_crowd_v2_dgap_2026-12-18/ 2>&1 | tail -5
+18:54:52   -> rc=0 289735197 dgap_crowd_v2.mp4 Shell cwd was reset to /home/zaro/ops_dynamicgap
+18:54:56 RUN Bash: docker exec il_aditya pgrep -af "roslaunch|il_eval|rviz|Xvfb|ffmpeg|record_view|score_positions|make_video"; echo rc=$?; ~/aditya_il_share/scripts/run_campaign.sh il_aditya status 2>&1 | tail -3; docker exec il_aditya bash -c 'du -sh /root/il_data/dgap_crowd_v2 /root/il_data/dgap_crowd_v2/video/screen.mkv; ls /root/il_data/dgap_crowd_v2/il_gap_selection/; cp /root/il_data/dgap_crowd_v2/metrics_positions.csv /root/share/dgap_crowd_v2/ 2>/dev/null; grep -n VMAX /root/arena_ws/src/arena/arena-rosnav/task_generator/task_generator/constants.py | head -2'; docker cp il_aditya:/root/il_data/dgap_crow ...
+18:54:56   -> rc=1 | hg_iwr_r14 | 270 | 0.993 | 2 | 1.69 | 0.581 | 51.4 | 33.2 | 0.5 | 1.95 | 1.63 | 1.6e-06 | 4e-09 | 2.7e-07 | 3.4e-11 | 1.0 | 0.19 | wrote /root/share/evals/pedsim_vmax0.25_projop_off/campaign_hg_iwr_generalization_pedsim_vmax0.25_projop_off/comparison.csv and comparison.md 3.7G /root/il_data/d ...
+18:55:00 AGENT: Nothing is left running, so I'm writing the final report.
+18:55:22 RUN Write: /home/zaro/ops_dynamicgap/ops/jazz/done/T019_dgap_test_crowd_v2_recorded.md
+18:55:22   -> The file /home/zaro/ops_dynamicgap/ops/jazz/done/T019_dgap_test_crowd_v2_recorded.md has been updated successfully. (file state is current in your context — no need to Read it back)
+18:55:32 AGENT: I ran T019 end to end: plain DynamicGap reached the goal in all 8 il_crowd_v2 stages, and the run was recorded on video and scored. The full report is in `ops/jazz/done/T019_dgap_test_crowd_v2_recorded.md`. **Results** (scored like T017, 0.55 m contact): | peds | stages | collision-free successes | contacts per stage | contact time per stage | closest ped | |---|---|---|---|---|---| | 50 | 2 | 2/2 | 0 | 0 s | 0.96–1.10 m | | 75 | 2 | 2/2 | 0 | 0 s | 0.58–0.84 m | | 100 | 2 | 0/2 | 2 | 0.7–1.1 s | 0.40–0.49 m | | 150 | 2 | 0/2 | 23–25 | 15–17 s | 0.01–0.06 m | - **Contacts:** none of the 8 stages timed out. Contacts start at 100 peds. At 150 peds the closest distances of 0.01–0.06 m mean pedestrians walk straight through the robot. - **Sim speed:** about 0.08× real time at 150 peds, 0.18× a ...
+18:55:32 DONE (success, 49 turns, 5766 s)
+I ran T019 end to end: plain DynamicGap reached the goal in all 8 il_crowd_v2 stages, and the run was recorded on video and scored. The full report is in `ops/jazz/done/T019_dgap_test_crowd_v2_recorded.md`.
+
+**Results** (scored like T017, 0.55 m contact):
+
+| peds | stages | collision-free successes | contacts per stage | contact time per stage | closest ped |
+|---|---|---|---|---|---|
+| 50 | 2 | 2/2 | 0 | 0 s | 0.96–1.10 m |
+| 75 | 2 | 2/2 | 0 | 0 s | 0.58–0.84 m |
+| 100 | 2 | 0/2 | 2 | 0.7–1.1 s | 0.40–0.49 m |
+| 150 | 2 | 0/2 | 23–25 | 15–17 s | 0.01–0.06 m |
+
+- **Contacts:** none of the 8 stages timed out. Contacts start at 100 peds. At 150 peds the closest distances of 0.01–0.06 m mean pedestrians walk straight through the robot.
+- **Sim speed:** about 0.08× real time at 150 peds, 0.18× at 100, 0.30× at 75 and 0.58× at 50.
+- **Run length:** about 59 min instead of the expected ~25 min, because the two 150-ped stages took 26 and 13 min of wall time. The sim didn't crash and finished on its own.
+
+**Video:**
+- The run's own RViz recorded on display :95 (mode `own`), and the recording covers stage 1.
+- `dgap_crowd_v2.mp4` (276 MB, 1280×960, 59 min, a label per stage) is in `~/aditya_il_share/dgap_crowd_v2/`. It is uploaded to `gtonedrive:il_crowd_v2_dgap_2026-12-18/`, and the OneDrive listing shows the file at the same size.
+- `ops/jazz/crowd_v2_stills/` has 8 stills (960 px wide) and `highlight.mp4` (660 KB, 720 px wide, 25 s). The highlight is around the first contact in `150p_scatter_0`, the crowded stage with the closest pass (0.012 m).
+- I also put a copy of `metrics_positions.csv` next to the mp4 in the share folder. It was not uploaded.
+
+**Things to know:**
+- **T017 was never scored.** The earlier task's agent timed out while its scoring was running, so `dgap_crowd_v1` has no metrics. Scoring this run's 3.2 GB took 22 min, so T017's 6 GB would need about 40 min and should be its own task.
+- **Cleanup:** nothing is left running. I stopped the virtual display I started for the recording.
+
+The scripts and the metrics CSV are in `ops/jazz/dgap_crowd_v2/`.
