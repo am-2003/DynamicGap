@@ -1,0 +1,9 @@
+episode,stage,peds_in_sim,result,duration_s,goal_dist_m,contacts,contact_s,first_contact_s,min_ped_m,cf_success,wall_s,sim_s,rtf
+0,il_crowd_v2_050p_scatter_0,50,GOAL,44.5,0.89,1,0.29,40.7,0.528,False,75.4,44.5,0.59
+1,il_crowd_v2_050p_scatter_1,50,GOAL,34.5,0.97,2,3.64,18.0,0.237,False,57.9,34.5,0.6
+2,il_crowd_v2_075p_scatter_0,75,GOAL,28.5,0.99,3,3.24,11.0,0.368,False,92.5,28.5,0.31
+3,il_crowd_v2_075p_scatter_1,75,GOAL,44.5,0.89,5,7.41,15.4,0.141,False,144.3,44.5,0.31
+4,il_crowd_v2_100p_scatter_0,100,GOAL,53.0,0.66,6,6.59,3.0,0.028,False,290.6,53.0,0.18
+5,il_crowd_v2_100p_scatter_1,100,GOAL,57.5,0.89,9,7.33,3.9,0.092,False,312.6,57.5,0.18
+6,il_crowd_v2_150p_scatter_0,150,GOAL,41.0,0.89,12,9.03,2.5,0.052,False,490.3,41.0,0.08
+7,il_crowd_v2_150p_scatter_1,150,CUT_OFF,25.9,7.44,8,8.46,3.6,0.019,False,nan,nan,

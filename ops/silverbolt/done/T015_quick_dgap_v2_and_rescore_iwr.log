@@ -1,0 +1,22 @@
+T015 is done: plain DynamicGap reached the goal on all 4 low-density v2 stages (50 and 75 peds) with no contacts. IWR also reached the goal on all 4, but had at least one contact on every stage. Both were scored with the same script, so the numbers are directly comparable.
+
+| stage | DynamicGap: outcome, time, contacts, closest | collision-free | IWR: outcome, time, contacts, closest | collision-free |
+|---|---|---|---|---|
+| 050p_scatter_0 | goal, 22.0 s, 0, 0.99 m | yes | goal, 44.5 s, 1, 0.53 m | no |
+| 050p_scatter_1 | goal, 21.5 s, 0, 1.49 m | yes | goal, 34.5 s, 2, 0.24 m | no |
+| 075p_scatter_0 | goal, 29.0 s, 0, 1.10 m | yes | goal, 28.5 s, 3, 0.37 m | no |
+| 075p_scatter_1 | goal, 35.5 s, 0, 0.64 m | yes | goal, 44.5 s, 5, 0.14 m | no |
+
+- **Comparison:** DynamicGap was faster or about the same on every stage, and no pedestrian came closer than 0.64 m. IWR's only contact on 050p_scatter_0 is borderline: one 0.29 s contact at 0.528 m, just inside the 0.55 m limit.
+- **The other 4 v2 stages:** I scored IWR on all 8. On 100 and 150 peds it reached the goal on 3 of 4 stages and had contacts on all 4; the last 150-ped stage was cut off by T014's time limit. I did not run DynamicGap at 100/150 peds because the task didn't ask for it.
+- **Contact counts vs T014:** IWR's counts here are lower than in T014's tables (5 vs 9 on 075p_scatter_1). T014 counted the planner's own "colliding" status instead of the 0.55 m rule.
+- **Sim speed:** about 0.6× real time at 50 peds and 0.31× at 75 peds, the same for both methods. IWR's run gives 0.18× at 100 peds and 0.08× at 150 peds. The DynamicGap run took under 5 minutes of wall time, with no crashes; the "master has died" lines in the log are the normal restart between stages.
+- **Scoring script:** it is jazz's `score_positions.py` with the same rules, reading only odometry, pedestrian positions and the episode events. It took 24 s on the DynamicGap recording and about 6 min on IWR's.
+
+Nothing is left running, and I didn't commit anything.
+
+Files are in `ops/silverbolt/`:
+- `done/T015_quick_dgap_v2_and_rescore_iwr.md` (report)
+- `t015/score_positions_v2.py` (scorer)
+- `t015/dgap_crowd_v2_lowdens_positions.csv`
+- `t015/iwr_crowd_v2_positions.csv`
