@@ -15,6 +15,9 @@ line of about --path-len m, and every pedestrian placed so that it crosses or st
             spread across a band around it
   cluster   groups of 5-10 milling around a few points on the line (RANDOM among nearby points)
   mixed     a third of each
+  scatter   pedestrians spread over the whole map, each walking between --scatter-wps random
+            points at least --scatter-leg m apart (RANDOM order), so they never stop and the
+            crowd keeps reshuffling across the robot's route
 
 Pedestrians spawn at least --start-free m from the robot start and 1.5 m from the goal, at
 least 0.7 m apart, and every spawn and waypoint has --clearance m to static obstacles.
@@ -128,6 +131,11 @@ def pick_start_goal(fm, rng, path_len, clearance=1.0, band=3.0, tries=20000):
         gx, gy = sx + L * math.cos(th), sy + L * math.sin(th)
         if fm.clearance(gx, gy) < clearance:
             continue
+        # prefer routes through the middle of the map (crowds can come from every side)
+        mx, my = (sx + gx) / 2, (sy + gy) / 2
+        if _ < tries * 0.7 and not (x0 + 0.3 * (x1 - x0) <= mx <= x1 - 0.3 * (x1 - x0)
+                                    and y0 + 0.3 * (y1 - y0) <= my <= y1 - 0.3 * (y1 - y0)):
+            continue
         if not fm.line_clear((sx, sy), (gx, gy), band):
             # keep the most open candidate in case none reaches the full band
             if best is None:
@@ -167,13 +175,13 @@ def ped(name, pos, waypoints, mode):
 
 # ---------------------------------------------------------------- layouts
 
-def make_peds(fm, fr, s, g, n, layout, rng, band, clearance, start_free, min_sep=0.7):
+def make_peds(fm, fr, s, g, n, layout, rng, band, clearance, start_free, min_sep=0.7, n_wps=6, min_leg=6.0):
     """Return a list of (pos, waypoints, mode)."""
     if layout == "mixed":
         k = [n // 3, n // 3, n - 2 * (n // 3)]
         out = []
         for lay, m in zip(("cross", "oncoming", "cluster"), k):
-            out += make_peds(fm, fr, s, g, m, lay, rng, band, clearance, start_free, min_sep)
+            out += make_peds(fm, fr, s, g, m, lay, rng, band, clearance, start_free, min_sep, n_wps, min_leg)
         return out
 
     placed = []
@@ -238,6 +246,34 @@ def make_peds(fm, fr, s, g, n, layout, rng, band, clearance, start_free, min_sep
                     wps.append((c[0] + r2 * math.cos(a2), c[1] + r2 * math.sin(a2)))
                 return pos, wps, 1  # RANDOM among nearby points: milling
             add(gen, m)
+    elif layout == "scatter":
+        x0, y0, x1, y1 = fm.bounds()
+
+        def rand_free():
+            for _ in range(200):
+                q = (rng.uniform(x0, x1), rng.uniform(y0, y1))
+                if ok_point(q):
+                    return q
+            return None
+
+        def gen():
+            pos = rand_free()
+            if pos is None:
+                return None
+            # RANDOM mode picks any waypoint next, so every pair (and the spawn) needs a clear straight line
+            wps, last = [], pos
+            for _ in range(400):
+                if len(wps) == n_wps:
+                    break
+                q = rand_free()
+                if (q and math.hypot(q[0] - last[0], q[1] - last[1]) >= min_leg
+                        and all(fm.line_clear(q, w, 0.4) for w in [pos] + wps)):
+                    wps.append(q)
+                    last = q
+            if len(wps) < 2:
+                return None
+            return pos, wps, 1  # RANDOM: keeps walking to random far-apart points
+        add(gen, n)
     else:
         raise SystemExit("unknown layout " + layout)
     return placed
@@ -301,6 +337,8 @@ def main():
     ap.add_argument("--band", type=float, default=3.0, help="free space wanted on each side of the start-goal line (m)")
     ap.add_argument("--clearance", type=float, default=0.6, help="min distance of spawns/waypoints to static obstacles (m)")
     ap.add_argument("--start-free", type=float, default=2.5, help="no pedestrian spawns within this distance of the robot start (m)")
+    ap.add_argument("--scatter-wps", type=int, default=6, help="scatter: waypoints per pedestrian")
+    ap.add_argument("--scatter-leg", type=float, default=6.0, help="scatter: min distance between consecutive waypoints (m)")
     ap.add_argument("--timeout", type=float, default=180.0)
     ap.add_argument("--episodes", type=int, default=1)
     ap.add_argument("--robot", default="rto")
@@ -344,7 +382,8 @@ def main():
                 s, g, band = routes[(lay, v)]
                 fr = Frame(s, g)
                 srng = random.Random("%d-%d-%s-%d" % (args.seed, n, lay, v))
-                placed = make_peds(fm, fr, s, g, n, lay, srng, band, args.clearance, args.start_free)
+                placed = make_peds(fm, fr, s, g, n, lay, srng, band, args.clearance, args.start_free,
+                                   n_wps=args.scatter_wps, min_leg=args.scatter_leg)
                 stem = "%s_%03dp_%s_%d" % (args.name, n, lay, v)
                 yaw = math.atan2(g[1] - s[1], g[0] - s[0])
                 scen = {"robots": [{"start": [r3(s[0]), r3(s[1]), r3(yaw)], "goal": [r3(g[0]), r3(g[1]), r3(yaw)]}],
