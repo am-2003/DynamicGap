@@ -254,7 +254,7 @@ def find_dir(root, filename):
 
 def find_map_yaml(root, name):
     for dirpath, _, files in os.walk(root):
-        if os.path.basename(dirpath) == name and "map.yaml" in files:
+        if "map.yaml" in files and name in (os.path.basename(dirpath), os.path.basename(os.path.dirname(dirpath))):
             return os.path.join(dirpath, "map.yaml")
     return None
 
