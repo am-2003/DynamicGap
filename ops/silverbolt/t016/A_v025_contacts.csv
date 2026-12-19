@@ -1,0 +1,7 @@
+session,episode,stage,contact,t_in_episode_s,sim_time_s,length_s,min_m
+/root/il_data/dgap_hunt_A_v025/il_gap_selection/dgap_26-12-18_17-56-30_il_eval_v3_50ped_bottom_left,0,il_eval_v3_50ped_bottom_left,1,58.34,63.58,0.5,0.47
+/root/il_data/dgap_hunt_A_v025/il_gap_selection/dgap_26-12-18_17-56-30_il_eval_v3_50ped_bottom_left,11,il_eval_sg11_50ped,1,18.94,363.18,0.47,0.458
+/root/il_data/dgap_hunt_A_v025/il_gap_selection/dgap_26-12-18_17-56-30_il_eval_v3_50ped_bottom_left,16,il_eval_sg7_35ped_shelves,1,50.62,588.38,0.32,0.489
+/root/il_data/dgap_hunt_A_v025/il_gap_selection/dgap_26-12-18_17-56-30_il_eval_v3_50ped_bottom_left,16,il_eval_sg7_35ped_shelves,2,51.55,589.3,0.4,0.496
+/root/il_data/dgap_hunt_A_v025/il_gap_selection/dgap_26-12-18_17-56-30_il_eval_v3_50ped_bottom_left,17,il_eval_sg7_35ped_shelves,1,49.79,642.53,0.5,0.433
+/root/il_data/dgap_hunt_A_v025/il_gap_selection/dgap_26-12-18_17-56-30_il_eval_v3_50ped_bottom_left,17,il_eval_sg7_35ped_shelves,2,51.03,643.78,0.35,0.481

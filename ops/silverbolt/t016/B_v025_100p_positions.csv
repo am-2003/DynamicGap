@@ -1,0 +1,3 @@
+episode,stage,peds_in_sim,result,duration_s,goal_dist_m,contacts,contact_s,first_contact_s,min_ped_m,cf_success,wall_s,sim_s,rtf
+0,il_crowd_v2_100p_scatter_0,100,GOAL,41.0,0.96,1,0.19,39.7,0.527,False,219.8,41.0,0.19
+1,il_crowd_v2_100p_scatter_1,100,GOAL,60.5,0.72,1,0.5,29.5,0.434,False,nan,nan,

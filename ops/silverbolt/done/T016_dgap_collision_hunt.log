@@ -1,0 +1,23 @@
+Plain DynamicGap does collide. It collides clearly at 150 pedestrians, and once at 75 pedestrians when pedestrian speed is 0.5. Everywhere else it only grazes. All phases ran, but at speed 0.5 the planner crashed, which lost the shelf scenarios sg5 and sg7. The report is in `ops/silverbolt/done/T016_dgap_collision_hunt.md` and the partial results are in `ops/silverbolt/t016_partial.md`.
+
+**Where it collides** (a contact means the robot and a pedestrian centre come within 0.55 m):
+
+| environment | ped speed 0.25 | ped speed 0.5 |
+|---|---|---|
+| crowd_v2 150 peds | **77 contacts in 2 episodes**, closest 0.005 m; one run timed out stuck 6.4 m from the goal | not run |
+| crowd_v2 100 peds | 2 grazes (0.43 m, 0.53 m) | not run |
+| crowd_v2 75 peds | 0 (from T015) | **4 contacts, one deep: 0.152 m for 1.03 s** |
+| crowd_v2 50 peds | 0 (from T015) | 0 |
+| held-out v3, v7, v10, sg11 (3 episodes each) | 2 grazes in 12 episodes | 4 grazes in 12 episodes |
+| sg7 shelves | 4 grazes, at the same spot about 50 s in, in 2 of 3 episodes | no valid data |
+| sg5 shelves | 0 | planner crashed |
+
+- **Phase A (ped speed 0.25):** 18/18 episodes reached the goal and 14/18 had no contact. The 6 contacts were all grazes (0.43–0.50 m, under 0.5 s).
+- **Snapshots:** the report lists the session path, episode and sim time of every contact; all 77 from 150 peds are in `t016/B_v025_150p_contacts.csv`. The 150-ped recording was split into two files at 2 GB, so contacts after sim 178.3 s are in `session_1.bag`.
+
+**Problems:**
+- **Planner crash at speed 0.5:** `move_base_flex`, the process that runs DynamicGap, crashed with a segfault (exit code -11) 36.2 s into the first sg5 episode (sim time 424.6). As the task says, I did not restart it. After the crash the robot kept drifting on its last command, so the remaining sg5 and sg7 episodes are invalid. Their timeouts and two "contacts" at 0.011 m and 0.022 m came from the drift, not from DynamicGap. Getting sg5/sg7 at 0.5 needs a new task: about 15 min of sim, with the speed switched to 0.5 again. The log has no backtrace.
+- **Speed setting:** I restored `constants.py` to 0.25 from the backup. grep shows `VMAX = lp("VMAX", 0.25)` and the md5 (c8f19943cd6d48abe243434681998be8) matches the file from before the task. The backup file `constants.py.bak_t016` is still beside it.
+- **Leftovers:** three new suite files are in place (`il_dgap_hunt_eval/crowd100/crowd150.yaml`), and the data takes about 4 GB under `/root/il_data/dgap_hunt_*`. A stray `move_base_legacy_relay` process from Dec 14 is still running in the container; I didn't touch it.
+
+Nothing is running now. Nothing was uploaded or committed; `poll.sh` will push the reports.
