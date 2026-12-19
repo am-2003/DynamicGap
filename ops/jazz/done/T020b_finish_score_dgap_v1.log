@@ -1,0 +1,33 @@
+19:05:39 RUN Bash: cd /home/zaro/ops_dynamicgap; ls ops/jazz/done/ | tail -20; cat ops/jazz/done/T020b_finish_score_dgap_v1.log | tail -20; docker exec il_aditya bash -ic 'ls -la /root/il_data/dgap_crowd_v1/; pgrep -af "score_positions|roslaunch|il_eval"' 2>&1 | grep -v "job control"
+19:05:39   -> T010_export_kept_v2_for_commit.md T011_results_so_far.log T011_results_so_far.md T012_results_so_far.log T012_results_so_far.md T013_diagnose_mbf_crashes_v7.log T013_diagnose_mbf_crashes_v7.md T014_tables_now.log T014_tables_now.md T015_export_metrics.log T015_export_metrics.md T016_crowd_scenarios_ ...
+19:05:42 RUN Bash: cd /home/zaro/ops_dynamicgap; docker exec il_aditya bash -ic 'cd /root/il_data/dgap_crowd_v1; cat metrics_positions.csv; echo ----; cat score_positions.py; echo ----; find il_gap_selection -maxdepth 3 | head -40; du -sh il_gap_selection' 2>&1 | grep -v "job control\|terminal process"; echo ====; cat ops/jazz/done/T017_dgap_test_crowd_v1.md
+19:05:42   -> episode,stage,peds,peds_in_sim,layout,result,duration_s,goal_dist_m,contacts,contact_s,first_contact_s,min_ped_m,min_scan_m,cmd_gap_s,cf_success,spawn_min_ped_m,peds_stuck,spawn_pairs_lt_0p4m,wall_s,sim_s,rtf 0,il_crowd_v1_050p_cross_0,50,50,cross,GOAL,58.0,0.99,1,0.2,33.4,0.541,0.251,0.12,False,3.0 ...
+19:05:45 AGENT: The scorer wrote a complete 16-row CSV at 16:38. I'll confirm it came after the run ended, then work out sim speed for the last episode, which has no next reset.
+19:05:47 RUN Bash: docker exec il_aditya bash -ic 'cd /root/il_data/dgap_crowd_v1/il_gap_selection; ls -la --time-style=full-iso */*.bag */episodes.csv; tail -4 dgap_*/episodes.csv; head -1 dgap_*/episodes.csv; source /opt/ros/*/setup.bash 2>/dev/null; for b in */*.bag; do echo $b; rosbag info -y -k start $b; rosbag info -y -k end $b; done' 2>&1 | grep -v "job control\|terminal process"
+19:05:54   -> -rw-r--r-- 1 root root 90 2026-12-18 13:08:52.430914776 -0600 2026-12-18_13-08-52/episodes.csv -rw-r--r-- 1 root root 84240 2026-12-18 13:08:55.302632544 -0600 2026-12-18_13-08-52/session_0.bag -rw-r--r-- 1 root root 5290 2026-12-18 15:45:13.697352206 -0600 dgap_26-12-18_13-08-54_il_crowd_v1_050p_cr ...
+19:06:00 AGENT: The output is complete (CSV written at 16:38, after the run ended at 15:45; the script writes the CSV only once, after all episodes), so I won't re-run it. Writing the report.
+19:06:16 RUN Write: /home/zaro/ops_dynamicgap/ops/jazz/done/T020b_finish_score_dgap_v1.md
+19:06:16   -> File created successfully at: /home/zaro/ops_dynamicgap/ops/jazz/done/T020b_finish_score_dgap_v1.md (file state is current in your context — no need to Read it back)
+19:06:23 AGENT: T017's scoring had already finished, so I didn't re-run `score_positions.py`. Its output, `/root/il_data/dgap_crowd_v1/metrics_positions.csv`, has all 16 episodes. It was written at 16:38, after the last bag closed at 15:45, and the script only writes that file once every episode is scored. Nothing was running in the container, and I didn't start or stop any sim. The CSV had no sim speed for the last episode (150p_mixed) because there was no later episode start to measure against. I worked it out by hand from the run's episode log: 159.0 sim s in 1995.8 wall s, or 0.08. | peds | reached goal | collision-free | sim s per wall s | |---|---|---|---| | 50 | 4/4 | 2/4 | 0.56 | | 75 | 4/4 | 1/4 | 0.29 | | 100 | 4/4 | 0/4 | 0.19 | | 150 | 3/4 | 0/4 | 0.09 | - **Overall:** 15/16 reached the goal a ...
+19:06:23 DONE (success, 5 turns, 47 s)
+T017's scoring had already finished, so I didn't re-run `score_positions.py`. Its output, `/root/il_data/dgap_crowd_v1/metrics_positions.csv`, has all 16 episodes. It was written at 16:38, after the last bag closed at 15:45, and the script only writes that file once every episode is scored. Nothing was running in the container, and I didn't start or stop any sim.
+
+The CSV had no sim speed for the last episode (150p_mixed) because there was no later episode start to measure against. I worked it out by hand from the run's episode log: 159.0 sim s in 1995.8 wall s, or 0.08.
+
+| peds | reached goal | collision-free | sim s per wall s |
+|---|---|---|---|
+| 50 | 4/4 | 2/4 | 0.56 |
+| 75 | 4/4 | 1/4 | 0.29 |
+| 100 | 4/4 | 0/4 | 0.19 |
+| 150 | 3/4 | 0/4 | 0.09 |
+
+- **Overall:** 15/16 reached the goal and 3/16 were collision-free. The collision-free runs were 50p oncoming, 50p mixed and 75p oncoming.
+- **Contacts rise with crowd size:** each 50-ped stage had 0–1 contacts, while the 150-ped stages had 10–36. The worst was 150p_mixed with 36 contacts and 18.7 s of contact time.
+- **Only failure:** 150p_cross timed out at 180.5 s, 12.6 m from the goal.
+
+The report also flags problems with the generated scenarios:
+- **Missing peds:** some 100- and 150-ped cluster and oncoming stages had fewer peds in the sim than requested (as few as 126 of 150).
+- **Crowded spawns:** many peds started less than 0.4 m apart in the mixed layouts, with 69 such pairs at 150p_mixed.
+- **Stuck peds:** some peds never moved during a stage, up to 17 in 150p_cross.
+
+The per-stage table and these details are in `ops/jazz/done/T020b_finish_score_dgap_v1.md`.
