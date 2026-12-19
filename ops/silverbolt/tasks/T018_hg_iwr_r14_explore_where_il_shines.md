@@ -2,12 +2,12 @@
 
 Approved by Aditya: "find environments where imitation learning (bc) shines and note the moments where it does";
 "go ahead and run testing when you've explored all the scenarios. Don't worry about comparing against DynamicGap yet."
-Runs after the queued 150-ped task. Rules: one sim at a time; don't delete files; ped speed 0.25 / projection_operator
+Aditya: "the environments should not be laggy on the sim". So: only stages with at most 75 pedestrians (skip every 100p and 150p stage), and report the real-time factor (sim s / wall s) per stage; flag any stage below 0.5. Rules: one sim at a time; don't delete files; ped speed 0.25 / projection_operator
 false (check first); don't restart crashes (note and continue with the next suite).
 
 Model hg_iwr_r14: `/root/il_data/models/aditya_ewan_hg_iwr_r14_seed0` (checksum 5f37989ee5).
-Suites (in this order, 1 episode per stage, as they are): il_kept_v2, il_dgap_fail_v2, il_snapshots_v2, il_crowd_v1 (stages ≤100 peds only; it ran stages 0-8 in T014 but scored with STATUS_COLLIDING, so rescore those sessions instead of rerunning them, and run only the missing 100p oncoming/cross/mixed).
-For each suite: run with the learned scorer through start_trials.launch directly (as in the 150-ped task, no
+Suites (in this order, 1 episode per stage, as they are): il_kept_v2, il_dgap_fail_v2, il_snapshots_v2, il_crowd_v1 (stages ≤75 peds only; it ran stages 0-8 in T014 but scored with STATUS_COLLIDING, so rescore those sessions instead of rerunning them, and run nothing new from v1 (stages 0-7 are ≤75 peds)).
+For each suite: run with the learned scorer through start_trials.launch directly (the way the HG-IWR eval launch passes the model, no
 il_eval_model wall limit), record_il:=true, data under `/root/il_data/hg_iwr_r14_explore/<suite>/`, video recorded
 (jazz: MODE own like T019; silverbolt: Xvfb :95 + software GL like T014).
 
