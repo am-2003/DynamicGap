@@ -1,0 +1,5 @@
+session,episode,stage,contact,t_in_episode_s,sim_time_s,length_s,min_m
+/root/il_data/base_bc_explore/il_dgap_fail_v2/il_gap_selection/dgap_26-12-19_18-12-18_il_dgap_fail_v2_00/,1,il_dgap_fail_v2_01,1,17.72,36.99,1.2,0.44
+/root/il_data/base_bc_explore/il_dgap_fail_v2/il_gap_selection/dgap_26-12-19_18-12-18_il_dgap_fail_v2_00/,3,il_dgap_fail_v2_03,1,16.35,67.12,1.47,0.47
+/root/il_data/base_bc_explore/il_dgap_fail_v2/il_gap_selection/dgap_26-12-19_18-12-18_il_dgap_fail_v2_00/,5,il_dgap_fail_v2_05,1,5.06,93.34,0.33,0.523
+/root/il_data/base_bc_explore/il_dgap_fail_v2/il_gap_selection/dgap_26-12-19_18-12-18_il_dgap_fail_v2_00/,6,il_dgap_fail_v2_06,1,1.19,102.47,5.83,0.444

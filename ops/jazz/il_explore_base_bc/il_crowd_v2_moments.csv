@@ -1,0 +1,4 @@
+kind,episode,stage,t_start_s,t_end_s,length_s,peds_2p5m_max,peds_2p5m_mean,speed_mean_mps,closest_ped_m,outcome,video_t_start,video_t_end,description
+dense_pass,2,il_crowd_v2_075p_scatter_0,26.96,29.1,2.1,5,5.0,0.62,1.4,GOAL,208.6,215.5,"keeps 0.62 m/s for 2.1 s with up to 5 peds within 2.5 m, closest 1.40 m, no contact"
+dense_pass,3,il_crowd_v2_075p_scatter_1,12.81,14.73,1.9,7,5.8,0.65,0.56,GOAL,264.1,270.2,"keeps 0.65 m/s for 1.9 s with up to 7 peds within 2.5 m, closest 0.56 m, no contact"
+dense_pass,3,il_crowd_v2_075p_scatter_1,15.7,16.89,1.2,7,7.0,0.54,0.55,GOAL,273.3,277.1,"keeps 0.54 m/s for 1.2 s with up to 7 peds within 2.5 m, closest 0.55 m, no contact"

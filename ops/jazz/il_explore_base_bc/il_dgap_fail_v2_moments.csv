@@ -1,0 +1,11 @@
+kind,episode,stage,t_start_s,t_end_s,length_s,peds_2p5m_max,peds_2p5m_mean,speed_mean_mps,closest_ped_m,outcome,video_t_start,video_t_end,description
+dense_pass,0,il_dgap_fail_v2_00,0.64,1.67,1.0,6,5.7,0.65,1.75,GOAL,7.3,9.0,"keeps 0.65 m/s for 1.0 s with up to 6 peds within 2.5 m, closest 1.75 m, no contact"
+cf_goal_dense,0,il_dgap_fail_v2_00,0.3,14.0,14.0,6,,0.68,0.79,GOAL,6.3,29.5,"collision-free goal in 14.0 s with up to 6 peds within 2.5 m, closest 0.79 m"
+dense_pass,1,il_dgap_fail_v2_01,0.42,7.12,6.7,8,6.1,0.7,0.92,GOAL,31.3,42.6,"keeps 0.70 m/s for 6.7 s with up to 8 peds within 2.5 m, closest 0.92 m, no contact"
+dense_pass,3,il_dgap_fail_v2_03,9.34,12.34,3.0,6,5.1,0.7,0.59,GOAL,102.2,107.4,"keeps 0.70 m/s for 3.0 s with up to 6 peds within 2.5 m, closest 0.59 m, no contact"
+dense_pass,4,il_dgap_fail_v2_04,2.91,4.79,1.9,5,5.0,0.61,0.63,GOAL,136.2,139.4,"keeps 0.61 m/s for 1.9 s with up to 5 peds within 2.5 m, closest 0.63 m, no contact"
+cf_goal_dense,4,il_dgap_fail_v2_04,0.3,12.0,12.0,5,,0.67,0.63,GOAL,131.1,151.9,"collision-free goal in 12.0 s with up to 5 peds within 2.5 m, closest 0.63 m"
+dense_pass,5,il_dgap_fail_v2_05,0.61,4.52,3.9,7,6.0,0.75,0.63,GOAL,154.0,160.6,"keeps 0.75 m/s for 3.9 s with up to 7 peds within 2.5 m, closest 0.63 m, no contact"
+dense_pass,6,il_dgap_fail_v2_06,7.16,9.93,2.8,9,7.3,0.71,0.59,GOAL,188.2,192.9,"keeps 0.71 m/s for 2.8 s with up to 9 peds within 2.5 m, closest 0.59 m, no contact"
+dense_pass,8,il_dgap_fail_v2_08,0.61,1.76,1.1,6,5.0,0.74,0.85,GOAL,259.2,261.2,"keeps 0.74 m/s for 1.1 s with up to 6 peds within 2.5 m, closest 0.85 m, no contact"
+cf_goal_dense,8,il_dgap_fail_v2_08,0.3,13.0,13.0,6,,0.74,0.68,GOAL,258.1,280.5,"collision-free goal in 13.0 s with up to 6 peds within 2.5 m, closest 0.68 m"

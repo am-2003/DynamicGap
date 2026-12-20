@@ -1,0 +1,5 @@
+suite,stages,goals,collision_free,cf_rate,mean_contacts,mean_contact_s,mean_time_to_goal_s,mean_max_local_crowd,dense_pass_moments,cf_goal_dense,rtf_min,rtf_max,stages_rtf_below_0_5
+il_crowd_v1,8,8,0,0.0,4.5,8.61,37.5,16.8,22,0,0.28,0.55,4
+il_crowd_v2,4,4,2,0.5,1.5,2.33,33.6,6.0,3,0,0.31,0.61,2
+il_kept_v2,14,10,6,0.43,1.07,3.71,17.6,6.1,15,4,0.59,0.94,0
+il_dgap_fail_v2,9,8,4,0.44,0.44,0.98,16.2,6.2,7,3,0.58,0.6,0
