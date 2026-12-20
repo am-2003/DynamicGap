@@ -1,0 +1,99 @@
+{
+ "suite": "il_kept_v2",
+ "all": {
+  "stages": 14,
+  "goal": 10,
+  "cf": 4,
+  "cf_rate": 0.29,
+  "contacts_sum": 20,
+  "contacts_mean": 1.43,
+  "contact_s_mean": 2.59,
+  "ttg_mean": 19.4,
+  "closest_median": 0.45,
+  "crowd_mean": 6.3,
+  "rtf_min": 0.58,
+  "rtf_max": 0.9,
+  "rtf_below_05": 0
+ },
+ "by_type": {
+  "0_50ped_middle_start_v4": {
+   "stages": 1,
+   "goal": 0,
+   "cf": 0,
+   "cf_rate": 0.0,
+   "contacts_sum": 3,
+   "contacts_mean": 3,
+   "contact_s_mean": 3.26,
+   "ttg_mean": null,
+   "closest_median": 0.39,
+   "crowd_mean": 9,
+   "rtf_min": 0.58,
+   "rtf_max": 0.58,
+   "rtf_below_05": 0
+  },
+  "0_50ped_middle_start_v6": {
+   "stages": 6,
+   "goal": 6,
+   "cf": 3,
+   "cf_rate": 0.5,
+   "contacts_sum": 4,
+   "contacts_mean": 0.67,
+   "contact_s_mean": 1.5,
+   "ttg_mean": 18.7,
+   "closest_median": 0.47,
+   "crowd_mean": 6.5,
+   "rtf_min": 0.58,
+   "rtf_max": 0.59,
+   "rtf_below_05": 0
+  },
+  "0_50ped_middle_start_v8": {
+   "stages": 1,
+   "goal": 1,
+   "cf": 0,
+   "cf_rate": 0.0,
+   "contacts_sum": 2,
+   "contacts_mean": 2,
+   "contact_s_mean": 4.01,
+   "ttg_mean": 21.0,
+   "closest_median": 0.42,
+   "crowd_mean": 7,
+   "rtf_min": 0.59,
+   "rtf_max": 0.59,
+   "rtf_below_05": 0
+  },
+  "smartgap_scenario6": {
+   "stages": 5,
+   "goal": 3,
+   "cf": 1,
+   "cf_rate": 0.2,
+   "contacts_sum": 8,
+   "contacts_mean": 1.6,
+   "contact_s_mean": 3.59,
+   "ttg_mean": 20.3,
+   "closest_median": 0.49,
+   "crowd_mean": 5.6,
+   "rtf_min": 0.89,
+   "rtf_max": 0.9,
+   "rtf_below_05": 0
+  },
+  "smartgap_scenario8": {
+   "stages": 1,
+   "goal": 0,
+   "cf": 0,
+   "cf_rate": 0.0,
+   "contacts_sum": 3,
+   "contacts_mean": 3,
+   "contact_s_mean": 2.02,
+   "ttg_mean": null,
+   "closest_median": 0.5,
+   "crowd_mean": 5,
+   "rtf_min": 0.75,
+   "rtf_max": 0.75,
+   "rtf_below_05": 0
+  }
+ },
+ "moments": {
+  "dense_crowd_pass": 13,
+  "cf_goal_dense": 4
+ }
+}

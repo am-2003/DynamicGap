@@ -1,0 +1,29 @@
+T018 is done. All three new suites ran to completion with video, il_crowd_v1 was rescored, and the report is at `ops/silverbolt/done/T018_hg_iwr_r14_explore_where_il_shines.md`. Nothing is left running.
+
+**Where hg_iwr_r14 does well**
+
+| suite | stages | collision-free | goal | contacts mean | sim speed (rtf) |
+|---|---|---|---|---|---|
+| il_snapshots_v2 | 40 | 20 (50%) | 35 | 0.75 | 0.57–0.90 |
+| il_kept_v2 | 14 | 4 (29%) | 10 | 1.43 | 0.58–0.90 |
+| il_dgap_fail_v2 | 9 | 2 (22%) | 8 | 1.00 | 0.59–0.60 |
+| il_crowd_v1, stages 0–7 (rescored, not rerun) | 8 | 0 | 5 | 17.5 | 0.28–0.57 |
+
+- **Best:** the open 50-ped snapshot scenes. The `0_50ped_middle_start_v6` scenes reached the goal 19 times out of 19, and 11 of those runs were collision-free, with about 6 peds near the robot on average.
+- **A DynamicGap failure scene the model handles:** il_dgap_fail_v2_06 was collision-free in both of its runs, with 10 peds within 2.5 m.
+- **Worst:** the smartgap_scenario6 shelf corridor (1 of 12 collision-free) and the big il_crowd_v1 crowds (0 of 8, median closest 0.01 m). So the model does not shine in dense crowds.
+- **Noise:** with 1 episode per stage the results are noisy. Contact counts changed in 9 of the 14 stages that ran twice, though collision-free status changed in only 1.
+
+**Moments:** I found 147 (130 dense-crowd passes and 17 collision-free goals in a crowd of 5 or more). The report lists the 12 strongest, with times and video timestamps. Most il_crowd_v1 passes only graze the 0.55 m contact distance inside episodes with many contacts, so the convincing moments are the 50-ped snapshot ones. There are 6 clips, each under 1 MB, and I only picked passes that stayed at least 0.6 m from every ped.
+
+**Sim speed:** no new stage ran below 0.5. All four il_crowd_v1 75-ped stages (T014 data) are flagged at about 0.29.
+
+**Things you should know:**
+- **Suites installed:** the three suites didn't exist on silverbolt. I installed jazz's exported copies from `ops/jazz/export_kept_v2` (52 files, md5-identical). They are new untracked files in arena-rosnav and simulation-setup; nothing was overwritten.
+- **First launch failed:** it died within seconds because pedsim_simulator needs a display. I moved that attempt into `_discarded/` and relaunched with its own virtual display.
+- **Rule slip:** I ran `rmdir` on an empty `_discarded/` folder I had just created. No data was lost, but `rmdir` is on the never-use list.
+- **Clips replaced:** a first set of clips (which included the threshold-grazing passes) was replaced. It is kept in `~/il_share/hg_iwr_r14_explore/_discarded/`.
+
+**Uploads:** the 4 labelled videos are in `~/il_share/hg_iwr_r14_explore/` and uploaded to `gtonedrive:il_where_il_shines_2026-12-19/`. Jazz's `base_bc_*` files in that folder were not touched.
+
+The per-suite CSVs, summaries, clips and scripts are in `ops/silverbolt/il_explore_hg_iwr_r14/`.
