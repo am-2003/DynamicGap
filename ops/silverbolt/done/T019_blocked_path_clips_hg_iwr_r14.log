@@ -1,0 +1,20 @@
+I made the 5 blocked-path clips and wrote the report, but only 9 moments in all the data meet your rules, so there was no top 10 to filter. All 9 frames I checked show pedestrians sitting on the robot's straight line to the goal, so I didn't drop any as clear. No sims were run and nothing is left running.
+
+**Clips** (all 720 px and 0.6–1.0 MB, in `ops/silverbolt/blocked_clips_hg_iwr_r14/`). Times are sim seconds into the episode; a "detour" is how far the robot turns away from the straight line to the goal.
+
+| clip | stage | t (s) | most peds on the path | biggest detour | closest ped |
+|---|---|---|---|---|---|
+| clip1 | snapshots_v2_09 | 0.3–4.4 | 5 | 137° | 0.96 m |
+| clip2 | snapshots_v2_27 (shelves) | 6.4–12.0 | 3 | 127° | 0.553 m |
+| clip3 | dgap_fail_v2_07 | 0.7–3.0 | 5 | 34° | 0.554 m |
+| clip4 | snapshots_v2_11 | 5.5–9.9 | 2 | 63° | 0.78 m |
+| clip5 | snapshots_v2_38 (shelves) | 3.2–5.6 | 2 | 50° | 0.67 m |
+
+- **Ranking:** these are the top 4 by score (most peds on the path × how long it lasts), plus the better of two moments tied for 5th. I picked snapshots_v2_38 over dgap_fail_v2_02 because its blockers are right beside the robot rather than 3–4 m ahead.
+- **Clips 2 and 3 nearly touch:** they pass the over-0.55 m rule by only 3–4 mm, so they will look like near-touches. If that's a problem, the next best is the dgap_fail_06 scene again, at a later moment (t 12.6–14.0). That episode is collision-free.
+- **Short moments:** most qualifying moments are short (1.5–5.7 s), with only 2–5 pedestrians on the path.
+- **None from the 50/75-ped crowd_v1 stages:** every blockage there ends in a contact. The closest misses each failed one rule: a robot that slowed to 0.10 m/s, a closest ped at 0.48 m, or an episode that timed out.
+- **Playback speed:** the clips play at recording speed. The sim ran at about 0.6× real time, so each sim second takes about 1.1–1.7 s of video; the label shows sim time.
+- **Shelves aren't counted:** the blocked count includes pedestrians only.
+
+The table of all 9 moments with one-line descriptions is in `moments.csv` in the same folder. Every rejected candidate, with the rule it failed, is in `moments_all.csv`, and start/mid/end frame strips for each moment are in `strips/`. The report is `ops/silverbolt/done/T019_blocked_path_clips_hg_iwr_r14.md`.

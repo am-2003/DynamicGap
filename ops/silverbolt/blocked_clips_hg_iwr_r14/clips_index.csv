@@ -1,0 +1,6 @@
+clip,rank,suite,episode,stage,video_from_s,length_s,video_s_per_sim_s,crf,size_mb
+clip1_il_snapshots_v2_09_t0.3.mp4,1,il_snapshots_v2,9,il_snapshots_v2_09,320.6,11.8,1.71,24,0.91
+clip2_il_snapshots_v2_27_t6.4.mp4,2,il_kept_v2,0,il_snapshots_v2_27,8.9,11.2,1.11,24,0.67
+clip3_il_dgap_fail_v2_07_t0.7.mp4,3,il_dgap_fail_v2,7,il_dgap_fail_v2_07,248.1,9.2,1.67,24,0.71
+clip4_il_snapshots_v2_11_t5.5.mp4,4,il_snapshots_v2,11,il_snapshots_v2_11,394.9,15.0,1.69,24,1.01
+clip5_il_snapshots_v2_38_t3.2.mp4,6,il_snapshots_v2,38,il_snapshots_v2_38,1139.6,9.1,1.32,24,0.6
