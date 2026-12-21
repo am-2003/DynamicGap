@@ -1,0 +1,204 @@
+# best_case_MGS_candidates_1221: 20 shelf-free 50-ped snapshot stages (open gru_learn, no static obstacles),
+# ranked by peds on the start-goal line + peds within 3 m of the start; robot >=1 m from every ped, goal >=8 m.
+# For a refine pass (k/n) to pick the 10 for best_case_MGS_scenarios_1221. Ped speed 0.25.
+stages:
+- name: il_dgap_fail_v2_06
+  episodes: 1
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 40
+  config:
+    SCENARIO:
+      file: il_dgap_fail_v2_06.json
+- name: il_snapshots_v2_08
+  episodes: 1
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 40
+  config:
+    SCENARIO:
+      file: il_snapshots_v2_08.json
+- name: il_dgap_fail_v2_08
+  episodes: 1
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 40
+  config:
+    SCENARIO:
+      file: il_dgap_fail_v2_08.json
+- name: il_dgap_fail_v2_01
+  episodes: 1
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 40
+  config:
+    SCENARIO:
+      file: il_dgap_fail_v2_01.json
+- name: il_snapshots_v2_09
+  episodes: 1
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 40
+  config:
+    SCENARIO:
+      file: il_snapshots_v2_09.json
+- name: il_snapshots_v2_07
+  episodes: 1
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 40
+  config:
+    SCENARIO:
+      file: il_snapshots_v2_07.json
+- name: il_dgap_fail_v2_07
+  episodes: 1
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 40
+  config:
+    SCENARIO:
+      file: il_dgap_fail_v2_07.json
+- name: il_dgap_fail_v2_03
+  episodes: 1
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 40
+  config:
+    SCENARIO:
+      file: il_dgap_fail_v2_03.json
+- name: il_snapshots_v2_22
+  episodes: 1
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 40
+  config:
+    SCENARIO:
+      file: il_snapshots_v2_22.json
+- name: il_snapshots_v2_20
+  episodes: 1
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 40
+  config:
+    SCENARIO:
+      file: il_snapshots_v2_20.json
+- name: il_snapshots_v2_06
+  episodes: 1
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 40
+  config:
+    SCENARIO:
+      file: il_snapshots_v2_06.json
+- name: il_snapshots_v2_05
+  episodes: 1
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 40
+  config:
+    SCENARIO:
+      file: il_snapshots_v2_05.json
+- name: il_dgap_fail_v2_05
+  episodes: 1
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 40
+  config:
+    SCENARIO:
+      file: il_dgap_fail_v2_05.json
+- name: il_snapshots_v2_23
+  episodes: 1
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 40
+  config:
+    SCENARIO:
+      file: il_snapshots_v2_23.json
+- name: il_snapshots_v2_21
+  episodes: 1
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 40
+  config:
+    SCENARIO:
+      file: il_snapshots_v2_21.json
+- name: il_snapshots_v2_18
+  episodes: 1
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 40
+  config:
+    SCENARIO:
+      file: il_snapshots_v2_18.json
+- name: il_snapshots_v2_17
+  episodes: 1
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 40
+  config:
+    SCENARIO:
+      file: il_snapshots_v2_17.json
+- name: il_snapshots_v2_15
+  episodes: 1
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 40
+  config:
+    SCENARIO:
+      file: il_snapshots_v2_15.json
+- name: il_snapshots_v2_12
+  episodes: 1
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 40
+  config:
+    SCENARIO:
+      file: il_snapshots_v2_12.json
+- name: il_snapshots_v2_13
+  episodes: 1
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 40
+  config:
+    SCENARIO:
+      file: il_snapshots_v2_13.json
