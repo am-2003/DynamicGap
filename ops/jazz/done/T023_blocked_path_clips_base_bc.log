@@ -1,0 +1,90 @@
+09:52:02 RUN Bash: cd /home/zaro/ops_dynamicgap; cat ops/jazz/tasks/T023*; ls ops/jazz/done/ | tail -20; tail -50 ops/jazz/done/T023_blocked_path_clips_base_bc.log; ls ops/jazz/
+09:52:02   -> # T023: better clips: base_bc weaving where the straight path to the goal is BLOCKED (no sims, read-only + ffmpeg) Aditya: of the clips so far only the dgap_fail_06 "weaves through a 10-ped cluster" one is good; the others show a nearly clear straight line to the goal. Find moments where the direct  ...
+09:52:04 RUN Bash: cd /home/zaro/ops_dynamicgap/ops/jazz; cat done/T022_base_bc_explore_where_il_shines.md; ls -la il_explore_base_bc | head -50
+09:52:04   -> # T022: base_bc across our scenario suites, to find where imitation learning does well Status: done When: 2026-12-19 18:39–19:35 EST on jazz (container clock is 1 h behind: 17:43–18:19 for the runs) ## Done - Checks before starting: - Nothing was running (campaign status said "nothing running", and  ...
+09:52:06 RUN Bash: cd /home/zaro/ops_dynamicgap/ops/jazz/il_explore_base_bc; cat score_explore.py; echo ======; cat post.py; cat clips/clips.json | head -40
+09:52:06   -> # T022 (jazz): T016 scorer (ops/silverbolt/t016/score_positions_v2_contacts.py) with the same contact rules # (robot-ped centre distance <= 0.55 m, contacts > 0.5 s apart, samples reset+0.3 s .. end-0.02 s, GOAL if final odom # within 1.1 m of goal, TIMEOUT if duration >= timeout-0.6), plus: # - max ...
+09:52:10 RUN Bash: docker exec il_aditya bash -ic 'pgrep -af "roslaunch|il_eval|ffmpeg"; cd /root/il_data/base_bc_explore; for s in */; do echo "== $s"; ls $s; ls $s/il_gap_selection 2>/dev/null; ls $s/video; done; head -3 il_crowd_v1/il_gap_selection/*/episodes.csv' 2>&1 | grep -v "job control\|no job"
+09:52:10   -> bash: cannot set terminal process group (-1): Inappropriate ioctl for device 1741640 bash -ic pgrep -af "roslaunch|il_eval|ffmpeg"; cd /root/il_data/base_bc_explore; for s in */; do echo "== $s"; ls $s; ls $s/il_gap_selection 2>/dev/null; ls $s/video; done; head -3 il_crowd_v1/il_gap_selection/*/epi ...
+09:52:20 RUN Bash: docker exec il_aditya bash -ic 'cd /root/il_data/base_bc_explore; cat il_crowd_v1/metrics.csv | cut -d, -f1-6; head -3 il_crowd_v1/metrics_timeline.csv; python3 -c "import sys;sys.path.insert(0,\"/root/arena_ws/src/planners/dynamic_gap/il_tools\");import il_bags,inspect;print(inspect.getsource(il_bags.read_messages))"' 2>&1 | grep -v "job control\|terminal process"
+09:52:21   -> episode,stage,peds_in_sim,result,duration_s,goal_dist_m 0,il_crowd_v1_050p_cross_0,50,GOAL,34.5,0.87 1,il_crowd_v1_050p_oncoming_0,50,GOAL,36.5,0.91 2,il_crowd_v1_050p_cluster_0,50,GOAL,48.5,0.68 3,il_crowd_v1_050p_mixed_0,50,GOAL,33.5,0.92 4,il_crowd_v1_075p_cross_0,75,GOAL,50.0,0.72 5,il_crowd_v1_ ...
+09:52:22 AGENT: I'm writing the blocked-path scorer now. It reads the bags of the four T022 base_bc sessions; no sims are involved.
+09:52:41 RUN Write: /home/zaro/ops_dynamicgap/ops/jazz/blocked_clips_base_bc/blocked.py
+09:52:41   -> File created successfully at: /home/zaro/ops_dynamicgap/ops/jazz/blocked_clips_base_bc/blocked.py (file state is current in your context — no need to Read it back)
+09:52:43 RUN Bash: cd /home/zaro/ops_dynamicgap/ops/jazz/blocked_clips_base_bc && docker exec il_aditya mkdir -p /root/il_data/base_bc_explore/t023_blocked && docker cp blocked.py il_aditya:/root/il_data/base_bc_explore/t023_blocked/ && docker exec il_aditya bash -ic 'cd /root/il_data/base_bc_explore/t023_blocked && python3 blocked.py .' 2>&1 | grep -v "job control\|terminal process"
+09:54:31   -> Characters replaced when decoding message pedsim_msgs/PedsimAgentsDataframe (will print only once): 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte il_crowd_v1 /root/il_data/base_bc_explore/il_crowd_v1/il_gap_selection/dgap_26-12-19_17-43-43_il_crowd_v1_050p_cross_0 27 il_crow ...
+09:54:48 RUN Bash: python3 - <<'EOF' s=open('blocked.py').read() old=s[s.index(" runs = []\n"):s.index(" print(s, d, len(MO))")] new=''' n = len(S); con = [x["closest"] <= 0.55 for x in S] def safe(i): # no contact sample in [t-1, t+3] t = S[i]["t_s"]; return not any(con[j] for j in range(max(0, i - 10), min(n, i + 31)) if t - 1.0 <= S[j]["t_s"] <= t + 3.0) ok_ = [S[i]["speed"] > 0.25 and safe(i) for i in range(n)] runs = [] for i, x in enumerate(S): if x["blocked"] >= 2 and ok_[i]: # merge gaps <= 0.3 s only if the gap samples are moving and contact-safe if runs and x["t_s"] - S[runs[-1][1]]["t_s"] <= 0.31 and  ...
+09:56:33   -> il_crowd_v1 /root/il_data/base_bc_explore/il_crowd_v1/il_gap_selection/dgap_26-12-19_17-43-43_il_crowd_v1_050p_cross_0 25 il_crowd_v2 /root/il_data/base_bc_explore/il_crowd_v2/il_gap_selection/dgap_26-12-19_17-58-05_il_crowd_v2_050p_scatter_0 28 il_kept_v2 /root/il_data/base_bc_explore/il_kept_v2/il ...
+09:56:36 AGENT: 17 moments pass. Next I'm pulling a mid-moment frame for each of the top 10 so I can check the route is actually blocked.
+09:56:39 RUN Bash: docker exec il_aditya bash -ic 'cd /root/il_data/base_bc_explore/t023_blocked && mkdir -p frames && python3 - <<EOF import csv,subprocess P=[m for m in csv.DictReader(open("all_runs.csv")) if m["passes"]=="True"][:10] for i,m in enumerate(P,1): mid=(float(m["video_t_start"])+float(m["video_t_end"]))/2 out="frames/top%02d_%s_t%s.jpg"%(i,m["stage"],m["t_start"]) subprocess.check_call(["ffmpeg","-y","-loglevel","error","-ss","%.2f"%mid,"-i","/root/il_data/base_bc_explore/%s/video/screen.mkv"%m["suite"],"-frames:v","1","-vf","scale=900:-2","-q:v","4",out]) print(out) EOF' 2>&1 | grep -v "job contr ...
+09:56:41   -> frames/top01_il_snapshots_v2_09_t1.6.jpg frames/top02_il_crowd_v1_050p_cross_0_t14.5.jpg frames/top03_il_dgap_fail_v2_03_t1.1.jpg frames/top04_il_crowd_v1_075p_cross_0_t14.2.jpg frames/top05_il_dgap_fail_v2_02_t0.4.jpg frames/top06_il_dgap_fail_v2_01_t9.1.jpg frames/top07_il_crowd_v1_050p_mixed_0_t1 ...
+09:56:42 RUN Read: /home/zaro/ops_dynamicgap/ops/jazz/blocked_clips_base_bc/frames/top01_il_snapshots_v2_09_t1.6.jpg
+09:56:42   -> 
+09:56:43 RUN Read: /home/zaro/ops_dynamicgap/ops/jazz/blocked_clips_base_bc/frames/top02_il_crowd_v1_050p_cross_0_t14.5.jpg
+09:56:43   -> 
+09:56:44 RUN Read: /home/zaro/ops_dynamicgap/ops/jazz/blocked_clips_base_bc/frames/top03_il_dgap_fail_v2_03_t1.1.jpg
+09:56:44   -> 
+09:56:44 RUN Read: /home/zaro/ops_dynamicgap/ops/jazz/blocked_clips_base_bc/frames/top04_il_crowd_v1_075p_cross_0_t14.2.jpg
+09:56:44   -> 
+09:56:45 RUN Read: /home/zaro/ops_dynamicgap/ops/jazz/blocked_clips_base_bc/frames/top05_il_dgap_fail_v2_02_t0.4.jpg
+09:56:45   -> 
+09:56:53 RUN Read: /home/zaro/ops_dynamicgap/ops/jazz/blocked_clips_base_bc/frames/top06_il_dgap_fail_v2_01_t9.1.jpg
+09:56:53   -> 
+09:56:53 RUN Read: /home/zaro/ops_dynamicgap/ops/jazz/blocked_clips_base_bc/frames/top07_il_crowd_v1_050p_mixed_0_t11.3.jpg
+09:56:53   -> 
+09:56:54 RUN Read: /home/zaro/ops_dynamicgap/ops/jazz/blocked_clips_base_bc/frames/top08_il_crowd_v1_075p_cluster_0_t0.3.jpg
+09:56:54   -> 
+09:56:55 RUN Read: /home/zaro/ops_dynamicgap/ops/jazz/blocked_clips_base_bc/frames/top09_il_crowd_v1_075p_mixed_0_t0.3.jpg
+09:56:55   -> 
+09:56:55 RUN Read: /home/zaro/ops_dynamicgap/ops/jazz/blocked_clips_base_bc/frames/top10_il_snapshots_v2_22_t0.8.jpg
+09:56:55   -> 
+09:57:26 RUN Write: /home/zaro/ops_dynamicgap/ops/jazz/blocked_clips_base_bc/make_clips.py
+09:57:26   -> File created successfully at: /home/zaro/ops_dynamicgap/ops/jazz/blocked_clips_base_bc/make_clips.py (file state is current in your context — no need to Read it back)
+09:57:28 RUN Bash: docker cp make_clips.py il_aditya:/root/il_data/base_bc_explore/t023_blocked/ && docker exec il_aditya bash -ic 'cd /root/il_data/base_bc_explore/t023_blocked && python3 make_clips.py 2,1,7,4,3 clips' 2>&1 | grep -v "job control\|terminal process\|Characters replaced"
+09:57:33   -> {'clip': 'blocked1_crowd_v1_050p_cross_0_t14.mp4', 'suite': 'il_crowd_v1', 'stage': 'il_crowd_v1_050p_cross_0', 'peds': '50', 't_start_s': 14.5, 't_end_s': 20.7, 'clip_t_start_s': 12.5, 'clip_t_end_s': 23.7, 'max_blocked': '7', 'mean_blocked': '4.3', 'max_detour_deg': '99.9', 'closest_m': '0.553', ' ...
+09:57:47 RUN Bash: python3 - <<'EOF' s=open('make_clips.py').read() s=s.replace(''' a = max(0.3, t1 - 2); b = min(max(t2 + 3, a + 8), a + 15, tmax)''',''' C = [float(x["t_s"]) for x in S if float(x["closest"]) <= 0.55] # contact samples lo = max([c for c in C if c < t1] + [0.1]) + 0.2; hi = min([c for c in C if c > t2] + [tmax + 0.2]) - 0.2 # contact-free span a = max(0.3, t1 - 2, lo); b = min(max(t2 + 3, a + 8), a + 15, hi, tmax)''') s=s.replace('# Clip window (sim s): start = max(0.3, t1 - 2), end = max(t2 + 3, start + 8), capped at start + 15.', '# Clip window (sim s): start = max(0.3, t1 - 2), end = max(t2 + ...
+09:57:48   -> 1 il_snapshots_v2_09 1.6 13.0 clip 0.7 15.7 len 15.0 closest 0.646 2 il_crowd_v1_050p_cross_0 14.5 20.7 clip 13.6 23.7 len 10.1 closest 0.575 3 il_dgap_fail_v2_03 1.1 6.3 clip 0.3 9.3 len 9.0 closest 0.949 4 il_crowd_v1_075p_cross_0 14.2 16.2 clip 13.2 19.1 len 5.9 closest 0.584 6 il_dgap_fail_v2_01 ...
+09:57:56 RUN Bash: docker exec il_aditya bash -ic 'cd /root/il_data/base_bc_explore/t023_blocked && mkdir -p _discarded && mv clips _discarded/clips_v1_contacts_in_window && python3 make_clips.py 2,1,7,3,6 clips && ls -la clips' 2>&1 | grep -v "job control\|terminal process\|Characters replaced"
+09:58:02   -> {'clip': 'blocked1_crowd_v1_050p_cross_0_t14.mp4', 'suite': 'il_crowd_v1', 'stage': 'il_crowd_v1_050p_cross_0', 'peds': '50', 't_start_s': 14.5, 't_end_s': 20.7, 'clip_t_start_s': 13.6, 'clip_t_end_s': 23.7, 'max_blocked': '7', 'mean_blocked': '4.3', 'max_detour_deg': '99.9', 'closest_m': '0.553', ' ...
+09:58:06 RUN Bash: docker cp il_aditya:/root/il_data/base_bc_explore/t023_blocked/clips ./clips && docker cp il_aditya:/root/il_data/base_bc_explore/t023_blocked/all_runs.csv . && ffmpeg -loglevel error -ss 5 -i clips/blocked1_crowd_v1_050p_cross_0_t14.mp4 -frames:v 1 -q:v 4 frames/check_clip1_label.jpg && ls -la clips; ffprobe -v error -select_streams v -show_entries stream=width,height -of csv=p=0 clips/blocked1*.mp4
+09:58:06   -> Exit code 127 /bin/bash: line 1: ffmpeg: command not found /bin/bash: line 1: ffprobe: command not found
+09:58:07 RUN Read: /home/zaro/ops_dynamicgap/ops/jazz/blocked_clips_base_bc/frames/check_clip1_label.jpg
+09:58:07   -> File does not exist. Note: your current working directory is /home/zaro/ops_dynamicgap/ops/jazz/blocked_clips_base_bc.
+09:58:10 RUN Bash: ls clips && docker exec il_aditya bash -ic 'cd /root/il_data/base_bc_explore/t023_blocked && ffmpeg -y -loglevel error -ss 5 -i clips/blocked1_crowd_v1_050p_cross_0_t14.mp4 -frames:v 1 -q:v 4 check_clip1_label.jpg; ffprobe -v error -select_streams v -show_entries stream=width,height -of csv=p=0 clips/blocked1*.mp4' 2>&1 | grep -v "job control\|terminal process"; docker cp il_aditya:/root/il_data/base_bc_explore/t023_blocked/check_clip1_label.jpg frames/
+09:58:10 RUN Read: /home/zaro/ops_dynamicgap/ops/jazz/blocked_clips_base_bc/frames/check_clip1_label.jpg
+09:58:10   -> blocked1_crowd_v1_050p_cross_0_t14.mp4 blocked2_snapshots_v2_09_t2.mp4 blocked3_crowd_v1_050p_mixed_0_t11.mp4 blocked4_dgap_fail_v2_03_t1.mp4 blocked5_dgap_fail_v2_01_t9.mp4 clips.json 720,540
+09:58:10   -> 
+09:58:12 AGENT: The label fits in the frame. Next I'm writing moments.csv.
+09:58:22 RUN Bash: python3 - <<'EOF' import csv, json P=[m for m in csv.DictReader(open('all_runs.csv')) if m['passes']=='True'] clips={ (c['stage'],float(c['t_start_s'])):c for c in json.load(open('clips/clips.json'))} check={1:'kept',2:'kept',3:'kept',4:'kept, not clipped: only 5.9 s contact-free around it (deep 0.105 m contact at t=19.2)', 5:'dropped: only 2 peds at the edge of the goal line, robot heads along it',6:'kept',7:'kept', 8:'kept, not clipped: moment is t=0.3-3.1 (no lead-in), cluster 3-4 m ahead',9:'kept, not clipped: only 4.4 s contact-free', 10:'dropped: 1 ped trail on the goal line, detour only ...
+09:58:22   -> rank,suite,stage,peds,t_start_s,t_end_s,duration_s,max_blocked,mean_blocked,max_detour_deg,min_speed_mps,closest_m,score,frame_check,clip,clip_t_s,description 1,il_kept_v2,il_snapshots_v2_09,50,1.6,13.0,11.4,4,2.3,76.7,0.51,0.646,45.6,kept,blocked2_snapshots_v2_09_t2.mp4,0.7-15.7,two ped groups sit  ...
+09:58:25 AGENT: Now the report.
+09:58:49 RUN Write: /home/zaro/ops_dynamicgap/ops/jazz/done/T023_blocked_path_clips_base_bc.md
+09:58:49   -> File created successfully at: /home/zaro/ops_dynamicgap/ops/jazz/done/T023_blocked_path_clips_base_bc.md (file state is current in your context — no need to Read it back)
+09:58:59 AGENT: I found 17 moments where base_bc keeps moving and turns off a blocked line to the goal, and made 5 clips (8–15 s, 720 px, 0.5–1.0 MB). No sims were run, and the report is at `ops/jazz/done/T023_blocked_path_clips_base_bc.md`. The pool is small: base_bc usually touches a ped or slows below 0.25 m/s within 3 s of a real blockage. The only sessions used were the jazz T022 base_bc ones. The silverbolt T014/T018 crowd sessions aren't on this PC, so they're not in the search. **How moments were counted.** Applying the rules to each whole blocked stretch found only 7 moments, because the long crowd_v1 blockages always include a stop or contact somewhere. I switched to the sub-stretches where all conditions hold at once: blocked ≥ 2, speed > 0.25 m/s, and no contact from 1 s before to 3 s after. * ...
+09:58:59 DONE (success, 30 turns, 419 s)
+I found 17 moments where base_bc keeps moving and turns off a blocked line to the goal, and made 5 clips (8–15 s, 720 px, 0.5–1.0 MB). No sims were run, and the report is at `ops/jazz/done/T023_blocked_path_clips_base_bc.md`. The pool is small: base_bc usually touches a ped or slows below 0.25 m/s within 3 s of a real blockage.
+
+The only sessions used were the jazz T022 base_bc ones. The silverbolt T014/T018 crowd sessions aren't on this PC, so they're not in the search.
+
+**How moments were counted.** Applying the rules to each whole blocked stretch found only 7 moments, because the long crowd_v1 blockages always include a stop or contact somewhere. I switched to the sub-stretches where all conditions hold at once: blocked ≥ 2, speed > 0.25 m/s, and no contact from 1 s before to 3 s after.
+
+**Frame check of the top 10.** I treated the pale-yellow line in the RViz view as the goal direction; I didn't confirm that in the RViz config.
+- Dropped #5 (dgap_fail_v2_02) and #10 (snapshots_v2_22): only 1–2 peds sit at the edge of the line and the robot mostly drives along it.
+- Not clipped: #4 (75p cross) has only 5.9 s with no contact before a deep 0.105 m one. #9 has only 4.4 s.
+- My first renders ran into contacts just outside the moments, so I trimmed each clip to have no contact anywhere. The old renders are in `_discarded/` in the container.
+
+**Clips** (in `ops/jazz/blocked_clips_base_bc/clips/`, played at real time):
+
+| clip | stage | sim t (s) | peds on the line (max) | turn off the line | closest |
+|---|---|---|---|---|---|
+| blocked1 | crowd_v1 050p_cross_0 | 13.6–23.7 | 7 | 100° | 0.575 m |
+| blocked2 | snapshots_v2_09 | 0.7–15.7 | 4 | 77° | 0.646 m |
+| blocked3 | crowd_v1 050p_mixed_0 | 9.3–17.5 | 3 | 57° | 0.66 m |
+| blocked4 | dgap_fail_v2_03 | 0.3–9.3 | 4 | 110° | 0.949 m |
+| blocked5 | dgap_fail_v2_01 | 7.1–17.6 | 2 | 104° | 0.596 m |
+
+- **Best clip:** blocked1. A crossing stream of up to 7 peds fills the line to the goal; the robot swings about 100° off it and threads through with no contact.
+- **Weakest:** blocked5, where only 2 peds are ever on the line. The alternative is #8, a 75-ped cluster 3–4 m ahead, but it's at the very start of the episode, so there's no lead-in.
+- **Length:** blocked2 runs 15.1 s, 0.1 s over the limit because of frame rounding.
+
+`moments.csv` in the same folder has all 17 ranked moments, with the frame-check verdict and a one-line description for the top 10.
