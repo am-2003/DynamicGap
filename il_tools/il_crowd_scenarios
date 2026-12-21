@@ -15,6 +15,10 @@ line of about --path-len m, and every pedestrian placed so that it crosses or st
             spread across a band around it
   cluster   groups of 5-10 milling around a few points on the line (RANDOM among nearby points)
   mixed     a third of each
+  edgemill  small groups milling 2-3.5 m to either side of the route, drifting onto its edges
+  mixed_edge  25% cross, 25% oncoming, 20% cluster, 30% edgemill
+  route_scatter  like scatter, but spawns and waypoints stay in a --corridor m band around the route,
+            with about a third of the waypoints within 3 m of the goal
   scatter   pedestrians spread over the whole map, each walking between --scatter-wps random
             points at least --scatter-leg m apart (RANDOM order), so they never stop and the
             crowd keeps reshuffling across the robot's route
@@ -175,13 +179,19 @@ def ped(name, pos, waypoints, mode):
 
 # ---------------------------------------------------------------- layouts
 
-def make_peds(fm, fr, s, g, n, layout, rng, band, clearance, start_free, min_sep=0.7, n_wps=6, min_leg=6.0):
+def make_peds(fm, fr, s, g, n, layout, rng, band, clearance, start_free, min_sep=0.7, n_wps=6, min_leg=6.0, corridor=4.0):
     """Return a list of (pos, waypoints, mode)."""
-    if layout == "mixed":
-        k = [n // 3, n // 3, n - 2 * (n // 3)]
+    if layout in ("mixed", "mixed_edge"):
+        if layout == "mixed":
+            parts = ("cross", "oncoming", "cluster")
+            k = [n // 3, n // 3, n - 2 * (n // 3)]
+        else:  # mixed_edge: like mixed, plus groups milling at the edges of the route
+            parts = ("cross", "oncoming", "cluster", "edgemill")
+            k = [int(n * 0.25), int(n * 0.25), int(n * 0.2)]
+            k.append(n - sum(k))
         out = []
-        for lay, m in zip(("cross", "oncoming", "cluster"), k):
-            out += make_peds(fm, fr, s, g, m, lay, rng, band, clearance, start_free, min_sep, n_wps, min_leg)
+        for lay, m in zip(parts, k):
+            out += make_peds(fm, fr, s, g, m, lay, rng, band, clearance, start_free, min_sep, n_wps, min_leg, corridor)
         return out
 
     placed = []
@@ -246,6 +256,62 @@ def make_peds(fm, fr, s, g, n, layout, rng, band, clearance, start_free, min_sep
                     wps.append((c[0] + r2 * math.cos(a2), c[1] + r2 * math.sin(a2)))
                 return pos, wps, 1  # RANDOM among nearby points: milling
             add(gen, m)
+    elif layout == "edgemill":
+        # small groups milling just off the route (2-3.5 m to either side); their wander radius lets them
+        # drift onto the edge of the robot's path now and then
+        n_groups = max(2, min(10, int(round(n / 5.0))))
+        per = [n // n_groups + (1 if i < n % n_groups else 0) for i in range(n_groups)]
+        for i, m in enumerate(per):
+            side = 1 if i % 2 == 0 else -1
+            c = fr.xy(L * rng.uniform(0.2, 1.0), side * rng.uniform(2.0, 3.5))
+            rad = 0.9 + 0.12 * m
+
+            def gen(c=c, rad=rad):
+                a = rng.uniform(0, 2 * math.pi)
+                r = rad * math.sqrt(rng.random())
+                pos = (c[0] + r * math.cos(a), c[1] + r * math.sin(a))
+                wps = []
+                for _ in range(5):
+                    a2, r2 = rng.uniform(0, 2 * math.pi), rad * 1.6 * math.sqrt(rng.random())
+                    wps.append((c[0] + r2 * math.cos(a2), c[1] + r2 * math.sin(a2)))
+                return pos, wps, 1
+            add(gen, m)
+
+    elif layout == "route_scatter":
+        # like scatter, but everything stays in a corridor around the route and near the goal:
+        # spawns and waypoints within --corridor m of the start-goal line (from 20% of the way to 3 m past the goal),
+        # and a share of each pedestrian's waypoints within 3 m of the goal
+        W = corridor
+
+        def rand_corr(near_goal=False):
+            for _ in range(200):
+                if near_goal:
+                    a, r = rng.uniform(0, 2 * math.pi), 3.0 * math.sqrt(rng.random())
+                    q = (g[0] + r * math.cos(a), g[1] + r * math.sin(a))
+                else:
+                    q = fr.xy(rng.uniform(0.2 * L, L + 3.0), rng.uniform(-W, W))
+                if ok_point(q):
+                    return q
+            return None
+
+        def gen():
+            pos = rand_corr()
+            if pos is None:
+                return None
+            wps, last = [], pos
+            for _ in range(400):
+                if len(wps) == n_wps:
+                    break
+                q = rand_corr(near_goal=rng.random() < 0.35)
+                if (q and math.hypot(q[0] - last[0], q[1] - last[1]) >= 3.0
+                        and all(fm.line_clear(q, w, 0.4) for w in [pos] + wps)):
+                    wps.append(q)
+                    last = q
+            if len(wps) < 2:
+                return None
+            return pos, wps, 1
+        add(gen, n)
+
     elif layout == "scatter":
         x0, y0, x1, y1 = fm.bounds()
 
@@ -339,6 +405,7 @@ def main():
     ap.add_argument("--start-free", type=float, default=2.5, help="no pedestrian spawns within this distance of the robot start (m)")
     ap.add_argument("--scatter-wps", type=int, default=6, help="scatter: waypoints per pedestrian")
     ap.add_argument("--scatter-leg", type=float, default=6.0, help="scatter: min distance between consecutive waypoints (m)")
+    ap.add_argument("--corridor", type=float, default=4.0, help="route_scatter: half-width of the corridor around the route (m)")
     ap.add_argument("--timeout", type=float, default=180.0)
     ap.add_argument("--episodes", type=int, default=1)
     ap.add_argument("--robot", default="rto")
@@ -383,7 +450,7 @@ def main():
                 fr = Frame(s, g)
                 srng = random.Random("%d-%d-%s-%d" % (args.seed, n, lay, v))
                 placed = make_peds(fm, fr, s, g, n, lay, srng, band, args.clearance, args.start_free,
-                                   n_wps=args.scatter_wps, min_leg=args.scatter_leg)
+                                   n_wps=args.scatter_wps, min_leg=args.scatter_leg, corridor=args.corridor)
                 stem = "%s_%03dp_%s_%d" % (args.name, n, lay, v)
                 yaw = math.atan2(g[1] - s[1], g[0] - s[0])
                 scen = {"robots": [{"start": [r3(s[0]), r3(s[1]), r3(yaw)], "goal": [r3(g[0]), r3(g[1]), r3(yaw)]}],
