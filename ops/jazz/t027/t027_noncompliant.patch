@@ -1,0 +1,33 @@
+diff --git a/pedsim_engine/pedsim_simulator/src/element/agent.cpp b/pedsim_engine/pedsim_simulator/src/element/agent.cpp
+index 240d0f0..3cbe89e 100644
+--- a/pedsim_engine/pedsim_simulator/src/element/agent.cpp
++++ b/pedsim_engine/pedsim_simulator/src/element/agent.cpp
+@@ -518,6 +518,13 @@ std::vector<AgentPoseStamped> Agent::createMoveList(AgentStateMachine::AgentStat
+ }
+ 
+ void Agent::move(double h) {
++  // T027: PEDSIM_NONCOMPLIANT=1 -> pedestrians skip applyExternalRobotAvoidance (default: unchanged)
++  static const bool kNonCompliant = [] {
++    const char* e = std::getenv("PEDSIM_NONCOMPLIANT");
++    const bool on = e != nullptr && std::string(e) == "1";
++    if (on) ROS_WARN("PEDSIM_NONCOMPLIANT=1: non-compliant pedestrians, applyExternalRobotAvoidance disabled");
++    return on;
++  }();
+   if (getType() == Ped::Tagent::ROBOT) {
+     if (CONFIG.robot_mode == RobotMode::TELEOPERATION) {
+       // NOTE: Moving is now done by setting x, y position directly in
+@@ -585,12 +592,12 @@ void Agent::move(double h) {
+       }
+       bool robotAvoidanceApplied = false;
+ 
+-      if (SCENE.robot != nullptr && SCENE.robot != this) {
++      if (!kNonCompliant && SCENE.robot != nullptr && SCENE.robot != this) {
+         robotAvoidanceApplied =
+             applyExternalRobotAvoidance(SCENE.robot->getPosition(), h);
+       }
+ 
+-      if (!robotAvoidanceApplied) {
++      if (!kNonCompliant && !robotAvoidanceApplied) {
+         for (auto robot : SCENE.getRobots()) {
+           auto robotState = robot->getState();
+           robotAvoidanceApplied =
