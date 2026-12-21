@@ -1,0 +1,193 @@
+# best_case_test_1221_v2 (T025, jazz, 2026-12-21): test suite for Aditya after the refine pass on best_case_MGS_candidates_1221.
+# All on open gru_learn, 0 static obstacles, 1 episode each, ped speed 0.25 (Pedsim.VMAX). Ordered by ped count ascending
+# (40 before 50, the 75-ped stage last: RViz leaves stale ped circles when the count drops).
+# Contents:
+#   - the 10 stages kept in the refine pass (/root/share/snapshots/best_case_MGS_1221_keep.txt), definitions unchanged
+#     (snapshot stages timeout 40 s, v11/sg11/crowd stages 90 s)
+#   - il_crowd_v1_050p_mixed_0 (original T016 scenario, timeout 90): one of the two Aditya liked most
+#   - 7 new generated stages (il_crowd_scenarios @ c3d0306, seed 1, path-len 13, timeout 90):
+#       il_crowd_v3a_050p_mixed_edge_{0,1,2}: like mixed_0 plus 30% of peds in groups milling 2-3.5 m off the route (edges)
+#       il_crowd_v3b_{040,050}p_route_scatter_{0,1}: like scatter_1 but fewer peds (it was laggy at 75) and walkers kept
+#         within 4 m of the route, ~1/3 of waypoints within 3 m of the goal
+#     route_scatter_0/1 use the same start/goal as mixed_edge_0/1 (same seed), so layouts compare on one route.
+stages:
+- name: il_crowd_v3b_040p_route_scatter_0
+  episodes: 1
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 90.0
+  config:
+    SCENARIO:
+      file: il_crowd_v3b_040p_route_scatter_0.json
+- name: il_crowd_v3b_040p_route_scatter_1
+  episodes: 1
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 90.0
+  config:
+    SCENARIO:
+      file: il_crowd_v3b_040p_route_scatter_1.json
+- name: il_dgap_fail_v2_06
+  episodes: 1
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 40
+  config:
+    SCENARIO:
+      file: il_dgap_fail_v2_06.json
+- name: il_snapshots_v2_09
+  episodes: 1
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 40
+  config:
+    SCENARIO:
+      file: il_snapshots_v2_09.json
+- name: il_dgap_fail_v2_07
+  episodes: 1
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 40
+  config:
+    SCENARIO:
+      file: il_dgap_fail_v2_07.json
+- name: il_snapshots_v2_06
+  episodes: 1
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 40
+  config:
+    SCENARIO:
+      file: il_snapshots_v2_06.json
+- name: il_dgap_fail_v2_05
+  episodes: 1
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 40
+  config:
+    SCENARIO:
+      file: il_dgap_fail_v2_05.json
+- name: il_snapshots_v2_21
+  episodes: 1
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 40
+  config:
+    SCENARIO:
+      file: il_snapshots_v2_21.json
+- name: il_eval_v11_50ped_bottom_left
+  episodes: 1
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 90
+  config:
+    SCENARIO:
+      file: 0_50ped_middle_start_v11.json
+- name: il_eval_sg11_50ped
+  episodes: 1
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 90
+  config:
+    SCENARIO:
+      file: smartgap_scenario11.json
+- name: il_crowd_v1_050p_cross_0
+  episodes: 1
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 90
+  config:
+    SCENARIO:
+      file: il_crowd_v1_050p_cross_0.json
+- name: il_crowd_v1_050p_mixed_0
+  episodes: 1
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 90
+  config:
+    SCENARIO:
+      file: il_crowd_v1_050p_mixed_0.json
+- name: il_crowd_v3a_050p_mixed_edge_0
+  episodes: 1
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 90.0
+  config:
+    SCENARIO:
+      file: il_crowd_v3a_050p_mixed_edge_0.json
+- name: il_crowd_v3a_050p_mixed_edge_1
+  episodes: 1
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 90.0
+  config:
+    SCENARIO:
+      file: il_crowd_v3a_050p_mixed_edge_1.json
+- name: il_crowd_v3a_050p_mixed_edge_2
+  episodes: 1
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 90.0
+  config:
+    SCENARIO:
+      file: il_crowd_v3a_050p_mixed_edge_2.json
+- name: il_crowd_v3b_050p_route_scatter_0
+  episodes: 1
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 90.0
+  config:
+    SCENARIO:
+      file: il_crowd_v3b_050p_route_scatter_0.json
+- name: il_crowd_v3b_050p_route_scatter_1
+  episodes: 1
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 90.0
+  config:
+    SCENARIO:
+      file: il_crowd_v3b_050p_route_scatter_1.json
+- name: il_crowd_v2_075p_scatter_1
+  episodes: 1
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 90
+  config:
+    SCENARIO:
+      file: il_crowd_v2_075p_scatter_1.json
