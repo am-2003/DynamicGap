@@ -179,7 +179,8 @@ def ped(name, pos, waypoints, mode):
 
 # ---------------------------------------------------------------- layouts
 
-def make_peds(fm, fr, s, g, n, layout, rng, band, clearance, start_free, min_sep=0.7, n_wps=6, min_leg=6.0, corridor=4.0):
+def make_peds(fm, fr, s, g, n, layout, rng, band, clearance, start_free, min_sep=0.7, n_wps=6, min_leg=6.0, corridor=4.0,
+              goal_share=0.35, goal_free=1.5):
     """Return a list of (pos, waypoints, mode)."""
     if layout in ("mixed", "mixed_edge"):
         if layout == "mixed":
@@ -191,7 +192,8 @@ def make_peds(fm, fr, s, g, n, layout, rng, band, clearance, start_free, min_sep
             k.append(n - sum(k))
         out = []
         for lay, m in zip(parts, k):
-            out += make_peds(fm, fr, s, g, m, lay, rng, band, clearance, start_free, min_sep, n_wps, min_leg, corridor)
+            out += make_peds(fm, fr, s, g, m, lay, rng, band, clearance, start_free, min_sep, n_wps, min_leg, corridor,
+                             goal_share, goal_free)
         return out
 
     placed = []
@@ -202,7 +204,7 @@ def make_peds(fm, fr, s, g, n, layout, rng, band, clearance, start_free, min_sep
     def ok_spawn(p):
         if not ok_point(p):
             return False
-        if math.hypot(p[0] - s[0], p[1] - s[1]) < start_free or math.hypot(p[0] - g[0], p[1] - g[1]) < 1.5:
+        if math.hypot(p[0] - s[0], p[1] - s[1]) < start_free or math.hypot(p[0] - g[0], p[1] - g[1]) < goal_free:
             return False
         return all(math.hypot(p[0] - q[0], p[1] - q[1]) >= min_sep for q, _, _ in placed)
 
@@ -213,7 +215,8 @@ def make_peds(fm, fr, s, g, n, layout, rng, band, clearance, start_free, min_sep
         for _ in range(count):
             for _ in range(tries):
                 item = gen()
-                if item and ok_spawn(item[0]) and all(ok_point(w) for w in item[1]):
+                if item and ok_spawn(item[0]) and all(ok_point(w) and math.hypot(w[0] - g[0], w[1] - g[1]) >= goal_free * 0.7
+                                                       for w in item[1]):
                     placed.append(item)
                     break
 
@@ -286,7 +289,7 @@ def make_peds(fm, fr, s, g, n, layout, rng, band, clearance, start_free, min_sep
         def rand_corr(near_goal=False):
             for _ in range(200):
                 if near_goal:
-                    a, r = rng.uniform(0, 2 * math.pi), 3.0 * math.sqrt(rng.random())
+                    a, r = rng.uniform(0, 2 * math.pi), rng.uniform(goal_free, max(goal_free + 1.0, 3.5))
                     q = (g[0] + r * math.cos(a), g[1] + r * math.sin(a))
                 else:
                     q = fr.xy(rng.uniform(0.2 * L, L + 3.0), rng.uniform(-W, W))
@@ -302,7 +305,7 @@ def make_peds(fm, fr, s, g, n, layout, rng, band, clearance, start_free, min_sep
             for _ in range(400):
                 if len(wps) == n_wps:
                     break
-                q = rand_corr(near_goal=rng.random() < 0.35)
+                q = rand_corr(near_goal=rng.random() < goal_share)
                 if (q and math.hypot(q[0] - last[0], q[1] - last[1]) >= 3.0
                         and all(fm.line_clear(q, w, 0.4) for w in [pos] + wps)):
                     wps.append(q)
@@ -406,6 +409,8 @@ def main():
     ap.add_argument("--scatter-wps", type=int, default=6, help="scatter: waypoints per pedestrian")
     ap.add_argument("--scatter-leg", type=float, default=6.0, help="scatter: min distance between consecutive waypoints (m)")
     ap.add_argument("--corridor", type=float, default=4.0, help="route_scatter: half-width of the corridor around the route (m)")
+    ap.add_argument("--goal-share", type=float, default=0.35, help="route_scatter: share of waypoints placed near the goal")
+    ap.add_argument("--goal-free", type=float, default=1.5, help="no spawns within this distance of the goal, no waypoints within 0.7x of it (m)")
     ap.add_argument("--timeout", type=float, default=180.0)
     ap.add_argument("--episodes", type=int, default=1)
     ap.add_argument("--robot", default="rto")
@@ -450,7 +455,8 @@ def main():
                 fr = Frame(s, g)
                 srng = random.Random("%d-%d-%s-%d" % (args.seed, n, lay, v))
                 placed = make_peds(fm, fr, s, g, n, lay, srng, band, args.clearance, args.start_free,
-                                   n_wps=args.scatter_wps, min_leg=args.scatter_leg, corridor=args.corridor)
+                                   n_wps=args.scatter_wps, min_leg=args.scatter_leg, corridor=args.corridor,
+                                   goal_share=args.goal_share, goal_free=args.goal_free)
                 stem = "%s_%03dp_%s_%d" % (args.name, n, lay, v)
                 yaw = math.atan2(g[1] - s[1], g[0] - s[0])
                 scen = {"robots": [{"start": [r3(s[0]), r3(s[1]), r3(yaw)], "goal": [r3(g[0]), r3(g[1]), r3(yaw)]}],
