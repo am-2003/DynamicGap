@@ -1,0 +1,146 @@
+#!/usr/bin/env python3
+"""Move each stage's goal away from the pedestrians, writing new scenario copies and a new suite.
+
+  il_move_goal SUITE.yaml [--out NEW_SUITE.yaml] [--clear 3.0] [--suffix _fg] [--extra-timeout 30]
+
+Why: near the goal the planner drives straight to it and ignores everything else, so a goal inside a crowd makes
+the last metres meaningless. For every stage, the goal is moved to the nearest spot, searched first along the
+start->goal direction (beyond the old goal), then with small sideways offsets, where
+  - no pedestrian spawn, waypoint or LOOP path segment comes within --clear m,
+  - the map has at least 0.6 m clearance (the map is the stage's map, read like il_crowd_scenarios).
+If no spot meets --clear, the spot with the largest distance is used and a warning is printed.
+Original scenario files are not touched: copies are written as <name><suffix>.json next to them, the new suite
+points at those copies, gets <suffix> in each stage name, and its timeout is raised by --extra-timeout seconds
+(the route is longer). Prints old/new goal distance and clearance per stage.
+"""
+import argparse
+import copy
+import importlib.machinery
+import importlib.util
+import json
+import math
+import os
+import sys
+
+import yaml
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def load_gen():
+    path = os.path.join(HERE, "il_crowd_scenarios")
+    loader = importlib.machinery.SourceFileLoader("il_crowd_scenarios", path)
+    spec = importlib.util.spec_from_loader("il_crowd_scenarios", loader)
+    mod = importlib.util.module_from_spec(spec)
+    loader.exec_module(mod)
+    return mod
+
+
+def seg_dist(p, a, b):
+    ax, ay, bx, by = a[0], a[1], b[0], b[1]
+    dx, dy = bx - ax, by - ay
+    L2 = dx * dx + dy * dy
+    t = 0.0 if L2 == 0 else max(0.0, min(1.0, ((p[0] - ax) * dx + (p[1] - ay) * dy) / L2))
+    return math.hypot(p[0] - ax - t * dx, p[1] - ay - t * dy)
+
+
+def ped_distance(goal, peds):
+    """Closest any pedestrian can get to `goal`: spawns, waypoints, and (LOOP) path segments."""
+    best = 1e9
+    for p in peds:
+        pts = [p["pos"]] + list(p.get("waypoints") or [])
+        for q in pts:
+            best = min(best, math.hypot(goal[0] - q[0], goal[1] - q[1]))
+        if p.get("waypoint_mode", 0) == 0:  # LOOP: walks the polyline spawn -> wps -> back to first wp
+            chain = pts + ([pts[1]] if len(pts) > 2 else [])
+            for a, b in zip(chain, chain[1:]):
+                best = min(best, seg_dist(goal, a, b))
+        else:  # RANDOM: may walk between any two waypoints
+            wps = list(p.get("waypoints") or [])
+            for i in range(len(wps)):
+                for j in range(i + 1, len(wps)):
+                    best = min(best, seg_dist(goal, wps[i], wps[j]))
+            for w in wps:
+                best = min(best, seg_dist(goal, p["pos"], w))
+    return best
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("suite")
+    ap.add_argument("--out")
+    ap.add_argument("--clear", type=float, default=3.0)
+    ap.add_argument("--suffix", default="_fg")
+    ap.add_argument("--extra-timeout", type=float, default=30.0)
+    ap.add_argument("--max-extend", type=float, default=8.0, help="search up to this far beyond the old goal (m)")
+    ap.add_argument("--root", default="/root/arena_ws/src")
+    ap.add_argument("--scenarios-dir")
+    ap.add_argument("--dry-run", action="store_true")
+    args = ap.parse_args()
+
+    gen = load_gen()
+    suite_path = args.suite if os.path.exists(args.suite) else os.path.join(gen.find_dir(args.root, "il_dataset_small_v1.yaml") or ".", args.suite)
+    suite = yaml.safe_load(open(suite_path))
+    scen_dir = args.scenarios_dir or gen.find_dir(args.root, "CS1_reopening.json")
+    out = args.out or os.path.join(os.path.dirname(suite_path), os.path.basename(suite_path)[:-5] + args.suffix + ".yaml")
+    maps = {}
+    new_stages = []
+    print("%-40s %6s %6s %7s %7s" % ("stage", "old_m", "new_m", "clr_old", "clr_new"))
+    for st in suite["stages"]:
+        fname = st["config"]["SCENARIO"]["file"]
+        d = json.load(open(os.path.join(scen_dir, fname)))
+        mp = st.get("map", "gru_learn")
+        if mp not in maps:
+            y = gen.find_map_yaml(args.root, mp)
+            maps[mp] = gen.FreeMap.load(y) if y else None
+        fm = maps[mp]
+        r = d["robots"][0]
+        s, g = r["start"], r["goal"]
+        peds = d["obstacles"]["dynamic"]
+        L = math.hypot(g[0] - s[0], g[1] - s[1])
+        ux, uy = (g[0] - s[0]) / L, (g[1] - s[1]) / L
+        old_clear = ped_distance(g, peds)
+        best, best_d = (g[0], g[1]), old_clear
+        found = old_clear >= args.clear
+        if not found:
+            ext = 0.0
+            while ext <= args.max_extend and not found:
+                for off in (0.0, 1.0, -1.0, 2.0, -2.0):
+                    c = (g[0] + ux * ext - uy * off, g[1] + uy * ext + ux * off)
+                    if fm is not None and fm.clearance(*c) < 0.6:
+                        continue
+                    dd = ped_distance(c, peds)
+                    if dd > best_d:
+                        best, best_d = c, dd
+                    if dd >= args.clear:
+                        best, best_d, found = c, dd, True
+                        break
+                ext += 0.25
+        nd = copy.deepcopy(d)
+        nd["robots"][0]["goal"] = [round(best[0], 3), round(best[1], 3), g[2] if len(g) > 2 else 0.0]
+        newL = math.hypot(best[0] - s[0], best[1] - s[1])
+        stem = fname[:-5] + args.suffix
+        nst = copy.deepcopy(st)
+        nst["name"] = st["name"] + args.suffix
+        nst["config"]["SCENARIO"]["file"] = stem + ".json"
+        nst["timeout"] = float(st.get("timeout", 60)) + args.extra_timeout
+        new_stages.append(nst)
+        print("%-40s %6.1f %6.1f %7.2f %7.2f%s" % (st["name"][:40], L, newL, old_clear, best_d, "" if found else "  WARNING: < --clear"))
+        if not args.dry_run:
+            p = os.path.join(scen_dir, stem + ".json")
+            if os.path.exists(p):
+                sys.exit("%s exists; refusing to overwrite" % p)
+            json.dump(nd, open(p, "w"), indent=1)
+    if args.dry_run:
+        print("dry run: would write %s" % out)
+        return
+    if os.path.exists(out):
+        sys.exit("%s exists; refusing to overwrite" % out)
+    hdr = "# %s: %s with goals moved >= %.1f m from every pedestrian path (il_move_goal), timeouts +%.0f s.\n" % (
+        os.path.basename(out)[:-5], os.path.basename(suite_path), args.clear, args.extra_timeout)
+    open(out, "w").write(hdr + yaml.safe_dump({"stages": new_stages}, sort_keys=False))
+    print("wrote %s (%d stages)" % (out, len(new_stages)))
+
+
+if __name__ == "__main__":
+    main()
