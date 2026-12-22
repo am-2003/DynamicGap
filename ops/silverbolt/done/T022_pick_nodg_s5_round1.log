@@ -1,0 +1,9 @@
+T022 is done: the nodg_s5 pick started on silverbolt at 16:12 EST and is still running, with about 3.3 h to go (finish around 19:30 EST).
+
+- **Setup:** nothing else was running, and T021's pick had already finished, so there was no wait.
+- **il_tools:** updated to 4734b48 as expected. No build was needed.
+- **T021 re-rank with the fixed code:** ep0040 is still the pick (6 of 8 episodes with a collision, 9.77 s contact per episode). ep0020 is second (8 of 8, 8.71 s). valbest is now left out because it had only 2 valid episodes.
+- **Model install:** `mgs1222_nodg_s5_seed0` is in place. The model.pt md5 matches and `ckpts/` has the 20 expected folders (ep0005 to ep0100).
+- **Pick progress:** the first checkpoint ran all 8 episodes in 9 min 21 s, and the second has started. Its launch log has the same error lines as the finished T021 run, so they look like normal shutdown noise rather than a new failure.
+
+The report is in `ops/silverbolt/done/T022_pick_nodg_s5_round1.md`; `poll.sh` will commit it. The final ranking table will be at the end of `/root/il_data/evals/mgs1222_nodg_s5_pick.log` when the run finishes.
