@@ -1,0 +1,75 @@
+#!/usr/bin/env python3
+"""Pick an il_train checkpoint by closed-loop performance instead of val loss.
+
+Runs every checkpoint of RUN_DIR/ckpts (il_train --save_every N) with il_eval_model
+on a selection suite (NOT the eval suite), ranks them by collision episodes (fewer
+first), then goal reached (more first), and copies the winner's gap_scorer.json to
+RUN_DIR/picked/. The val-loss best (RUN_DIR/gap_scorer.json) is run too, as "valbest".
+
+Usage (workspace sourced, nothing else running on the ROS port):
+  il_pick_ckpt --run /root/il_data/models/<run> --suite il_select_v1.yaml \\
+               --out /root/il_data/evals/<run>_pick [--every 2] [--report-only]
+Writes OUT/ (il_eval_model's output, summary.csv), RUN_DIR/picked/{gap_scorer.json,pick.json}.
+"""
+
+import argparse
+import csv
+import json
+import os
+import shutil
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.realpath(__file__))
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--run", required=True, help="il_train output folder with ckpts/")
+    ap.add_argument("--suite", required=True, help="selection suite (training-side stages, not the eval set)")
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--every", type=int, default=1, help="use every k-th checkpoint")
+    ap.add_argument("--report-only", action="store_true", help="only rank an earlier OUT")
+    a = ap.parse_args()
+
+    ck_root = os.path.join(a.run, "ckpts")
+    cks = sorted(d for d in os.listdir(ck_root) if os.path.isfile(os.path.join(ck_root, d, "gap_scorer.json")))
+    if not cks:
+        sys.exit("no checkpoints in {} (train with --save_every N)".format(ck_root))
+    cks = cks[a.every - 1::a.every] if a.every > 1 else cks
+    models = {c: os.path.join(ck_root, c) for c in cks}
+    if os.path.isfile(os.path.join(a.run, "gap_scorer.json")):
+        models["valbest"] = a.run
+
+    if not a.report_only:
+        cmd = [os.path.join(HERE, "il_eval_model"), "--suite", a.suite, "--out", a.out]
+        for name, path in models.items():
+            cmd += ["--model", "{}={}".format(name, path)]
+        print(" ".join(cmd), flush=True)
+        r = subprocess.call(cmd)
+        if r != 0:
+            print("il_eval_model exited {}; ranking what finished".format(r), file=sys.stderr)
+
+    with open(os.path.join(a.out, "summary.csv")) as f:
+        rows = [r for r in csv.DictReader(f) if r.get("valid_episodes") not in (None, "", "0")]
+    if not rows:
+        sys.exit("no valid runs in {}/summary.csv".format(a.out))
+    num = lambda r, k: float(r[k]) if r.get(k) not in (None, "") else 0.0  # noqa: E731
+    rows.sort(key=lambda r: (num(r, "collision_episodes") / num(r, "valid_episodes"),
+                             -num(r, "goal_reached") / num(r, "valid_episodes")))
+    print("rank model collision_eps/valid goal_reached")
+    for i, r in enumerate(rows, 1):
+        print("{:3d} {:10s} {}/{} {}".format(i, r["model"], r["collision_episodes"], r["valid_episodes"],
+                                             r["goal_reached"]))
+    best = rows[0]
+    dst = os.path.join(a.run, "picked")
+    os.makedirs(dst, exist_ok=True)
+    shutil.copy(os.path.join(models[best["model"]], "gap_scorer.json"), os.path.join(dst, "gap_scorer.json"))
+    with open(os.path.join(dst, "pick.json"), "w") as f:
+        json.dump({"picked": best["model"], "suite": a.suite, "eval_dir": os.path.abspath(a.out),
+                   "ranking": rows}, f, indent=2)
+    print("picked {} -> {}".format(best["model"], dst))
+
+
+if __name__ == "__main__":
+    main()

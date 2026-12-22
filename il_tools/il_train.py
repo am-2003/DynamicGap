@@ -36,6 +36,9 @@ DEFAULTS = {
     # starting value, and a floor kept through training (the pull toward the waypoint)
     "terminal_weight_init": 1.0, "terminal_weight_min": None,
     "seed": 0,
+    # every N epochs also write ckpts/epNNNN/gap_scorer.json, for picking the
+    # checkpoint in closed loop (il_pick_ckpt) instead of by val loss; 0 = off
+    "save_every": 0,
 }
 
 
@@ -202,6 +205,11 @@ def train(data_dir, cfg=None, out_dir=None, log=sys.stdout, log_every=1, data=No
             since_best = 0
         else:
             since_best += 1
+        if out_dir and cfg.get("save_every") and epoch % cfg["save_every"] == 0:
+            ck = os.path.join(out_dir, "ckpts", "ep{:04d}".format(epoch))
+            os.makedirs(ck, exist_ok=True)
+            export_scorer(model, os.path.join(ck, "gap_scorer.json"))
+            model.train()
         if epoch % log_every == 0 or improved or since_best > cfg["patience"]:
             print("epoch {:4d} {:5.1f}s  train loss {:.3f} | val {}{}".format(
                 epoch, time.time() - t0, row["train_loss"], fmt(v), "  *" if improved else ""), file=log, flush=True)

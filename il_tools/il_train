@@ -27,7 +27,7 @@ def main():
     parser.add_argument("--no-attention", action="store_true", help="score each gap on its own")
     parser.add_argument("--groups", default=",".join(d["groups"]),
                         help="input groups, of: " + ", ".join(il_model.INPUT_GROUPS))
-    for k in ("hidden", "epochs", "batch", "patience", "seed"):
+    for k in ("hidden", "epochs", "batch", "patience", "seed", "save_every"):
         parser.add_argument("--" + k, type=int, default=d[k])
     for k in ("dropout", "lr", "weight_decay", "switch_weight", "disagree_weight", "terminal_weight_init",
               "takeover_weight", "pair_weight"):
@@ -46,7 +46,7 @@ def main():
         parser.error("unknown input groups: {}".format(", ".join(sorted(unknown))))
     cfg = {"network": not args.linear, "residual": args.linear or args.residual,
            "attention": not args.no_attention, "scene": not args.no_scene, "groups": groups}
-    cfg.update({k: getattr(args, k) for k in ("hidden", "epochs", "batch", "patience", "seed", "dropout", "lr",
+    cfg.update({k: getattr(args, k) for k in ("hidden", "epochs", "batch", "patience", "seed", "save_every", "dropout", "lr",
                                               "weight_decay", "switch_weight", "disagree_weight",
                                               "terminal_weight_init", "terminal_weight_min",
                                               "takeover_weight", "pair_weight")})
