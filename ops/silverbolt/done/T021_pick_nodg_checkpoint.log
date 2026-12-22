@@ -1,0 +1,10 @@
+I started the nodg checkpoint pick on silverbolt at 15:03:23 EST and left it running. It should finish around 15:45–15:50 EST. The report is at `ops/silverbolt/done/T021_pick_nodg_checkpoint.md`.
+
+- **Inputs and install:** the suite yaml, the 4 scenario jsons and model.pt (`ac2570ea…`) match their expected md5s on the host and inside the container. None of the target files existed beforehand, so nothing was overwritten.
+- **Nothing else running:** `run_campaign.sh il_aditya status` reported nothing running. One leftover process from the 14 Dec campaign (`move_base_legacy_relay.py`) is still in the container. It points at port 11312 and the pick uses 11311, so I left it alone.
+- **Pick status:** it is testing 3 models (ep0020, ep0040, valbest) with 8 episodes each. The launch log shows `learned_gap_scorer: True`. After 8 minutes, 5 episodes of ep0020 had finished, at about 1.5 minutes each.
+- **One oddity:** the first simulator launch for ep0020 failed. task_generator got no response from `/start_model_visualization`, RViz crashed (no GL, as expected) and the ROS master was shut down. A second launch came up cleanly and the episodes are running on it, so the eval tool apparently retries. ep0040 and valbest may need the same retry, which adds about a minute each.
+- **Not a problem:**
+  - No move_base_flex segfault so far. I couldn't check the kernel log because `dmesg` needs sudo.
+  - About 24 "Connection refused" warnings appear during startup; older eval logs here have 48 each, so they're normal.
+  - Videos will be black, as the task said.
