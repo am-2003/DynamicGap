@@ -1,0 +1,15 @@
+T020 is done: silverbolt now matches jazz on all the MGS 1222 settings. The one open item is the final comparison with jazz's fingerprint, because jazz hasn't pushed `ops/jazz/parity_mgs1222.txt` yet. No sim was started and nothing was deleted.
+
+1. **Nothing running:** the campaign launcher reported idle and no simulator processes were found in the container.
+2. **DynamicGap is on `mgs_bc` at c2e7ace and built.** The only local changes on `dagger` were 3 untracked eval-plan yamls; they are saved in `stash@{0}` ("pre-mgs_bc 2026-12-22"). ivaROS `imitation_learning` head de41142 is an ancestor of HEAD. The build succeeded, and no file in src/ or include/ is newer than `libdynamic_gap.so`.
+3. **Non-compliant pedestrians are on, the same way as jazz.**
+   - pedsim_ros is on `global_path_custom_ped` 8459005 and `ped_agent.cpp` had jazz's original md5, so I backed it up as `ped_agent.cpp.bak_t020` and applied the patch.
+   - The patched md5 is `248032250af5…`, as expected. The pedsim_ros build succeeded, and the library was rebuilt after the patch.
+   - The path the task gives for `agent.cpp` is wrong: the file is at `pedsim_engine/pedsim_simulator/src/element/agent.cpp`. Its md5 matches the unchanged original `ad7ea8fc…`.
+4. **Other settings are all as required:**
+   - Pedestrian speed: `VMAX = lp("VMAX", 0.25)` in constants.py, line 214.
+   - `projection_operator: false` in the planner params, line 12.
+   - `il_eval_heldout_v2.yaml` is present with 11 stages, and all 11 scenario files exist.
+5. **Fingerprint:** written to `ops/silverbolt/parity_mgs1222.txt`, with no errors. For reference I compared it with jazz's older `parity.txt` from 2026-12-13. Most differences are expected, since that file is from before T029 and `mgs_bc`. But back then jazz also had local edits in arena-rosnav's `task_generator_11311.yaml` and the rviz gap-selection plugin, which silverbolt doesn't have. Those are worth checking when jazz's new fingerprint arrives.
+
+The report is at `ops/silverbolt/done/T020_match_jazz_for_mgs1222.md`. It lists the lines that should match once jazz's file can be diffed.
