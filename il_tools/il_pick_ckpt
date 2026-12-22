@@ -2,8 +2,9 @@
 """Pick an il_train checkpoint by closed-loop performance instead of val loss.
 
 Runs every checkpoint of RUN_DIR/ckpts (il_train --save_every N) with il_eval_model
-on a selection suite (NOT the eval suite), ranks them by collision episodes (fewer
-first), then goal reached (more first), and copies the winner's gap_scorer.json to
+on a selection suite (NOT the eval suite), leaves out models with fewer than --min-valid valid
+episodes, ranks the rest by collision episodes per valid episode (fewer first), then contact
+time per episode, then goals reached, and copies the winner's gap_scorer.json to
 RUN_DIR/picked/. The val-loss best (RUN_DIR/gap_scorer.json) is run too, as "valbest".
 
 Usage (workspace sourced, nothing else running on the ROS port):
@@ -32,6 +33,8 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--every", type=int, default=1, help="use every k-th checkpoint")
     ap.add_argument("--only", help="comma-separated model names to run (e.g. the top few of a first round)")
+    ap.add_argument("--min-valid", type=int, default=6,
+                    help="leave out models with fewer valid episodes (move_base_flex crashes cut runs short)")
     ap.add_argument("--report-only", action="store_true", help="only rank an earlier OUT")
     a = ap.parse_args()
 
@@ -60,16 +63,23 @@ def main():
             print("il_eval_model exited {}; ranking what finished".format(r), file=sys.stderr)
 
     with open(os.path.join(a.out, "summary.csv")) as f:
-        rows = [r for r in csv.DictReader(f) if r.get("valid_episodes") not in (None, "", "0")]
-    if not rows:
-        sys.exit("no valid runs in {}/summary.csv".format(a.out))
+        allrows = list(csv.DictReader(f))
     num = lambda r, k: float(r[k]) if r.get(k) not in (None, "") else 0.0  # noqa: E731
+    rows = [r for r in allrows if num(r, "valid_episodes") >= a.min_valid]
+    for r in allrows:
+        if r not in rows:
+            print("left out {}: {} valid episodes < --min-valid {}".format(r["model"], r.get("valid_episodes"), a.min_valid))
+    if not rows:
+        sys.exit("no model with >= {} valid episodes in {}/summary.csv".format(a.min_valid, a.out))
+    # per valid episode: collision rate, then contact time (separates models when most episodes touch someone),
+    # then goals reached
     rows.sort(key=lambda r: (num(r, "collision_episodes") / num(r, "valid_episodes"),
+                             num(r, "contact_time_s") / num(r, "valid_episodes"),
                              -num(r, "goal_reached") / num(r, "valid_episodes")))
-    print("rank model collision_eps/valid goal_reached")
+    print("rank model collision_eps/valid contact_s/ep goal_reached")
     for i, r in enumerate(rows, 1):
-        print("{:3d} {:10s} {}/{} {}".format(i, r["model"], r["collision_episodes"], r["valid_episodes"],
-                                             r["goal_reached"]))
+        print("{:3d} {:10s} {}/{} {:6.2f} {}".format(i, r["model"], r["collision_episodes"], r["valid_episodes"],
+                                                     num(r, "contact_time_s") / num(r, "valid_episodes"), r["goal_reached"]))
     best = rows[0]
     dst = os.path.join(a.run, "picked")
     os.makedirs(dst, exist_ok=True)
