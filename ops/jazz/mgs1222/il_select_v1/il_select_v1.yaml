@@ -1,0 +1,43 @@
+# il_select_v1: open-space crowd scenarios from il_crowd_scenarios (seed 7, map gru_learn).
+# Pedestrians placed on/around the start-goal line: layouts mixed_edge,route_scatter; counts 35; 2 variant(s).
+stages:
+- name: il_select_v1_035p_mixed_edge_0
+  episodes: 2
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 180.0
+  config:
+    SCENARIO:
+      file: il_select_v1_035p_mixed_edge_0.json
+- name: il_select_v1_035p_mixed_edge_1
+  episodes: 2
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 180.0
+  config:
+    SCENARIO:
+      file: il_select_v1_035p_mixed_edge_1.json
+- name: il_select_v1_035p_route_scatter_0
+  episodes: 2
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 180.0
+  config:
+    SCENARIO:
+      file: il_select_v1_035p_route_scatter_0.json
+- name: il_select_v1_035p_route_scatter_1
+  episodes: 2
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 180.0
+  config:
+    SCENARIO:
+      file: il_select_v1_035p_route_scatter_1.json
