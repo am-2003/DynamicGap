@@ -8,7 +8,9 @@ RUN_DIR/picked/. The val-loss best (RUN_DIR/gap_scorer.json) is run too, as "val
 
 Usage (workspace sourced, nothing else running on the ROS port):
   il_pick_ckpt --run /root/il_data/models/<run> --suite il_select_v1.yaml \\
-               --out /root/il_data/evals/<run>_pick [--every 2] [--report-only]
+               --out /root/il_data/evals/<run>_pick [--every 2] [--only ep0035,valbest] [--report-only]
+Two rounds: screen every checkpoint with few episodes, then re-run the top few (--only) on a suite
+with more episodes per stage into a new --out; the last round's pick is what RUN_DIR/picked holds.
 Writes OUT/ (il_eval_model's output, summary.csv), RUN_DIR/picked/{gap_scorer.json,pick.json}.
 """
 
@@ -29,6 +31,7 @@ def main():
     ap.add_argument("--suite", required=True, help="selection suite (training-side stages, not the eval set)")
     ap.add_argument("--out", required=True)
     ap.add_argument("--every", type=int, default=1, help="use every k-th checkpoint")
+    ap.add_argument("--only", help="comma-separated model names to run (e.g. the top few of a first round)")
     ap.add_argument("--report-only", action="store_true", help="only rank an earlier OUT")
     a = ap.parse_args()
 
@@ -40,6 +43,12 @@ def main():
     models = {c: os.path.join(ck_root, c) for c in cks}
     if os.path.isfile(os.path.join(a.run, "gap_scorer.json")):
         models["valbest"] = a.run
+    if a.only:
+        want = [x for x in a.only.split(",") if x]
+        missing = [x for x in want if x not in models]
+        if missing:
+            sys.exit("unknown models: {}".format(", ".join(missing)))
+        models = {k: models[k] for k in want}
 
     if not a.report_only:
         cmd = [os.path.join(HERE, "il_eval_model"), "--suite", a.suite, "--out", a.out]

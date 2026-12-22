@@ -1,0 +1,24 @@
+# Do BC models trained on MGS demos (mgs_train_1222) beat the old base BC on the held-out open crowds?
+# Non-compliant peds (libpedsim 0.3 -> 0.0), ped speed 0.25, projection_operator false. Shelves dropped (Abdel).
+# Run with: il_eval_campaign this_file --shard 1/2 (jazz) and --shard 2/2 (silverbolt); every model of a stage
+# runs on the same machine. Models must be present at these paths on both machines.
+name: mgs1222_heldout
+from_suite: il_eval_heldout_v2.yaml
+episodes: 50
+chunk: 25
+min_valid: 45
+max_extra_chunks: 6
+port: 11312
+out_root: /root/share/evals
+models:                        # first model = reference for the tests
+  base_bc: /root/il_data/models/aditya_ewan_r0_retrain_seed2
+  mgs_dg: /root/il_data/models/mgs1222_dg_s5_seed0/picked
+  mgs_nodg: /root/il_data/models/mgs1222_nodg_s5_seed0/picked
+stages:
+  - il_eval_sg11_50ped
+  - il_eval_v11_50ped_bottom_left
+  - il_eval_v3_50ped_bottom_left
+  - il_eval_v5_50ped_bottom_right
+  - il_eval_v7_50ped_bottom_right
+  - il_eval_v9_50ped_bottom_right
+  - il_eval_v10_50ped_bottom_right
