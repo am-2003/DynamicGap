@@ -1,0 +1,105 @@
+orlds/gru_learn/scenarios" | head -3); echo DIRS $D; for d in $D; do for i in 0 1 2 3 4 5 6 7 8 9; do md5sum $d/$i.json; done; done; ls /root/il_data/ewan_replicate_1222/il_gap_selection/' 2>&1 | grep -v "job control\|no job"
+21:57:07   -> Tue Dec 22 09:57:06 PM EST 2026 bash: cannot set terminal process group (-1): Inappropriate ioctl for device 3066152 /usr/bin/python3 /opt/ros/noetic/bin/roslaunch arena_bringup start_trials.launch tm_modules:=benchmark benchmark_resume:=true record_data:=true record_data_dir:=dgap_26-12-22_20-36-14 ...
+21:57:11 RUN Bash: cd /home/zaro/ops_dynamicgap; cat ops/jazz/t035/ewan_replicate_1222.yaml | head -30; grep -n "docker exec -d\|roslaunch\|il_data_root" ops/jazz/tasks/T035*.md ops/jazz/done/T035*.log | head -20
+21:57:11   -> # ewan_replicate_1222 (T035): DynamicGap on Ewan's June environments, round 1, 5 episodes per variant. # 50ped_daniel = gru_learn 0_50ped_middle_start_v2..v11 (current files = Ankit's Jul-12 spawn fix). # airport_lanes = map_empty airport_49 (as airport_49_1), airport_49_2..5; airport_49_6..10 do no ...
+21:57:13 AGENT: Now inspect the 0–9.json files (git history, ped count, robot start/goal, closest ped to start) and progress of T035.
+21:57:17 RUN Bash: docker exec il_aditya bash -ic 'cd /root/arena_ws/src/arena/simulation-setup/worlds/gru_learn/scenarios; git log --format="%h %ad %an %s" --date=short -- 0.json 1.json 9.json | head -5; git status --short . | head; python3 - <<EOF import json,math for i in range(10): d=json.load(open(f"{i}.json")) r=d.get("robots",[{}])[0] s=r.get("start"); g=r.get("goal") peds=d.get("obstacles",{}).get("dynamic",[]) st=d.get("obstacles",{}).get("static",[]) md=min(math.dist(s[:2],p["pos"][:2]) for p in peds) if peds and s else None print(i,"peds",len(peds),"static",len(st),"start",s,"goal",g,"closest ped %.2f ...
+21:57:17   -> 7022299 2026-05-17 abdelzaro added dean's gru density envs he called smartgaps ?? 0_50ped_middle_start_v11_fg.json ?? 0_50ped_middle_start_v11_fg2.json ?? 0_50ped_middle_start_v11_fg3.json ?? 0_50ped_middle_start_v3_fg.json ?? 0_50ped_middle_start_v3_fg2.json ?? 0_50ped_middle_start_v3_fg3.json ?? i ...
+21:57:27 AGENT: Notable: jazz's `0.json`..`9.json` have **15 peds**, not 50. Creating the suite now (no-overwrite).
+21:57:32 RUN Bash: docker exec il_aditya bash -ic 'cd /root/arena_ws/src/arena/simulation-setup/worlds/gru_learn/scenarios; git log --all --format="%h %ad %an %s" --date=short -- 0.json 5.json | cat; git diff --stat -- "[0-9].json"; cd /root/arena_ws/src/arena/arena-rosnav/arena_bringup/configs/benchmark/suites; git log --format="%h %ad %an %s" --date=short -- 50ped_daniel_0-9.yaml | cat; md5sum 50ped_daniel_0-9.yaml python3 - <<EOF import yaml,os src=yaml.safe_load(open("50ped_daniel_0-9.yaml")) st=[s for s in src["stages"] if s["name"].startswith("gru_learn_scenario_")] assert len(st)==10 for s in st: s["episo ...
+21:57:32   -> 7022299 2026-05-17 abdelzaro added dean's gru density envs he called smartgaps 3bf9811d7 2026-11-03 Udog-ILLINOIS Snapshot of uncommitted benchmark configs and launch script bbbed2fad694655bc46861aee735abe5 50ped_daniel_0-9.yaml 78758ce3f3717c010ba6779f497498b1 ewan_daniel_1222.yaml # ewan_daniel_12 ...
+21:57:35 RUN Bash: cd /home/zaro/ops_dynamicgap; mkdir -p ops/jazz/t036; docker cp il_aditya:/root/arena_ws/src/arena/arena-rosnav/arena_bringup/configs/benchmark/suites/ewan_daniel_1222.yaml ops/jazz/t036/; md5sum ops/jazz/t036/*
+21:57:35   -> 78758ce3f3717c010ba6779f497498b1 ops/jazz/t036/ewan_daniel_1222.yaml
+21:57:37 AGENT: Now waiting for T035 to finish (ETA ~22:55) before starting; nothing else will be launched meanwhile.
+21:57:39 RUN Bash: while docker exec il_aditya pgrep -f "roslaunch|il_eval" >/dev/null; do sleep 60; done; date; docker exec il_aditya bash -ic 'pgrep -af "roslaunch|rosmaster|il_eval|gzserver"; wc -l /root/il_data/ewan_replicate_1222/il_gap_selection/dgap_*/episodes.csv; tail -3 /root/il_data/ewan_replicate_1222_launch.log' 2>&1 | grep -v "job control\|terminal process\|tcsetattr"
+21:57:39   -> Command running in background with ID: baeiv1r8g. Output is being written to: /tmp/claude-1001/-home-zaro-ops-dynamicgap/277342a9-8474-4e9c-9b57-b783ab15b59f/tasks/baeiv1r8g.output. You will be notified when it completes. To check interim output, use Read on that file path.
+21:57:41 AGENT: While waiting, let me look at the scorer for step 3.
+21:57:42 RUN Bash: cd /home/zaro/ops_dynamicgap; head -60 ops/silverbolt/t016/score_positions_v2_contacts.py; grep -n "argv\|argparse\|add_argument\|def " ops/silverbolt/t016/score_positions_v2_contacts.py | head -40
+21:57:42   -> # T016 (silverbolt): T015 scorer unchanged + a per-contact list (<out_csv> with _contacts.csv). Original header: # T015 (silverbolt): distance-based contact scoring, adapted from ops/jazz/dgap_crowd_v1/score_positions.py. # Same method: contact = robot-to-ped centre distance <= 0.55 m, contacts sepa ...
+21:57:44 AGENT: The scorer can be used as-is. Waiting for T035 to finish.
+21:57:45 RUN Bash: sleep 1500; docker exec il_aditya bash -c 'wc -l /root/il_data/ewan_replicate_1222/il_gap_selection/dgap_*/episodes.csv'; date
+22:07:45   -> Command was moved to the background (ID: b7lppo9hr) after running for 600s, the maximum for a foreground command. Output is being written to: /tmp/claude-1001/-home-zaro-ops-dynamicgap/277342a9-8474-4e9c-9b57-b783ab15b59f/tasks/b7lppo9hr.output. You will be notified when it completes. If it is still ...
+22:07:48 AGENT: Waiting on the background watchers.
+22:07:49 RUN Bash: sleep 590; date; docker exec il_aditya bash -c 'wc -l /root/il_data/ewan_replicate_1222/il_gap_selection/dgap_*/episodes.csv'
+22:17:39   -> Tue Dec 22 10:17:39 PM EST 2026 79 /root/il_data/ewan_replicate_1222/il_gap_selection/dgap_26-12-22_20-36-14_ewan_50ped_daniel_v2/episodes.csv
+22:17:42 AGENT: ~39/75 done; ETA ~23:00.
+22:17:43 RUN Bash: sleep 595; date; docker exec il_aditya bash -c 'wc -l /root/il_data/ewan_replicate_1222/il_gap_selection/dgap_*/episodes.csv'
+22:27:38   -> Tue Dec 22 10:27:38 PM EST 2026 102 /root/il_data/ewan_replicate_1222/il_gap_selection/dgap_26-12-22_20-36-14_ewan_50ped_daniel_v2/episodes.csv 9 /root/il_data/ewan_replicate_1222/il_gap_selection/dgap_26-12-22_20-36-14_ewan_airport_lanes_1/episodes.csv 111 total
+22:27:40 RUN Bash: sleep 595; date; docker exec il_aditya bash -c 'wc -l /root/il_data/ewan_replicate_1222/il_gap_selection/dgap_*/episodes.csv'
+22:37:35   -> Tue Dec 22 10:37:35 PM EST 2026 102 /root/il_data/ewan_replicate_1222/il_gap_selection/dgap_26-12-22_20-36-14_ewan_50ped_daniel_v2/episodes.csv 43 /root/il_data/ewan_replicate_1222/il_gap_selection/dgap_26-12-22_20-36-14_ewan_airport_lanes_1/episodes.csv 145 total
+22:37:38 RUN Bash: sleep 420; date; cat /tmp/claude-1001/-home-zaro-ops-dynamicgap/277342a9-8474-4e9c-9b57-b783ab15b59f/tasks/baeiv1r8g.output; docker exec il_aditya bash -c 'wc -l /root/il_data/ewan_replicate_1222/il_gap_selection/dgap_*/episodes.csv'
+22:44:39   -> Tue Dec 22 10:44:38 PM EST 2026 Tue Dec 22 10:43:43 PM EST 2026 3136642 bash -ic pgrep -af "roslaunch|rosmaster|il_eval|gzserver"; wc -l /root/il_data/ewan_replicate_1222/il_gap_selection/dgap_*/episodes.csv; tail -3 /root/il_data/ewan_replicate_1222_launch.log 102 /root/il_data/ewan_replicate_1222/ ...
+22:44:40 AGENT: T035 finished at 22:43. Running pre-checks, then launching.
+22:44:43 RUN Bash: ls /tmp/.X11-unix; DISPLAY=:1 xhost +local:root; /home/zaro/aditya_il_share/scripts/run_campaign.sh il_aditya status 2>&1 | tail -3; docker exec il_aditya bash -ic 'pgrep -af "roslaunch|rosmaster|il_eval|il_pick|il_keep|gzserver"; echo ---; grep -n "VMAX = " /root/arena_ws/src/arena/arena-rosnav/task_generator/task_generator/constants.py; md5sum /root/arena_ws/src/arena/utils/pedsim_ros/*/libpedsim/src/ped_agent.cpp 2>/dev/null || find /root/arena_ws/src -name ped_agent.cpp -path "*libpedsim*" -exec md5sum {} \; ; grep -rn "holonomic" /root/arena_ws/src/planners/dynamic_gap/config/*.yaml | hea ...
+22:44:44   -> X1 X90 X95 non-network local connections being added to access control list | hg_iwr_r14 | 270 | 0.993 | 2 | 1.69 | 0.581 | 51.4 | 33.2 | 0.5 | 1.95 | 1.63 | 1.6e-06 | 4e-09 | 2.7e-07 | 3.4e-11 | 1.0 | 0.19 | wrote /root/share/evals/pedsim_vmax0.25_projop_off/campaign_hg_iwr_generalization_pedsim_vm ...
+22:44:46 AGENT: Nothing running; launching.
+22:44:50 RUN Bash: date; docker exec -d il_aditya bash -ic 'roslaunch arena_bringup start_trials.launch tm_modules:=benchmark benchmark_suite:=ewan_daniel_1222.yaml ped_vmax:=0.25 record_il:=true il_data_root:=/root/il_data/ewan_daniel_1222 il_operator:=dynamicgap_auto > /root/il_data/ewan_daniel_1222_launch.log 2>&1'; sleep 150; docker exec il_aditya bash -ic 'pgrep -af "roslaunch.*benchmark_resume" | grep -o "local_planner:=[^ ]*\|man_gap:=[^ ]*\|ped_vmax:=[^ ]*\|record_il:=[^ ]*\|il_operator:=[^ ]*\|timeout:=[^ ]*"; rosparam get /ped_vmax; rosparam get /force_factor; rosparam get /move_base_flex/DynamicGapPla ...
+22:47:22   -> Tue Dec 22 10:44:50 PM EST 2026 timeout:=180.0 local_planner:=dgap man_gap:=False ped_vmax:=0.25 record_il:=true il_operator:=dynamicgap_auto local_planner:=[^ man_gap:=[^ ped_vmax:=[^ record_il:=[^ il_operator:=[^ timeout:=[^ 0.25 0.0 /is_holonomic /rto/is_holonomic /rto/move_base_flex/DynamicGapPl ...
+22:47:25 RUN Bash: docker exec il_aditya bash -ic 'rosparam get /rto/move_base_flex/DynamicGapPlannerROS/holonomic; grep -n "died" /root/il_data/ewan_daniel_1222_launch.log | cut -c1-200; grep -n "benchmark_resume\|relaunch" /root/il_data/ewan_daniel_1222_launch.log | head -3 | cut -c1-120; pgrep -af mbf_costmap_nav | cut -c1-80' 2>&1 | grep -v "job control\|terminal process\|tcsetattr"
+22:47:25   -> true 304:[31m================================================================================REQUIRED process [master] has died! 305:process has died [pid 3136960, exit code -15, cmd rosmaster --core -p 11311 -w 3 __log:=/root/.ros/log/351c8964-fe83-11f1-aa5b-1e5dd4d65022/master.log]. 325: * /bench ...
+22:47:27 AGENT: Died lines are the pre-relaunch master shutdown, same as T035. Watching the rest of the 10 minutes.
+22:47:29 RUN Bash: sleep 420; date; docker exec il_aditya bash -c 'f=$(ls /root/il_data/ewan_daniel_1222/il_gap_selection/dgap_*/episodes.csv); wc -l $f; grep ^reset $f | cut -d, -f2,4,8 | tail -12; awk "NR>304" /root/il_data/ewan_daniel_1222_launch.log | grep -ciE "died|Traceback"; pgrep -f benchmark_resume:=true >/dev/null && echo RUNNING'
+22:54:29   -> Tue Dec 22 10:54:29 PM EST 2026 29 /root/il_data/ewan_daniel_1222/il_gap_selection/dgap_26-12-22_21-44-55_gru_learn_scenario_0/episodes.csv 2,88.510,"[30.0 3,135.510,"[30.0 4,179.020,"[30.0 5,225.510,"[30.0 6,266.510,"[30.0 7,307.015,"[30.0 8,349.510,"[30.0 9,391.515,"[30.0 10,433.510,"[30.0 11,477. ...
+22:54:33 RUN Bash: docker exec il_aditya bash -c 'f=$(ls /root/il_data/ewan_daniel_1222/il_gap_selection/dgap_*/episodes.csv); head -1 $f; grep ^reset $f | tail -3; awk "NR>304" /root/il_data/ewan_daniel_1222_launch.log | grep -iE "died|Traceback" | cut -c1-250'
+22:54:33   -> event,episode,wall_time,sim_time,start,goal,timeout,stage,stage_index,scenario_file,seed reset,11,1797997980.476,477.015,"[1.5, 2.0, 0.0]","[30.0, 12.0, 0.0]",180.0,gru_learn_scenario_2,2,2.json,139773230 reset,12,1797998024.376,520.515,"[1.5, 2.0, 0.0]","[30.0, 12.0, 0.0]",180.0,gru_learn_scenario_ ...
+22:54:36 AGENT: Running cleanly, about 44 s per episode, so 50 episodes should be done around 23:22. That is short enough to wait for and then score.
+22:54:37 RUN Bash: sleep 590; date; docker exec il_aditya bash -c 'f=$(ls /root/il_data/ewan_daniel_1222/il_gap_selection/dgap_*/episodes.csv); grep -c ^reset $f; pgrep -f benchmark_resume:=true >/dev/null && echo RUNNING'
+23:04:27   -> Tue Dec 22 11:04:27 PM EST 2026 26 RUNNING
+23:04:30 RUN Bash: sleep 595; date; docker exec il_aditya bash -c 'f=$(ls /root/il_data/ewan_daniel_1222/il_gap_selection/dgap_*/episodes.csv); grep -c ^reset $f; pgrep -f benchmark_resume:=true >/dev/null && echo RUNNING'
+23:14:25   -> Tue Dec 22 11:14:25 PM EST 2026 33 RUNNING
+23:14:28 AGENT: It has slowed to about 7 episodes per 10 min (longer routes or timeouts). 17 episodes are left, roughly 25 min.
+23:14:29 RUN Bash: sleep 595; date; docker exec il_aditya bash -c 'f=$(ls /root/il_data/ewan_daniel_1222/il_gap_selection/dgap_*/episodes.csv); grep -c ^reset $f; grep ^reset $f | cut -d, -f2,4,8 | tail -8; pgrep -f benchmark_resume:=true >/dev/null && echo RUNNING'
+23:24:24   -> Tue Dec 22 11:24:24 PM EST 2026 37 29,1315.510,"[30.0 30,1367.510,"[30.0 31,1412.510,"[30.0 32,1593.020,"[30.0 33,1774.020,"[30.0 34,1955.020,"[30.0 35,2136.015,"[30.0 36,2317.015,"[30.0 RUNNING
+23:24:27 AGENT: Now hitting 180 s timeouts (episodes 32–36). Worst case about 35 min left.
+23:24:28 RUN Bash: sleep 598; date; docker exec il_aditya bash -c 'f=$(ls /root/il_data/ewan_daniel_1222/il_gap_selection/dgap_*/episodes.csv); grep -c ^reset $f; grep ^reset $f | cut -d, -f2,4,8 | tail -4; pgrep -f benchmark_resume:=true >/dev/null && echo RUNNING'
+23:34:27   -> Tue Dec 22 11:34:26 PM EST 2026 40 36,2317.015,"[30.0 37,2498.020,"[30.0 38,2679.015,"[30.0 39,2860.020,"[30.0 RUNNING
+23:34:29 RUN Bash: docker exec il_aditya bash -c 'f=$(ls /root/il_data/ewan_daniel_1222/il_gap_selection/dgap_*/episodes.csv); grep ^reset $f | cut -d, -f2,4,6,7,8 | tail -9'
+23:34:29   -> 31,1412.510, 7.0, 0.0]","[30.0 32,1593.020, 7.0, 0.0]","[30.0 33,1774.020, 7.0, 0.0]","[30.0 34,1955.020, 7.0, 0.0]","[30.0 35,2136.015, 7.0, 0.0]","[30.0 36,2317.015, 7.0, 0.0]","[30.0 37,2498.020, 7.0, 0.0]","[30.0 38,2679.015, 7.0, 0.0]","[30.0 39,2860.020, 7.0, 0.0]","[30.0
+23:34:33 AGENT: Episodes 31–39 (stages 6–7) all ended at the 180 s timeout. About 10 episodes are left, roughly 30 min.
+23:34:34 RUN Bash: sleep 598; date; docker exec il_aditya bash -c 'f=$(ls /root/il_data/ewan_daniel_1222/il_gap_selection/dgap_*/episodes.csv); grep -c ^reset $f; pgrep -f benchmark_resume:=true >/dev/null && echo RUNNING'
+23:34:36 RUN Bash: sleep 598; date; docker exec il_aditya bash -c 'f=$(ls /root/il_data/ewan_daniel_1222/il_gap_selection/dgap_*/episodes.csv); grep -c ^reset $f; pgrep -f benchmark_resume:=true >/dev/null && echo RUNNING'
+23:44:32   -> Tue Dec 22 11:44:32 PM EST 2026 43 RUNNING
+23:54:31   -> Tue Dec 22 11:54:30 PM EST 2026 50 RUNNING
+23:54:35 RUN Bash: for i in $(seq 40); do docker exec il_aditya pgrep -f benchmark_resume:=true >/dev/null || break; sleep 15; done; date; docker exec il_aditya bash -c 'pgrep -af "roslaunch|rosmaster" | cut -c1-100; ls /root/il_data/ewan_daniel_1222/il_gap_selection/dgap_*/; tail -2 /root/il_data/ewan_daniel_1222_launch.log'
+23:54:50   -> Tue Dec 22 11:54:50 PM EST 2026 3182694 bash -c pgrep -af "roslaunch|rosmaster" | cut -c1-100; ls /root/il_data/ewan_daniel_1222/il_ episodes.csv notes.txt params.yaml scenarios session_0.bag versions versions.yaml view.rviz ... shutting down processing monitor complete [1mdone[0m
+23:54:51 AGENT: Run finished at 23:54. Scoring.
+23:54:54 RUN Bash: cd /home/zaro/ops_dynamicgap; docker exec il_aditya mkdir -p /root/il_data/ewan_daniel_1222/score_t036; docker cp ops/silverbolt/t016/score_positions_v2_contacts.py il_aditya:/root/il_data/ewan_daniel_1222/score_t036/; docker exec il_aditya bash -ic 'cd /root/il_data/ewan_daniel_1222/score_t036; d=$(ls -d /root/il_data/ewan_daniel_1222/il_gap_selection/dgap_*); python3 score_positions_v2_contacts.py $d score.csv gru_learn_scenario_ 2>&1 | tail -55' 2>&1 | grep -v "job control\|terminal process\|tcsetattr"
+23:56:10   -> Characters replaced when decoding message pedsim_msgs/PedsimAgentsDataframe (will print only once): 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte episode stage peds_in_sim result duration_s goal_dist_m contacts contact_s first_contact_s min_ped_m cf_success wall_s sim_s rtf  ...
+23:56:14 AGENT: Scored. Copying the results to the ops folder and writing the report.
+23:56:16 RUN Bash: cd /home/zaro/ops_dynamicgap; docker cp il_aditya:/root/il_data/ewan_daniel_1222/score_t036/score.csv ops/jazz/t036/score.csv; docker cp il_aditya:/root/il_data/ewan_daniel_1222/score_t036/score_contacts.csv ops/jazz/t036/score_contacts.csv; ls ops/jazz/t036; docker exec il_aditya bash -c 'ls -la /root/il_data/ewan_daniel_1222/il_gap_selection/; du -sh /root/il_data/ewan_daniel_1222'
+23:56:16   -> ewan_daniel_1222.yaml score_contacts.csv score.csv total 16 drwxr-xr-x 4 root root 4096 Dec 22 21:44 . drwxr-xr-x 4 root root 4096 Dec 22 22:54 .. drwxr-xr-x 3 root root 4096 Dec 22 21:44 2026-12-22_21-44-52 drwxr-xr-x 4 root root 4096 Dec 22 22:54 dgap_26-12-22_21-44-55_gru_learn_scenario_0 515M /r ...
+23:56:45 RUN Write: /home/zaro/ops_dynamicgap/ops/jazz/done/T036_ewan_50ped_daniel_only.md
+23:56:45   -> File created successfully at: /home/zaro/ops_dynamicgap/ops/jazz/done/T036_ewan_50ped_daniel_only.md (file state is current in your context — no need to Read it back)
+23:56:54 AGENT: T036 is done: the 10-stage run on jazz finished all 50 episodes, and **28.0% of them (14/50) had a collision**. Ewan reported 29.6% at force factor 0.3 and 37.6% at "0.0". **First thing to check: jazz's `gru_learn/scenarios/0.json`..`9.json` have 15 pedestrians each, not 50.** They come from a May commit titled "added dean's gru density envs he called smartgaps". The report lists all 10 md5s for Aditya to compare with sunstreaker. If sunstreaker's files have 50 peds, the two PCs are running different environments. - **Why a new run was needed:** T035 used different files (`0_50ped_middle_start_v2..v11` plus the airport scenarios). I waited for it to finish at 22:43 before starting anything; it completed all 75 episodes but has not been scored. - **Suite:** I created `ewan_daniel_1222.yaml` ...
+23:56:54 DONE (success, 30 turns, 7196 s)
+T036 is done: the 10-stage run on jazz finished all 50 episodes, and **28.0% of them (14/50) had a collision**. Ewan reported 29.6% at force factor 0.3 and 37.6% at "0.0".
+
+**First thing to check: jazz's `gru_learn/scenarios/0.json`..`9.json` have 15 pedestrians each, not 50.** They come from a May commit titled "added dean's gru density envs he called smartgaps". The report lists all 10 md5s for Aditya to compare with sunstreaker. If sunstreaker's files have 50 peds, the two PCs are running different environments.
+
+- **Why a new run was needed:** T035 used different files (`0_50ped_middle_start_v2..v11` plus the airport scenarios). I waited for it to finish at 22:43 before starting anything; it completed all 75 episodes but has not been scored.
+- **Suite:** I created `ewan_daniel_1222.yaml` without overwriting anything. It holds the 10 `gru_learn_scenario_*` stages unchanged, with 5 episodes each. I launched it the T035 way at 22:44 and it finished cleanly at 23:54.
+- **Results:**
+
+| Stages | Collision episodes | Goals | Timeouts |
+|---|---|---|---|
+| 0–5 (30 episodes) | 0 | 30 | 0 |
+| 6 | 4 of 5 | 1 | 4 |
+| 7 | 5 of 5 | 0 | 5 |
+| 8 | 0 | 0 | 5 (robot stalls 5.2 m from goal) |
+| 9 | 5 of 5 | 5 | 0 |
+| **Total** | **14 (28%)** | **36** | **14** |
+
+Episodes that both collided and reached the goal were 5 of 50, so 31 of 50 (62%) reached the goal without a collision.
+
+- **Fixed seeds:** the 5 episodes in each stage come out almost identical, so this is really 10 independent outcomes, not 50. Ewan's 25 per variant probably repeated the same way.
+- **Stages 6 and 7:** a pedestrian ends up on top of the robot (0.06 m apart) and the robot never moves again until the timeout. This looks like pedestrians pinning the robot at force factor 0.0. sunstreaker, where 0.0 is really 0.3, may behave differently.
+- **Setup differences, noted in the report:** jazz has the T029 patch, so 0.0 really is 0.0 here; sunstreaker does not. Both PCs have `holonomic: true`, while Ewan had false.
+
+Nothing is running on jazz now and nothing was deleted.
+
+Files are in `ops/jazz/t036/`:
+- ewan_daniel_1222.yaml
+- score.csv
+- score_contacts.csv
+
+The report is at `ops/jazz/done/T036_ewan_50ped_daniel_only.md`.
