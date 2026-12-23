@@ -1,0 +1,155 @@
+# ewan_replicate_1222 (T035): DynamicGap on Ewan's June environments, round 1, 5 episodes per variant.
+# 50ped_daniel = gru_learn 0_50ped_middle_start_v2..v11 (current files = Ankit's Jul-12 spawn fix).
+# airport_lanes = map_empty airport_49 (as airport_49_1), airport_49_2..5; airport_49_6..10 do not exist anywhere.
+# Ewan's suites carry no timeout: 180 s (start_trials default).
+stages:
+- name: ewan_50ped_daniel_v2
+  episodes: 5
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 180.0
+  config:
+    SCENARIO:
+      file: 0_50ped_middle_start_v2.json
+- name: ewan_50ped_daniel_v3
+  episodes: 5
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 180.0
+  config:
+    SCENARIO:
+      file: 0_50ped_middle_start_v3.json
+- name: ewan_50ped_daniel_v4
+  episodes: 5
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 180.0
+  config:
+    SCENARIO:
+      file: 0_50ped_middle_start_v4.json
+- name: ewan_50ped_daniel_v5
+  episodes: 5
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 180.0
+  config:
+    SCENARIO:
+      file: 0_50ped_middle_start_v5.json
+- name: ewan_50ped_daniel_v6
+  episodes: 5
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 180.0
+  config:
+    SCENARIO:
+      file: 0_50ped_middle_start_v6.json
+- name: ewan_50ped_daniel_v7
+  episodes: 5
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 180.0
+  config:
+    SCENARIO:
+      file: 0_50ped_middle_start_v7.json
+- name: ewan_50ped_daniel_v8
+  episodes: 5
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 180.0
+  config:
+    SCENARIO:
+      file: 0_50ped_middle_start_v8.json
+- name: ewan_50ped_daniel_v9
+  episodes: 5
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 180.0
+  config:
+    SCENARIO:
+      file: 0_50ped_middle_start_v9.json
+- name: ewan_50ped_daniel_v10
+  episodes: 5
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 180.0
+  config:
+    SCENARIO:
+      file: 0_50ped_middle_start_v10.json
+- name: ewan_50ped_daniel_v11
+  episodes: 5
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 180.0
+  config:
+    SCENARIO:
+      file: 0_50ped_middle_start_v11.json
+- name: ewan_airport_lanes_1
+  episodes: 5
+  robot: rto
+  map: map_empty
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 180.0
+  config:
+    SCENARIO:
+      file: airport_49.json
+- name: ewan_airport_lanes_2
+  episodes: 5
+  robot: rto
+  map: map_empty
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 180.0
+  config:
+    SCENARIO:
+      file: airport_49_2.json
+- name: ewan_airport_lanes_3
+  episodes: 5
+  robot: rto
+  map: map_empty
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 180.0
+  config:
+    SCENARIO:
+      file: airport_49_3.json
+- name: ewan_airport_lanes_4
+  episodes: 5
+  robot: rto
+  map: map_empty
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 180.0
+  config:
+    SCENARIO:
+      file: airport_49_4.json
+- name: ewan_airport_lanes_5
+  episodes: 5
+  robot: rto
+  map: map_empty
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 180.0
+  config:
+    SCENARIO:
+      file: airport_49_5.json
