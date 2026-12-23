@@ -1,0 +1,15 @@
+I re-ranked round 1, built the 10-episode suite and started round 2 at 20:59 EST; it's still running and the heartbeat will watch it. The report is in `ops/silverbolt/done/T023_pick_nodg_s5_round2.md`.
+
+- **Round 1:** it was still running when I started, at model 18 of 21. It finished at 20:55 EST with `picked ep0040`. That was about 2 minutes past the 60-minute limit; I waited because all the simulations were done and only the report writing was left.
+- **il_tools:** the fetch and fast-forward merge were a no-op. The container was already at 4734b48, and round 1 had already run on that fixed code.
+- **Re-rank:** 8 of the 21 models had fewer than 6 valid episodes and were dropped. The top four are **ep0040, ep0030, ep0100, ep0025**, and ep0040 is picked again. The report has the full per-model table, and summary.csv is copied to `ops/silverbolt/mgs1222_nodg_s5_round1_summary.csv`.
+- **Backup:** the re-rank rewrites `<run>/picked/`, so I first copied round 1's original pick to `picked_round1_orig/` beside it.
+- **Suite:** `il_select_v1_x10.yaml` is new and differs from the original only in the four `episodes: 2` → `episodes: 10` lines.
+- **Round 2:** I confirmed nothing was running, then launched with those four models. After 10 minutes the first model had started 14 of its 40 episodes and the log showed no errors. Expect it to finish around 23:00–23:30 EST, or as late as about 00:30 if there are crashes.
+
+Things for Aditya to look at:
+- Round 1 crashes cut short ep0035 and ep0045, which had no collisions in their 2 valid episodes. That's why they aren't in round 2.
+- The round-2 launch log shows ROS shutting down and restarting soon after startup. Episodes have kept running since, but it's worth checking that every model ends with at least 30 valid episodes.
+- A leftover `move_base_legacy_relay` process (PID 1663454, from Dec 14) is still running in the container. I didn't touch it.
+
+Pedestrian speed (`Pedsim.VMAX`) is still 0.25. Nothing was deleted.
