@@ -1,0 +1,11 @@
+clip,stage,episode,result,contacts,first_contact_t,contact_len_s,min_m,video_from_s,length_s,rtf,rtf_estimated,bytes
+t040_jazz_dgap_ff0_v6_ep00_contact_t28.9.mp4,v6,0,GOAL,1,28.89,1.41,0.422,48.94,12.0,0.569,0,898470
+t040_jazz_dgap_ff0_v6_ep01_contact_t29.1.mp4,v6,1,GOAL,1,29.08,0.57,0.41,108.52,12.0,0.576,0,906356
+t040_jazz_dgap_ff0_v6_ep02_contact_t19.1.mp4,v6,2,GOAL,1,19.12,0.16,0.545,161.99,12.0,0.57,0,1093545
+t040_jazz_dgap_ff0_v6_ep05_contact_t32.2.mp4,v6,5,GOAL,1,32.25,0.36,0.51,344.02,12.0,0.583,0,890291
+t040_jazz_dgap_ff0_v6_ep06_contact_t18.9.mp4,v6,6,GOAL,1,18.87,0.13,0.544,392.21,12.0,0.57,0,1082462
+t040_jazz_dgap_ff0_v6_ep09_contact_t9.9.mp4,v6,9,GOAL,2,9.88,0.02,0.549,531.73,12.0,0.577,0,1284620
+t040_jazz_dgap_ff0_v11_ep02_contact_t17.6.mp4,v11,2,GOAL,1,17.56,0.21,0.527,673.94,12.0,0.583,0,1185561
+t040_jazz_dgap_ff0_v11_ep03_contact_t26.5.mp4,v11,3,GOAL,1,26.51,1.24,0.454,736.38,12.0,0.574,0,1151512
+t040_jazz_dgap_ff0_v11_ep04_contact_t18.2.mp4,v11,4,GOAL,1,18.22,0.25,0.537,779.5,12.0,0.574,0,1177367
+t040_jazz_dgap_ff0_v11_ep08_contact_t25.0.mp4,v11,8,GOAL,1,24.97,2.19,0.401,921.63,12.0,0.578,0,1045551

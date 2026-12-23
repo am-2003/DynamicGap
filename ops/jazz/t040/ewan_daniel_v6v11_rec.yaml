@@ -1,0 +1,23 @@
+# ewan_daniel_v6v11_rec (T040): DynamicGap re-run of the v6 and v11 stages of ewan_replicate_1222.yaml, 10 episodes each, screen recorded.
+# Same settings as T035: gru_learn 0_50ped_middle_start_v6/v11 (Ankit's Jul-12 files), timeout 180 s.
+stages:
+- name: ewan_50ped_daniel_v6
+  episodes: 10
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 180.0
+  config:
+    SCENARIO:
+      file: 0_50ped_middle_start_v6.json
+- name: ewan_50ped_daniel_v11
+  episodes: 10
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 180.0
+  config:
+    SCENARIO:
+      file: 0_50ped_middle_start_v11.json
