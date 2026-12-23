@@ -20,6 +20,16 @@ decision the task does not settle), stop and report `needs-human` with exactly w
 - Pedestrian speed: `Pedsim.VMAX` in arena-rosnav `task_generator/task_generator/constants.py`
   line ~214, a local edit to 0.25 on both PCs. Report it if you find anything else.
 
+## sunstreaker (native ROS, no docker)
+- No container: ROS noetic runs natively. Workspace `~/MGS_arena_has_issues/arena_ws`
+  (`source /opt/ros/noetic/setup.bash && source ~/MGS_arena_has_issues/arena_ws/devel/setup.bash` in every shell).
+  Where a task says `docker exec il_aditya ...`, run the command natively in such a shell instead.
+- This is a shared lab PC with Abdel's and Ewan's setup on it. Change no code, config or build there unless the task
+  says so; read freely. Data goes under `~/il_data/` (create it), never into others' folders.
+- One sim at a time (rule 2): check `pgrep -af "roslaunch|rosmaster|gzserver"` first; if anything runs, report, don't start.
+- RViz needs the desktop display: `ls /tmp/.X11-unix`, `export DISPLAY=:N`. Long runs: `setsid nohup ... &` with a log file.
+- OneDrive: not set up here unless a task says otherwise; leave results in `~/il_data/` and copy small summaries into `ops/sunstreaker/`.
+
 ## Hard rules
 1. **Never delete.** No `rm`, `rmdir`, `docker rm/rmi/system prune`, `git clean`, `git reset --hard`,
    no overwriting results. To retire something, `mv` it into a `_discarded/` folder beside it.
