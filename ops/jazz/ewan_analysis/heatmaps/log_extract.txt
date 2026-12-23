@@ -1,0 +1,11 @@
+session dgap_26-12-22_20-36-14_ewan_50ped_daniel_v2 /root/il_data/ewan_replicate_1222/il_gap_selection/dgap_26-12-22_20-36-14_ewan_50ped_daniel_v2
+  episodes 50 odom 80308 ped frames 14655
+session dgap_26-12-22_23-21-46_ewan_50ped_daniel_v2 /root/share/ewan_replicate_sunstreaker/ewan_daniel_v2v11_partial/il_gap_selection/dgap_26-12-22_23-21-46_ewan_50ped_daniel_v2
+  episodes 5 odom 275631 ped frames 52183
+session dgap_26-12-23_08-52-03_ewan_50ped_daniel_v3 /root/share/ewan_replicate_sunstreaker/ewan_daniel_v3v11/il_gap_selection/dgap_26-12-23_08-52-03_ewan_50ped_daniel_v3
+  note: sun_ff03 v3 ep0 has 3 empty ped frames of 272
+  episodes 45 odom 77487 ped frames 14604
+session dgap_26-12-23_10-22-09_ewan_50ped_daniel_v2 /root/share/ewan_replicate_sunstreaker/ewan_daniel_noncomp/il_gap_selection/dgap_26-12-23_10-22-09_ewan_50ped_daniel_v2
+  note: sun_ff0 v2 ep0 has 2 empty ped frames of 312
+  episodes 50 odom 82462 ped frames 15479
+wrote tracks.pkl 20948 KB
