@@ -1,0 +1,60 @@
+12:29:49 RUN Bash: ls ops/silverbolt/ ops/silverbolt/t029 ops/silverbolt/t031 2>&1; ls ops/silverbolt/done | tail; cat ops/silverbolt/done/T031_nodyn_heatmaps_relabel.log | tail -20; cat ops/silverbolt/done/T029*.md
+12:29:50   -> ls: cannot access 'ops/silverbolt/t031': No such file or directory ops/silverbolt/: blocked_clips_hg_iwr_r14 crowd_v1_iwr_stills crowd_v2_iwr_stills diffs _discarded done ewan_nodyn export_vmax025 heartbeat.md hold il_explore_hg_iwr_r14 mgs1222_nodg_s5_round1_summary.csv parity_mgs1222.stderr parity ...
+12:29:52 RUN Bash: cat ops/silverbolt/t029/plot_heatmaps_t029.py; cat ops/silverbolt/t029/log_plot.txt | tail; ls ops/silverbolt/t029/heatmaps | head -30; ls -la ~/il_share/ewan_nodyn_t029/
+12:29:52   -> # T029 (silverbolt): copy of jazz T039b plot_heatmaps.py; changes: LABEL nodyn, PAIRS, nodyn added to the summary run lists (lines with "silverbolt_ff0_nodyn"). # T039b (jazz): "Do the paths differ? A vs B" figures for the Ewan-replication runs. # Per environment (v2..v11) and comparison: (1) all ro ...
+12:29:54 RUN Read: /home/zaro/ops_dynamicgap/ops/silverbolt/t029/heatmaps/jazz_ff0_vs_silverbolt_ff0_nodyn_v7.png
+12:29:54   -> 
+12:29:56 RUN Bash: python3 -c "import matplotlib, scipy, numpy; print(matplotlib.__version__, scipy.__version__, numpy.__version__)"; docker exec il_aditya bash -ic 'python3 -c "import matplotlib, scipy, numpy; print(matplotlib.__version__, scipy.__version__, numpy.__version__)"; pgrep -af "roslaunch|il_eval" ' 2>&1 | grep -v "job control"
+12:29:56   -> Traceback (most recent call last): File "<string>", line 1, in <module> import matplotlib, scipy, numpy; print(matplotlib.__version__, scipy.__version__, numpy.__version__) ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ ModuleNotFoundError: No module named 'matplotlib' bash: cannot set terminal process group (-1): ...
+12:30:39 RUN Bash: mkdir -p ops/silverbolt/t031 ~/il_share/ewan_nodyn_t031 && cp ops/silverbolt/t029/plot_heatmaps_t029.py ops/silverbolt/t031/plot_heatmaps_t031.py && cmp ~/il_share/ewan_nodyn_t029/episodes_all.csv ops/silverbolt/t029/episodes_all.csv && cmp ~/il_share/ewan_nodyn_t029/contacts_all.csv ops/silverbolt/t029/contacts_all.csv && echo same; ~/run_campaign.sh il_aditya status 2>&1 | tail -3
+12:30:39   -> same | hg_iwr_r14 | 169 | 1.0 | 0 | 2.77 | 0.852 | 30.3 | 16.9 | 0.28 | 5.48 | 1.9 | 0.00013 | 8.6e-06 | 2.5e-18 | 0.29 | 5.9e-08 | 3.2e-28 | wrote /root/share/evals/pedsim_vmax0.25_projop_off/campaign_hg_iwr_generalization_pedsim_vmax0.25_projop_off_sg11/comparison.csv and comparison.md
+12:30:41 AGENT: Now the edits: labels, third pair, footer layout, annotation fitting.
+12:31:06 RUN Bash: cd /home/zaro/ops_dynamicgap/ops/silverbolt/t031 && python3 - <<'EOF' p = "plot_heatmaps_t031.py"; s = open(p).read() def rep(a, b): global s assert s.count(a) == 1, a s = s.replace(a, b) rep('# T029 (silverbolt): copy of jazz T039b plot_heatmaps.py; changes: LABEL nodyn, PAIRS, nodyn added to the summary run lists (lines with "silverbolt_ff0_nodyn").\n', '# T031 (silverbolt): copy of T029 plot_heatmaps_t029.py; changes: short LABELs, third pair sun_ff03 vs nodyn, footer in two rows\n' '# (marker legend + mean time above the run legend), annotation boxes measured and moved inside the right pan ...
+12:31:06   -> 0a1,2 > # T031 (silverbolt): copy of T029 plot_heatmaps_t029.py; changes: short LABELs, third pair sun_ff03 vs nodyn, footer in two rows > # (marker legend + mean time above the run legend), annotation boxes measured and moved inside the right panel, overlap self-check. 24c26,27 < LABEL["silverbolt_ ...
+12:31:09 AGENT: Let me clean up the push-apart logic and the tick-label bbox handling.
+12:31:16 RUN Bash: python3 - <<'EOF' p = "plot_heatmaps_t031.py"; s = open(p).read() i0 = s.index(" for _ in range(10): # boxes that now overlap"); i1 = s.index("def layout_problems") s = s[:i0] + ''' def shift(a, dy): px, py = ax.transData.transform(a.xyann); a.xyann = tuple(inv.transform((px, py + dy))) for _ in range(10): # boxes that now overlap: move the lower one down, or the upper one up if there is no room below fig.canvas.draw(); bs = [a.get_bbox_patch().get_window_extent(r) for a in arts]; moved = False for i in range(len(arts)): for j in range(i + 1, len(arts)): if not bs[i].overlaps(bs[j]): continue  ...
+12:31:48   -> rc=0 jazz_ff0_vs_silverbolt_ff0_nodyn_v2.png annotations: ['-1.8 s', '+1.7 s', '-1.2 s'] layout: ok jazz_ff0_vs_silverbolt_ff0_nodyn_v3.png annotations: ['-1.7 s', '-1.6 s', '-1.2 s'] layout: ok jazz_ff0_vs_silverbolt_ff0_nodyn_v4.png annotations: ['-5.1 s', '+4.4 s', '-2.0 s'] layout: ok jazz_ff0_v ...
+12:31:51 AGENT: Self-check reports no overlaps, and the annotation values match T029's. Now copying the files over and checking all 30 PNGs by eye.
+12:31:54 RUN Bash: cp -r ~/il_share/ewan_nodyn_t031/heatmaps /home/zaro/ops_dynamicgap/ops/silverbolt/t031/ && cp ~/il_share/ewan_nodyn_t031/log_plot.txt /home/zaro/ops_dynamicgap/ops/silverbolt/t031/ && ls /home/zaro/ops_dynamicgap/ops/silverbolt/t031/heatmaps | wc -l && diff <(grep -v sun_ff03 /home/zaro/ops_dynamicgap/ops/silverbolt/t031/heatmaps/summary.csv) <(grep -v sun_ff03 /home/zaro/ops_dynamicgap/ops/silverbolt/t029/heatmaps/summary.csv) && diff /home/zaro/ops_dynamicgap/ops/silverbolt/t031/heatmaps/summary.csv /home/zaro/ops_dynamicgap/ops/silverbolt/t029/heatmaps/summary.csv && echo summary identical
+12:31:54   -> 32 summary identical
+12:31:56 RUN Read: /home/zaro/ops_dynamicgap/ops/silverbolt/t031/heatmaps/jazz_ff0_vs_silverbolt_ff0_nodyn_v7.png
+12:31:56   -> 
+12:31:57 RUN Read: /home/zaro/ops_dynamicgap/ops/silverbolt/t031/heatmaps/jazz_ff0_vs_silverbolt_ff0_nodyn_v2.png
+12:31:57   -> 
+12:31:57 RUN Read: /home/zaro/ops_dynamicgap/ops/silverbolt/t031/heatmaps/jazz_ff0_vs_silverbolt_ff0_nodyn_v3.png
+12:31:57   -> 
+12:32:19 RUN Bash: python3 - <<'EOF' p = "plot_heatmaps_t031.py"; s = open(p).read() i0 = s.index("def fit_inside("); i1 = s.index("def layout_problems") s = s[:i0] + '''WALL_PAD = 0.9 # m: keep annotation boxes off the map-border wall drawn inside the axes def fit_inside(fig, ax, arts, markers, margin=3, mk_r=9): """T031: move each annotation box (its text position, data coords) inside ax and clear of the border wall, then resolve overlaps with the other boxes and with the start/goal markers by vertical moves (smallest move that stays inside).""" if not arts: return from matplotlib.transforms import Bbox fig.ca ...
+12:32:19   -> 177:def fit_inside(fig, ax, arts, markers, margin=3, mk_r=9): 206:def layout_problems(fig, ax2, arts, texts, markers, mk_r=7): 284: fit_inside(fig, ax2, arts, [st, gl]) 285: probs = layout_problems(fig, ax2, arts, [("run legend", lg1), ("marker legend", lg2), ("mean time", tx),
+12:32:24 AGENT: Before re-running I'll move the first draft output into `_discarded/`, so nothing gets overwritten.
+12:32:28 RUN Bash: mkdir -p _discarded ~/il_share/ewan_nodyn_t031/_discarded && mv heatmaps _discarded/heatmaps_draft1 && mv log_plot.txt _discarded/log_plot_draft1.txt && docker exec il_aditya bash -ic 'cd /root/share/ewan_nodyn_t031 && mv heatmaps _discarded/heatmaps_draft1 && mv log_plot.txt _discarded/log_plot_draft1.txt && mv plot_heatmaps_t031.py _discarded/plot_heatmaps_t031_draft1.py' 2>&1 | grep -v -e "job control" -e "terminal process" -e "group ID"; cp plot_heatmaps_t031.py ~/il_share/ewan_nodyn_t031/ && docker exec il_aditya bash -ic 'cd /root/share/ewan_nodyn_t031 && python3 plot_heatmaps_t031.py /r ...
+12:33:08   -> rc=0 jazz_ff0_vs_silverbolt_ff0_nodyn_v2.png layout: ok jazz_ff0_vs_silverbolt_ff0_nodyn_v3.png layout: ok jazz_ff0_vs_silverbolt_ff0_nodyn_v4.png layout: ok jazz_ff0_vs_silverbolt_ff0_nodyn_v5.png layout: ok jazz_ff0_vs_silverbolt_ff0_nodyn_v6.png layout: ok jazz_ff0_vs_silverbolt_ff0_nodyn_v7.png  ...
+12:33:12 RUN Bash: cp -r ~/il_share/ewan_nodyn_t031/heatmaps ~/il_share/ewan_nodyn_t031/log_plot.txt /home/zaro/ops_dynamicgap/ops/silverbolt/t031/ && cmp /home/zaro/ops_dynamicgap/ops/silverbolt/t031/heatmaps/summary.csv /home/zaro/ops_dynamicgap/ops/silverbolt/t031/_discarded/heatmaps_draft1/summary.csv && echo ok
+12:33:12   -> ok
+12:33:13 RUN Read: /home/zaro/ops_dynamicgap/ops/silverbolt/t031/heatmaps/jazz_ff0_vs_silverbolt_ff0_nodyn_v2.png
+12:33:13   -> 
+12:33:13 RUN Read: /home/zaro/ops_dynamicgap/ops/silverbolt/t031/heatmaps/jazz_ff0_vs_silverbolt_ff0_nodyn_v3.png
+12:33:13   -> 
+12:33:14 RUN Read: /home/zaro/ops_dynamicgap/ops/silverbolt/t031/heatmaps/jazz_ff0_vs_silverbolt_ff0_nodyn_v4.png
+12:33:14   -> 
+12:33:15 RUN Read: /home/zaro/ops_dynamicgap/ops/silverbolt/t031/heatmaps/jazz_ff0_vs_silverbolt_ff0_nodyn_v5.png
+12:33:15   -> 
+12:33:18 RUN Read: /home/zaro/ops_dynamicgap/ops/silverbolt/t031/heatmaps/jazz_ff0_vs_silverbolt_ff0_nodyn_v6.png
+12:33:18   -> 
+12:33:19 RUN Read: /home/zaro/ops_dynamicgap/ops/silverbolt/t031/heatmaps/jazz_ff0_vs_silverbolt_ff0_nodyn_v7.png
+12:33:19   -> 
+12:33:20 RUN Read: /home/zaro/ops_dynamicgap/ops/silverbolt/t031/heatmaps/jazz_ff0_vs_silverbolt_ff0_nodyn_v8.png
+12:33:20   -> 
+12:33:20 RUN Read: /home/zaro/ops_dynamicgap/ops/silverbolt/t031/heatmaps/jazz_ff0_vs_silverbolt_ff0_nodyn_v9.png
+12:33:20   -> 
+12:33:21 RUN Read: /home/zaro/ops_dynamicgap/ops/silverbolt/t031/heatmaps/jazz_ff0_vs_silverbolt_ff0_nodyn_v10.png
+12:33:21   -> 
+12:33:22 RUN Read: /home/zaro/ops_dynamicgap/ops/silverbolt/t031/heatmaps/jazz_ff0_vs_silverbolt_ff0_nodyn_v11.png
+12:33:22   -> 
+12:33:38 RUN Bash: grep -n "arts.append" -A3 plot_heatmaps_t031.py
+12:33:38   -> 169: arts.append(ax.annotate("%s: ~%.1f s longer here" % (LABEL[who], abs(sec)), (x, y), (tx, ty), 170- fontsize=6, color="#191919", ha="center", va="center", zorder=8, 171- bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="#bbbbbb", lw=0.5, alpha=0.9), 172- arrowprops=dict(arrowstyle="-", color=" ...
+12:33:54 RUN Bash: python3 - <<'EOF' p = "plot_heatmaps_t031.py"; s = open(p).read() def rep(a, b): global s assert s.count(a) == 1, a s = s.replace(a, b) rep(''' bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="#bbbbbb", lw=0.5, alpha=0.9), arrowprops=dict(arrowstyle="-", color="#191919", lw=0.6, shrinkA=0, shrinkB=2)))''', ''' bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="#bbbbbb", lw=0.5, alpha=1.0))) # T031: leader added after fit_inside''') rep(''' obst = [Bbox.from_extents(px - mk_r, py - mk_r, px + mk_r, py + mk_r) for px, py in (ax.transData.transform(m) for m in markers)]''', ''' obst = [Bbox.f ...
+12:35:16   -> rc=0 jazz_ff0_vs_silverbolt_ff0_nodyn_v5.png annotations: ['-1.2 s', '+1.5 s', '+0.8 s'] layout: ['ann0 overlaps ann1'] jazz_ff0_vs_silverbolt_ff0_nodyn_v6.png annotations: ['+3.4 s', '+2.7 s', '-3.0 s'] layout: ['ann2 covers start/goal', 'ann2 covers start/goal'] jazz_ff0_vs_silverbolt_ff0_nodyn_v7 ...
+12:35:25 RUN Read: /home/zaro/ops_dynamicgap/ops/silverbolt/t031/plot_heatmaps_t031.py
+12:35:25   -> 174 WALL_PAD = 0.9 # m: keep annotation boxes off the map-border wall drawn inside the axes 175 176 def fit_inside(fig, ax, arts, markers, margin=3, mk_r=9): 177 """T031: move each annotation box (its text position, data coords) inside ax and clear of the border wall, then 178 resolve overlaps with  ...
+12:35:42 RUN Bash: python3 - <<'EOF' p = "plot_heatmaps_t031.py"; s = open(p).read() i0 = s.index("def fit_inside("); i1 = s.index("def layout_problems") s = s[:i0] + '''def fit_inside(fig, ax, arts, markers, margin=3, mk_r=9, tg_r=4): """T031: place each annotation box (its text position, data coords) inside ax, off the border wall, and clear of the start/goal markers, every target spot and the boxes placed before it. Candidates are the planned position shifted on a 4 px grid, tried nearest first; the first free one is taken (the planned position if it is already free).""" if not arts: return from matplotlib.tr ...
+12:35:48   -> Exit code 137
