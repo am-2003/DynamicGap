@@ -1,0 +1,6 @@
+run,stage,episode,session_episode,contact,t,t_end,length_s,sim_time,ped_id,other_peds,min_m,robot_speed_at_start,robot_speed_at_min,ped_speed_at_min
+silverbolt_bestcase_nodyn,il_crowd_v1_050p_mixed_0_lite_fg3,1,1,1,64.05,64.17,0.12,133.25,agent45,,0.543,0.1,0.21,0.17
+silverbolt_bestcase_nodyn,il_crowd_v1_050p_mixed_0_lite_fg3,3,3,1,55.42,55.75,0.33,278.105,agent11,,0.507,0.65,0.57,0.17
+silverbolt_bestcase_nodyn,il_eval_v11_50ped_bottom_left_fg3,3,8,1,25.57,26.02,0.45,497.765,agent23,,0.454,0.75,0.21,0.22
+silverbolt_bestcase_nodyn,il_eval_v11_50ped_bottom_left_fg3,3,8,2,26.61,26.89,0.28,498.805,agent23,,0.503,0.66,0.25,0.22
+silverbolt_bestcase_nodyn,il_eval_v11_50ped_bottom_left_fg3,3,8,3,27.73,27.95,0.23,499.92,agent23,,0.531,0.72,0.6,0.22

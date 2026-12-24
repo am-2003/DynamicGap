@@ -1,0 +1,42 @@
+# best_case_v5_s7to10_nodyn_rec (T032 silverbolt): DynamicGap, global costmap static map only (41b5849), stages 7-10 of best_case_MGS_scenarios_1221_v5.yaml in file order, 5 episodes each, timeouts as in the file, screen recorded with score labels.
+stages:
+- name: il_crowd_v1_050p_mixed_0_lite_fg3
+  episodes: 5
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 110.0
+  config:
+    SCENARIO:
+      file: il_crowd_v1_050p_mixed_0_lite_fg3.json
+- name: il_eval_v11_50ped_bottom_left_fg3
+  episodes: 5
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 110.0
+  config:
+    SCENARIO:
+      file: 0_50ped_middle_start_v11_fg3.json
+- name: il_eval_sg11_50ped_fg3
+  episodes: 5
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 110.0
+  config:
+    SCENARIO:
+      file: smartgap_scenario11_fg3.json
+- name: il_eval_v3_50ped_bottom_left_fg3
+  episodes: 5
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 110.0
+  config:
+    SCENARIO:
+      file: 0_50ped_middle_start_v3_fg3.json

@@ -1,0 +1,4 @@
+clip,stage,episode,result,contacts,first_contact_t,contact_len_s,min_m,video_from_s,length_s,rtf,rtf_estimated,bytes
+t032_silverbolt_bestcase_nodyn_il_crowd_v1_050p_mixed_0_lite_fg3_ep01_contact_t64.0.mp4,il_crowd_v1_050p_mixed_0_lite_fg3,1,GOAL,1,64.05,0.12,0.543,141.36,12.0,0.891,0,1420786
+t032_silverbolt_bestcase_nodyn_il_crowd_v1_050p_mixed_0_lite_fg3_ep03_contact_t55.4.mp4,il_crowd_v1_050p_mixed_0_lite_fg3,3,GOAL,1,55.42,0.33,0.507,305.11,12.0,0.89,0,1710057
+t032_silverbolt_bestcase_nodyn_il_eval_v11_50ped_bottom_left_fg3_ep03_contact_t25.6.mp4,il_eval_v11_50ped_bottom_left_fg3,3,GOAL,3,25.57,0.45,0.454,633.48,12.0,0.573,0,1114736
