@@ -1,0 +1,17 @@
+I scheduled the restart, but it won't happen right away. The new loop, and with it `~/ops_live_silverbolt.log`, starts only after T029 and T030 have run on the old loop.
+
+**Why I didn't use the suggested fixed `sleep 240`:**
+- **The old loop is out of date.** It is PID 52320, started on 2026-12-13 at 15:39 by `setup_pc.sh` using nohup (there's no tmux). That was 73 minutes before the commit that added the live log (`bc6eb87`). `~/ops_live_silverbolt.log` doesn't exist yet.
+- **More tasks are queued.** `ops/silverbolt/tasks/` still has T029 (heatmaps) and T030 (shadow agreement) without reports. The old loop will start T029 as soon as it has pushed my report. Killing the loop after 240 seconds would leave T029's `claude` running on its own, and the new loop would then start a second copy of T029.
+
+**What I set up instead:** a detached watcher, `ops/silverbolt/t028/restart_when_idle.sh 52320` (PID 617223, in its own session, so it outlives this task).
+- It waits until the old loop is idle between cycles: nothing running except its 10-minute wait, and no `claude -p` running anywhere.
+- It then stops the old loop and starts the new one the same way `setup_pc.sh` did, appending to `~/ops_poll_silverbolt.log`.
+- It won't start a second loop if one is still running, and it gives up after 12 hours without changing anything.
+- It logs to `~/ops_restart_t028.log`.
+
+After this restart, the loop also restarts itself whenever a pull brings a new `poll.sh`, so this shouldn't be needed again. Only this task's `claude -p` was running, and nothing was running in the sim container.
+
+**Decision for you:** T029 and T030 won't show in the live log. If you want them to, the queue has to be interrupted, which I didn't do. To check the restart later: `cat ~/ops_restart_t028.log`, then `pgrep -af ops/poll.sh` should show a new PID.
+
+The report is in `ops/silverbolt/done/T028_restart_poll_with_live_log.md`.
