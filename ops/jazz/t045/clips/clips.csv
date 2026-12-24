@@ -1,0 +1,11 @@
+clip,stage,episode,result,contacts,first_contact_t,contact_len_s,min_m,video_from_s,length_s,rtf,rtf_estimated,bytes
+t045_jazz_col_singlecross_bc5_1_ep02_contact_t13.9.mp4,col_singlecross_bc5_1,2,TIMEOUT,1,13.87,0.31,0.514,42.98,8.76,0.94,0,872788
+t045_jazz_col_crowdcross_v11_2_ep00_contact_t10.6.mp4,col_crowdcross_v11_2,0,GOAL,1,10.59,1.14,0.489,123.83,12.0,0.6,0,1395294
+t045_jazz_col_singlecross_v6_2_ep02_contact_t5.5.mp4,col_singlecross_v6_2,2,GOAL,1,5.49,0.34,0.507,349.25,12.0,0.589,0,1082113
+t045_jazz_col_headon_v6_1_ep00_contact_t5.8.mp4,col_headon_v6_1,0,GOAL,1,5.82,0.4,0.469,367.56,9.25,0.607,0,775358
+t045_jazz_col_headon_v6_1_ep01_contact_t5.8.mp4,col_headon_v6_1,1,GOAL,1,5.81,0.33,0.486,380.74,10.08,0.612,0,836185
+t045_jazz_col_headon_v6_1_ep02_contact_t5.8.mp4,col_headon_v6_1,2,GOAL,1,5.78,0.37,0.484,394.77,10.12,0.61,0,829955
+t045_jazz_col_samedir_v11_1_ep01_contact_t6.6.mp4,col_samedir_v11_1,1,GOAL,1,6.61,0.56,0.441,590.07,11.34,0.597,0,1195347
+t045_jazz_col_samedir_v11_1_ep02_contact_t6.8.mp4,col_samedir_v11_1,2,GOAL,1,6.78,0.33,0.506,607.33,10.27,0.588,0,1126118
+t045_jazz_col_stopped_v11_1_ep00_contact_t10.4.mp4,col_stopped_v11_1,0,TIMEOUT,1,10.44,0.31,0.516,689.09,12.0,0.581,0,1361898
+t045_jazz_col_stopped_v11_1_ep02_contact_t10.8.mp4,col_stopped_v11_1,2,TIMEOUT,1,10.75,0.41,0.483,744.73,12.0,0.593,0,1341495

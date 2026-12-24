@@ -1,0 +1,6 @@
+cid,silverbolt_min_ped_m_at_t,proxy_ped_to_robot_m,robot_x,robot_y,dist_from_start,dist_to_goal,robot_speed,robot_heading_deg,robot_speed_min3s,robot_speed_mean3s,robot_turn3s_deg,ped_speed,ped_heading_deg,rel_heading_window_deg,ped_bearing_1p5s_deg,contact_side,peds_1p5m,peds_3m,boxed_in_3s,crowd_3s
+silverbolt_ff0_nodyn_v11_ep00_c1,0.55,0.47,7.7,12.07,7.12,4.37,0.71,-114,0.34,0.69,-10,0.31,165,-87,26,left,4,9,1,1
+silverbolt_ff0_nodyn_v11_ep02_c1,0.57,0.47,13.71,12.34,1.45,7.59,0.73,-110,0.06,0.51,23,0.31,155,-89,61,left,4,11,1,1
+silverbolt_ff0_nodyn_v3_ep03_c1,0.56,2.25,4.82,7.61,11.03,3.29,0.74,-153,0.22,0.6,26,0.39,101,-140,24,front,0,1,0,0
+silverbolt_ff0_nodyn_v4_ep03_c1,0.55,0.66,17.67,13.28,5.47,9.23,0.17,110,0.15,0.55,155,0.35,99,153,-28,rear,4,8,1,1
+silverbolt_ff0_nodyn_v6_ep00_c1,0.56,0.18,15.75,11.39,2.22,13.45,0.13,74,0.12,0.48,-126,0.33,-7,-69,97,rear,3,8,1,1
