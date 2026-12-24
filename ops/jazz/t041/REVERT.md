@@ -6,8 +6,12 @@ All T041 changes are local to the container. Nothing was pushed. Nothing is dele
 docker exec -it il_aditya bash -i
 
 # 1. global costmap file (simulation-setup, branch imitation_learning @ fc62229; the file is tracked, and HEAD's version is empty)
+#    Current file (T042, 2026-12-24): silverbolt T025 attempt-2 file = ac375646's two lines + 41b5849's
+#    obstacle_layer {enabled: false} and semantic_layer {observation_sources: ""}, md5 1a4b11d6ecec184e78352b699212bb76.
+#    Backups beside it: .bak_nodyn (original, empty, d41d8cd9...), .t041_two_lines_only (T041 two lines, ffd4f7e3...).
 cd /root/arena_ws/src/arena/simulation-setup/entities/robots/rto/configs/costmaps
-mkdir -p _discarded && mv global_costmap_params.yaml _discarded/global_costmap_params.yaml.t041
+mkdir -p _discarded && mv global_costmap_params.yaml _discarded/global_costmap_params.yaml.t042_41b5849
+mv global_costmap_params.yaml.t041_two_lines_only _discarded/
 mv global_costmap_params.yaml.bak_nodyn global_costmap_params.yaml   # the original empty file (md5 d41d8cd9...)
 git -C /root/arena_ws/src/arena/simulation-setup status --short entities/   # should show only ?? _discarded/
 
