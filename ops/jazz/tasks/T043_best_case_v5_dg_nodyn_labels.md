@@ -1,4 +1,4 @@
-# T043 (jazz): DynamicGap on best_case_MGS_scenarios_1221_v5 stages 6-10, no dynamic agents in the global planner, recorded with softmax labels
+# T043 (jazz): DynamicGap on best_case_MGS_scenarios_1221_v5 all 10 stages, no dynamic agents in the global planner, recorded with softmax labels
 
 Aditya: also run DynamicGap on his own 10-stage suite `best_case_MGS_scenarios_1221_v5.yaml`, with **exactly the same
 setup as the Ewan no-dyn runs** (jazz T041/T042, silverbolt T025), split between jazz and silverbolt. Settings must be
@@ -16,7 +16,7 @@ Setup that must hold (report each value; stop and report any mismatch you can't 
 Also run `ops/parity_check.sh` and save it as `ops/jazz/t043/parity.txt`.
 
 Suite: the 10 stages of `best_case_MGS_scenarios_1221_v5.yaml` in file order, 5 episodes each, timeouts as in the file.
-This PC runs stages 6-10 (silverbolt T026 runs 1-5) (new suite file `best_case_v5_s6to10_nodyn_rec.yaml`, refuse to overwrite). If the suite or any of its scenario jsons is missing here,
+This PC runs ALL 10 stages (Aditya swapped: jazz = his suite, silverbolt = Ewan v2..v6) (new suite file `best_case_v5_all_nodyn_rec.yaml`, refuse to overwrite). If the suite or any of its scenario jsons is missing here,
 download them from `gtonedrive:best_case_MGS_scenarios_1221_v5/` (suite + `scenarios/`; `rclone --config ~/aditya_rclone.conf copy`,
 snap rclone on silverbolt), install without overwriting, and report md5s of the 10 scenario jsons (the two PCs' lists
 must match; jazz's container has the originals).
@@ -26,4 +26,9 @@ the T041 overlay + "global planner: static map only", full labelled video, clips
 `gtonedrive:best_case_MGS_scenarios_1221_v5/dg_nodyn_labels/jazz/`. Report a per-stage table (episodes, goals, contact
 episodes, contacts, mean time) and the clip list. Changes stay in place (REVERT docs exist from T041/T025).
 
-Runs after T042 (same setup). Before starting, `git pull` and diff your settings report against silverbolt T026's (`ops/silverbolt/t026/parity.txt` and its report, if done): list every difference; fix any that is not host/date.
+**Start now.** T042 (Ewan v2..v6) was moved to hold and is going to silverbolt (its T027); Aditya stopped jazz's partial
+T042 run by hand. First: check nothing is left running (sim, record_view, labels_keeper, watchdog); move any partial
+`/root/il_data/ewan_nodyn_rec*` T042 data to `/root/il_data/_discarded/t042_stopped_swap/` (move, not delete). Jazz has only
+the two ac375646 lines in the costmap file so far: apply 41b5849 exactly as described in `ops/jazz/hold/T042_nodyn_41b5849_and_run.md`
+step 1 (silverbolt T025's file, md5 1a4b11d6…) before running. After the run, diff your settings report against silverbolt
+T027's (`ops/silverbolt/t027/parity.txt`) and list every difference that is not host/date.
