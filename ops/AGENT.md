@@ -30,6 +30,13 @@ decision the task does not settle), stop and report `needs-human` with exactly w
 - RViz needs the desktop display: `ls /tmp/.X11-unix`, `export DISPLAY=:N`. Long runs: `setsid nohup ... &` with a log file.
 - OneDrive: not set up here unless a task says otherwise; leave results in `~/il_data/` and copy small summaries into `ops/sunstreaker/`.
 
+## mirage (shared lab account `zzz`, docker)
+- Shared account: other people use `zzz` and its containers. **Never touch the `il` or `arena-arena_ws-arena-1` containers**
+  (no exec that changes anything, no stop/restart/rm). Aditya's own container will be `il_aditya` (created only when a task says so).
+- Work only in `~/ops_dynamicgap`, `~/aditya_il_share` (host share) and inside `il_aditya`.
+- Before starting any sim, also check nobody else's sim is running in `il` (`docker exec il pgrep -af "roslaunch|gzserver"`); if one is, report and don't start.
+- rclone is the user-local `~/bin/rclone` with `--config ~/aditya_rclone.conf`.
+
 ## Hard rules
 1. **Never delete.** No `rm`, `rmdir`, `docker rm/rmi/system prune`, `git clean`, `git reset --hard`,
    no overwriting results. To retire something, `mv` it into a `_discarded/` folder beside it.
