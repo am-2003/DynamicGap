@@ -1,0 +1,52 @@
+# ewan_daniel_v2v6_nodyn_rec (T041): DynamicGap, global costmap static map only (no dynamic agents), v2..v6 stages of ewan_replicate_1222.yaml, 5 episodes each, screen recorded.
+stages:
+- name: ewan_50ped_daniel_v2
+  episodes: 5
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 180.0
+  config:
+    SCENARIO:
+      file: 0_50ped_middle_start_v2.json
+- name: ewan_50ped_daniel_v3
+  episodes: 5
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 180.0
+  config:
+    SCENARIO:
+      file: 0_50ped_middle_start_v3.json
+- name: ewan_50ped_daniel_v4
+  episodes: 5
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 180.0
+  config:
+    SCENARIO:
+      file: 0_50ped_middle_start_v4.json
+- name: ewan_50ped_daniel_v5
+  episodes: 5
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 180.0
+  config:
+    SCENARIO:
+      file: 0_50ped_middle_start_v5.json
+- name: ewan_50ped_daniel_v6
+  episodes: 5
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 180.0
+  config:
+    SCENARIO:
+      file: 0_50ped_middle_start_v6.json
