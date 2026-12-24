@@ -1,0 +1,35 @@
+T030 is done. The low softmax on DynamicGap's pick that showed up in the contact clips is real, but it isn't specific to contacts. The model disagrees with DynamicGap about half the time everywhere, and just as often in other moments with pedestrians nearby.
+
+**Data:** the shadow `/rto/manual_gap_sample` messages were recorded in both session bags: T025 has 7,203 and T027 has 8,526. That gives 15,326 decisions across the 50 episodes. Overall the model's top gap matched DynamicGap's pick on 47.4% of decisions, and the median softmax on DynamicGap's pick was 0.32. It scores about 6.5 candidates per decision, so a random guess would get about 15%.
+
+**Pooled comparison (all decisions):**
+
+| group | windows | decisions | agree rate | median p(DG pick) | p(DG pick) ≤ 20% | clip pattern* |
+|---|---|---|---|---|---|---|
+| 3 s before a contact | 5 | 149 | 0.523 | 0.438 | 36.9% | 16.8% |
+| other 3 s windows with a pedestrian within 1.5 m | 408 | 11,610 | 0.479 | 0.328 | 42.5% | 17.3% |
+
+\*Clip pattern: DynamicGap's pick has ≤ 20% and the model puts ≥ 75% on another gap.
+
+- **Tests:** none comes close to significance. On individual decisions, Fisher gives p = 0.28 for agreement and Mann-Whitney p = 0.28 for p(DG pick). With one value per window, the Mann-Whitney p-values are 0.78 and 0.93. The window-level numbers are the honest ones, because the ~30 decisions inside one 3 s window are strongly correlated. Restricting to decisions with at least 2 or 3 candidates changes nothing.
+- **Per contact:** the pattern is clear before 2 of the 5 contacts:
+  - v4 ep3: median p(DG pick) 0.02.
+  - v6 ep0: median 0.20.
+  - v11 ep2: partly there, median 0.34.
+  - v3 ep3 and v11 ep0: the model mostly agreed with DynamicGap (medians 0.83 and 0.74).
+- **When the two disagree:** in 14.5% of all disagreements, the model's top choice is a trajectory DynamicGap gives infinite cost, meaning a pose too close to an obstacle. Before individual contacts this ranges from 0% to 54%.
+
+So the clips don't show the model seeing contacts coming that DynamicGap missed. With only 5 contacts the tests are weak, but the point estimates actually lean slightly towards more agreement before contacts.
+
+**Not committed:** step 4 asked for a commit, but the lab rules say `poll.sh` commits and pushes, so I left the report and the `t030/` folder for it. One file there, `decisions.csv`, is 1.9 MB. Nothing needs a person.
+
+Everything is in `ops/silverbolt/t030/`:
+- `agreement_t030.py`
+- `agreement.csv`
+- `pooled.csv`
+- `per_contact.csv`
+- `decisions.csv`
+- `log_run.txt`
+- `skipped.txt`
+
+Report: `ops/silverbolt/done/T030_shadow_agreement.md`
