@@ -1,0 +1,112 @@
+[
+ {
+  "name": "amended_1224_1_startcrowd_v6",
+  "src": "0_50ped_middle_start_v6.json",
+  "peds": 50,
+  "route_m": 16.0,
+  "goal_min_m": 3.05,
+  "start_min_m": 1.05,
+  "peds_within3m_of_route": 22,
+  "pushed": 6,
+  "comment": "T046 amended_1224_1_startcrowd_v6: v6-like, contacts near the start (T5 robot braking in the start crowd, T4 ped from the left at 2.6 m). Kept unjittered: agent1, agent25, agent42, agent43. Situation peds: jazz_ff0_v6_ep01_c1 T5: d 4.0 m, rel heading -124, 2 ped(s) arriving 6.1s, 9.0s; jazz_ff0_rec_v6_ep09_c1 T4: d 2.6 m, rel heading -159, 2 ped(s) arriving 6.6s, 9.7s; jazz_ff0_v6_ep02_c1 T4: d 1.6 m, rel heading +148, 1 ped(s) arriving 14.9s. Source 0_50ped_middle_start_v6.json, seed 1. Goal fg3: no ped spawn/waypoint within 3 m (pushed 6 points). Route 16.0 m."
+ },
+ {
+  "name": "amended_1224_2_midcross_v6",
+  "src": "0_50ped_middle_start_v6.json",
+  "peds": 50,
+  "route_m": 15.1,
+  "goal_min_m": 3.05,
+  "start_min_m": 1.05,
+  "peds_within3m_of_route": 16,
+  "pushed": 4,
+  "comment": "T046 amended_1224_2_midcross_v6: v6-like, middle crossing (T1 crowd stream from the left at 9 m, T2 single ped from the right at 8 m). Kept unjittered: agent0, agent16. Situation peds: jazz_ff0_rec_v6_ep09_c2 T1: d 9.0 m, rel heading -120, 4 ped(s) arriving 17.3s, 18.3s, 19.2s, 19.9s; jazz_ff0_rec_v6_ep02_c1 T2: d 8.2 m, rel heading +132, 2 ped(s) arriving 15.2s, 18.7s. Source 0_50ped_middle_start_v6.json, seed 2. Goal fg3: no ped spawn/waypoint within 3 m (pushed 4 points). Route 15.1 m."
+ },
+ {
+  "name": "amended_1224_3_latecross_v6",
+  "src": "0_50ped_middle_start_v6.json",
+  "peds": 50,
+  "route_m": 15.9,
+  "goal_min_m": 3.05,
+  "start_min_m": 1.32,
+  "peds_within3m_of_route": 19,
+  "pushed": 3,
+  "comment": "T046 amended_1224_3_latecross_v6: v6-like, late single crossings near the old goal (T4/T2 peds from the left at 13 m, T2 from the right). Kept unjittered: agent34, agent5. Situation peds: jazz_ff0_rec_v6_ep00_c1 T4: d 12.9 m, rel heading -101, 2 ped(s) arriving 23.4s(spawn capped: arrives at 16.7s), 29.3s(spawn capped: arrives at 16.0s); jazz_ff0_rec_v6_ep05_c1 T2: d 13.2 m, rel heading -49, 1 ped(s) arriving 28.5s; jazz_ff0_v6_ep03_c1 T2: d 13.1 m, rel heading +60, 1 ped(s) arriving 25.9s. Source 0_50ped_middle_start_v6.json, seed 3. Goal fg3: no ped spawn/waypoint within 3 m (pushed 3 points). Route 15.9 m."
+ },
+ {
+  "name": "amended_1224_4_turncross_v6",
+  "src": "0_50ped_middle_start_v6.json",
+  "peds": 50,
+  "route_m": 15.6,
+  "goal_min_m": 3.05,
+  "start_min_m": 1.01,
+  "peds_within3m_of_route": 15,
+  "pushed": 7,
+  "comment": "T046 amended_1224_4_turncross_v6: v6-like, contacts where the source robot turned south at 7-8 m (T4/T2 from the right) plus a late T2 from the left. Kept unjittered: agent0, agent5, agent6. Situation peds: jazz_ff0_v6_ep00_c1 T4: d 7.6 m, rel heading +147, 2 ped(s) arriving 14.6s, 21.6s; jazz_ff0_v6_ep04_c1 T2: d 7.4 m, rel heading +141, 1 ped(s) arriving 18.4s; jazz_ff0_rec_v6_ep01_c1 T2: d 12.7 m, rel heading -107, 1 ped(s) arriving 26.1s(spawn capped: arrives at 14.4s). Source 0_50ped_middle_start_v6.json, seed 4. Goal fg3: no ped spawn/waypoint within 3 m (pushed 7 points). Route 15.6 m."
+ },
+ {
+  "name": "amended_1224_5_nwstream_v11",
+  "src": "0_50ped_middle_start_v11.json",
+  "peds": 50,
+  "route_m": 12.2,
+  "goal_min_m": 3.09,
+  "start_min_m": 1.05,
+  "peds_within3m_of_route": 15,
+  "pushed": 1,
+  "comment": "T046 amended_1224_5_nwstream_v11: v11-like, the north-west crossing stream (T1: westbound peds cross from the left at 7.6-8.2 m, agent26 family). Kept unjittered: agent11, agent15, agent17, agent26, agent42. Situation peds: jazz_ff0_rec_v11_ep08_c1 T1: d 7.6 m, rel heading -90, 4 ped(s) arriving 15.1s, 18.0s, 21.8s, 24.7s; jazz_ff0_rec_v11_ep03_c1 T1: d 8.2 m, rel heading -104, 2 ped(s) arriving 15.2s, 26.6s(spawn capped: arrives at 24.1s). Source 0_50ped_middle_start_v11.json, seed 5. Goal fg3: no ped spawn/waypoint within 3 m (pushed 1 points). Route 12.2 m."
+ },
+ {
+  "name": "amended_1224_6_cornerstop_v11",
+  "src": "0_50ped_middle_start_v11.json",
+  "peds": 50,
+  "route_m": 13.0,
+  "goal_min_m": 3.08,
+  "start_min_m": 1.05,
+  "peds_within3m_of_route": 16,
+  "pushed": 1,
+  "comment": "T046 amended_1224_6_cornerstop_v11: v11-like, robot braking at the corner and the stream walking into it (T5 at 5.8 m, T1 at 7.1 m). Kept unjittered: agent26, agent42. Situation peds: jazz_ff0_rec_v11_ep04_c1 T5: d 5.8 m, rel heading -103, 3 ped(s) arriving 12.0s, 14.9s, 18.7s; silverbolt_ff0_nodyn_v11_ep00_c1 T1: d 7.1 m, rel heading -81, 2 ped(s) arriving 13.4s, 23.9s. Source 0_50ped_middle_start_v11.json, seed 6. Goal fg3: no ped spawn/waypoint within 3 m (pushed 1 points). Route 13.0 m."
+ },
+ {
+  "name": "amended_1224_7_swcross_v11",
+  "src": "0_50ped_middle_start_v11.json",
+  "peds": 50,
+  "route_m": 13.7,
+  "goal_min_m": 3.05,
+  "start_min_m": 1.13,
+  "peds_within3m_of_route": 18,
+  "pushed": 3,
+  "comment": "T046 amended_1224_7_swcross_v11: v11-like, ped stream crossing from the right/front at 6.3 m (T1 agent17) plus the early start-crowd contact at 1.5 m. Kept unjittered: agent17, agent26, agent42. Situation peds: jazz_ff0_rec_v11_ep02_c1 T1: d 6.3 m, rel heading +132, 3 ped(s) arriving 12.4s, 14.6s, 17.4s; silverbolt_ff0_nodyn_v11_ep02_c1 T1: d 1.6 m, rel heading -95, 2 ped(s) arriving 4.4s, 5.4s. Source 0_50ped_middle_start_v11.json, seed 7. Goal fg3: no ped spawn/waypoint within 3 m (pushed 3 points). Route 13.7 m."
+ },
+ {
+  "name": "amended_1224_8_crossstream_v4bc7",
+  "src": "v4bc7",
+  "peds": 50,
+  "route_m": 12.2,
+  "goal_min_m": 3.05,
+  "start_min_m": 1.8,
+  "peds_within3m_of_route": 28,
+  "pushed": 14,
+  "comment": "T046 amended_1224_8_crossstream_v4bc7: Crossing-stream type (T1, as in v4 ep00 and best_case stage 7 ep03), grown from T045 draft col_crowdcross_v11_2 (reproduced T1 1/3, min 0.49 m); fill: cross layout. Kept from the draft: 25 peds (within 6 m of the start or 2 m of the draft route); filled: 25 (cross 8 + route_scatter 17). Draft: col_crowdcross_v11_2.json. Source v4bc7, seed 8. Goal fg3: no ped spawn/waypoint within 3 m (pushed 14 points). Route 12.2 m."
+ },
+ {
+  "name": "amended_1224_9_pinned_v4bc7",
+  "src": "v4bc7",
+  "peds": 50,
+  "route_m": 12.2,
+  "goal_min_m": 3.0,
+  "start_min_m": 1.27,
+  "peds_within3m_of_route": 27,
+  "pushed": 14,
+  "comment": "T046 amended_1224_9_pinned_v4bc7: Pinned-in-a-cluster type (T5 robot stopped in a crowd, as in v4 ep03 and best_case stage 7 ep01), grown from T045 draft col_stopped_v11_1 (reproduced 2/3, min 0.48 m); fill: milling clusters on the route. Kept from the draft: 24 peds (within 6 m of the start or 2 m of the draft route); filled: 26 (cluster 6 + route_scatter 20). Draft: col_stopped_v11_1.json. Source v4bc7, seed 9. Goal fg3: no ped spawn/waypoint within 3 m (pushed 14 points). Route 12.2 m."
+ },
+ {
+  "name": "amended_1224_10_boxedin_bc4v3bc8",
+  "src": "bc4v3bc8",
+  "peds": 50,
+  "route_m": 12.1,
+  "goal_min_m": 3.0,
+  "start_min_m": 1.19,
+  "peds_within3m_of_route": 31,
+  "pushed": 23,
+  "comment": "T046 amended_1224_10_boxedin_bc4v3bc8: Dithering/boxed-in type (robot slowed to 0.14-0.27 m/s among route_scatter peds, as in best_case stage 4 ep03 and the bc5 reproduction; v3/stage 8 head-on peds come from the route_scatter fill), grown from T045 draft col_singlecross_bc5_1 (reproduced 1/3, min 0.51 m); fill: edge-milling groups. Kept from the draft: 20 peds (within 6 m of the start or 2 m of the draft route); filled: 30 (edgemill 9 + route_scatter 21). Draft: col_singlecross_bc5_1.json. Source bc4v3bc8, seed 10. Goal fg3: no ped spawn/waypoint within 3 m (pushed 23 points). Route 12.1 m."
+ }
+]

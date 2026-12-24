@@ -1,0 +1,117 @@
+# amended_v6v11_1224 (T046 jazz, 2026-12-24): amended 10-stage suite, v6/v11-like collision stages + 3 stages grown from T045 drafts.
+# Conditions as the best_case suites: gru_learn open map, 50 peds, waypoint_mode as the source generator, VMAX 0.25,
+# goal fg3 (no ped spawn/waypoint within 3 m of the goal, goal moved along the robot's route), route 12-16 m,
+# peds scattered (v6/v11: seeded 1 m jitter, recorded-contact peds kept; drafts: route_scatter fill), robot >= 1 m from peds.
+# Generator: ops/jazz/t046/make_amended_t046.py (each json's _comment gives the details). 5 episodes, 120 s timeout.
+# Stages:
+#  1. amended_1224_1_startcrowd_v6 (50 peds, 16.0 m, source 0_50ped_middle_start_v6.json): v6-like, contacts near the start (T5 robot braking in the start crowd, T4 ped from the left at 2.6 m).
+#  2. amended_1224_2_midcross_v6 (50 peds, 15.1 m, source 0_50ped_middle_start_v6.json): v6-like, middle crossing (T1 crowd stream from the left at 9 m, T2 single ped from the right at 8 m).
+#  3. amended_1224_3_latecross_v6 (50 peds, 15.9 m, source 0_50ped_middle_start_v6.json): v6-like, late single crossings near the old goal (T4/T2 peds from the left at 13 m, T2 from the right).
+#  4. amended_1224_4_turncross_v6 (50 peds, 15.6 m, source 0_50ped_middle_start_v6.json): v6-like, contacts where the source robot turned south at 7-8 m (T4/T2 from the right) plus a late T2 from the left.
+#  5. amended_1224_5_nwstream_v11 (50 peds, 12.2 m, source 0_50ped_middle_start_v11.json): v11-like, the north-west crossing stream (T1: westbound peds cross from the left at 7.6-8.2 m, agent26 family).
+#  6. amended_1224_6_cornerstop_v11 (50 peds, 13.0 m, source 0_50ped_middle_start_v11.json): v11-like, robot braking at the corner and the stream walking into it (T5 at 5.8 m, T1 at 7.1 m).
+#  7. amended_1224_7_swcross_v11 (50 peds, 13.7 m, source 0_50ped_middle_start_v11.json): v11-like, ped stream crossing from the right/front at 6.3 m (T1 agent17) plus the early start-crowd contact at 1.5 m.
+#  8. amended_1224_8_crossstream_v4bc7 (50 peds, 12.2 m, source v4bc7): Crossing-stream type (T1, as in v4 ep00 and best_case stage 7 ep03), grown from T045 draft col_crowdcross_v11_2 (reproduced T1 1/3, min 0.49 m); fill: cross layout.
+#  9. amended_1224_9_pinned_v4bc7 (50 peds, 12.2 m, source v4bc7): Pinned-in-a-cluster type (T5 robot stopped in a crowd, as in v4 ep03 and best_case stage 7 ep01), grown from T045 draft col_stopped_v11_1 (reproduced 2/3, min 0.48 m); fill: milling clusters on the route.
+#  10. amended_1224_10_boxedin_bc4v3bc8 (50 peds, 12.1 m, source bc4v3bc8): Dithering/boxed-in type (robot slowed to 0.14-0.27 m/s among route_scatter peds, as in best_case stage 4 ep03 and the bc5 reproduction; v3/stage 8 head-on peds come from the route_scatter fill), grown from T045 draft col_singlecross_bc5_1 (reproduced 1/3, min 0.51 m); fill: edge-milling groups.
+stages:
+- name: amended_1224_1_startcrowd_v6
+  episodes: 5
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: amended_1224_1_startcrowd_v6.json
+- name: amended_1224_2_midcross_v6
+  episodes: 5
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: amended_1224_2_midcross_v6.json
+- name: amended_1224_3_latecross_v6
+  episodes: 5
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: amended_1224_3_latecross_v6.json
+- name: amended_1224_4_turncross_v6
+  episodes: 5
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: amended_1224_4_turncross_v6.json
+- name: amended_1224_5_nwstream_v11
+  episodes: 5
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: amended_1224_5_nwstream_v11.json
+- name: amended_1224_6_cornerstop_v11
+  episodes: 5
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: amended_1224_6_cornerstop_v11.json
+- name: amended_1224_7_swcross_v11
+  episodes: 5
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: amended_1224_7_swcross_v11.json
+- name: amended_1224_8_crossstream_v4bc7
+  episodes: 5
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: amended_1224_8_crossstream_v4bc7.json
+- name: amended_1224_9_pinned_v4bc7
+  episodes: 5
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: amended_1224_9_pinned_v4bc7.json
+- name: amended_1224_10_boxedin_bc4v3bc8
+  episodes: 5
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: amended_1224_10_boxedin_bc4v3bc8.json
