@@ -1,0 +1,10 @@
+clip,stage,episode,result,contacts,first_contact_t,contact_len_s,min_m,video_from_s,length_s,rtf,rtf_estimated,bytes
+t037_silverbolt_merged_col_headon_v6_1_ep00_contact_t6.0.mp4,col_headon_v6_1,0,GOAL,1,6.04,0.43,0.463,43.32,12.0,0.583,0,998459
+t037_silverbolt_merged_col_headon_v6_1_ep01_contact_t5.7.mp4,col_headon_v6_1,1,GOAL,1,5.73,0.45,0.457,57.07,12.0,0.606,0,1026214
+t037_silverbolt_merged_col_headon_v6_1_ep02_contact_t5.8.mp4,col_headon_v6_1,2,GOAL,1,5.78,0.41,0.471,71.29,12.0,0.603,0,1020856
+t037_silverbolt_merged_col_samedir_v11_1_ep01_contact_t9.0.mp4,col_samedir_v11_1,1,TIMEOUT,2,8.97,0.43,0.501,103.8,12.0,0.594,0,1203514
+t037_silverbolt_merged_col_singlecross_v6_2_ep00_contact_t5.5.mp4,col_singlecross_v6_2,0,GOAL,1,5.48,2.25,0.447,312.06,12.0,0.582,0,960906
+t037_silverbolt_merged_dean_clusters_v7_nogroups_ep00_contact_t16.0.mp4,dean_clusters_v7_nogroups,0,TIMEOUT,23,16.03,5.04,0.468,404.96,13.64,0.759,0,1069214
+t037_silverbolt_merged_dean_clusters_v7_nogroups_ep01_contact_t9.8.mp4,dean_clusters_v7_nogroups,1,GOAL,1,9.77,12.95,0.223,556.75,15.0,0.771,0,1356818
+t037_silverbolt_merged_dean_clusters_v7_nogroups_ep02_contact_t9.5.mp4,dean_clusters_v7_nogroups,2,GOAL,6,9.54,12.93,0.459,591.85,15.0,0.755,0,1453568
+t037_silverbolt_merged_il_crowd_v5b_035p_route_scatter_0_ep02_contact_t15.7.mp4,il_crowd_v5b_035p_route_scatter_0,2,CUT_OFF,4,15.7,2.55,0.243,1423.58,12.0,0.93,1,900552

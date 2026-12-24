@@ -1,0 +1,11 @@
+run,stage,episode,session,session_episode,scenario,result,duration_s,goal_dist_m,contacts,contact_s,first_contact_s,speed_at_contact,min_ped_m,reset_sim_time,end_sim_time
+silverbolt_merged_canon,il_crowd_v5b_035p_route_scatter_0,0,dgap_26-12-24_17-30-55_il_crowd_v5b_035p_route_scatter_0,0,il_crowd_v5b_035p_route_scatter_0.json,GOAL,103.0,0.92,0,0,,,0.612,5.315,108.32
+silverbolt_merged_canon,il_crowd_v5b_035p_route_scatter_1,0,dgap_26-12-24_17-30-55_il_crowd_v5b_035p_route_scatter_0,1,il_crowd_v5b_035p_route_scatter_1.json,GOAL,69.5,0.63,0,0,,,0.581,108.325,177.825
+silverbolt_merged_canon,il_crowd_v5b_035p_route_scatter_1,1,dgap_26-12-24_17-30-55_il_crowd_v5b_035p_route_scatter_0,2,il_crowd_v5b_035p_route_scatter_1.json,GOAL,53.0,0.84,1,0.36,26.58,0.61,0.51,177.83,230.82
+silverbolt_merged_canon,il_crowd_v5b_035p_route_scatter_1,2,dgap_26-12-24_17-30-55_il_crowd_v5b_035p_route_scatter_0,3,il_crowd_v5b_035p_route_scatter_1.json,GOAL,32.0,0.88,0,0,,,0.677,230.83,262.82
+silverbolt_merged_canon,il_crowd_v1_050p_mixed_0_lite_fg3,0,dgap_26-12-24_17-30-55_il_crowd_v5b_035p_route_scatter_0,4,il_crowd_v1_050p_mixed_0_lite_fg3.json,GOAL,71.5,0.92,0,0,,,0.764,262.83,334.32
+silverbolt_merged_canon,il_crowd_v1_050p_mixed_0_lite_fg3,1,dgap_26-12-24_17-30-55_il_crowd_v5b_035p_route_scatter_0,5,il_crowd_v1_050p_mixed_0_lite_fg3.json,GOAL,37.5,0.97,0,0,,,0.777,334.325,371.82
+silverbolt_merged_canon,il_crowd_v1_050p_mixed_0_lite_fg3,2,dgap_26-12-24_17-30-55_il_crowd_v5b_035p_route_scatter_0,6,il_crowd_v1_050p_mixed_0_lite_fg3.json,GOAL,78.5,0.85,1,0.49,54.96,0.6,0.522,371.835,450.32
+silverbolt_merged_canon,il_eval_v11_50ped_bottom_left_fg3,0,dgap_26-12-24_17-30-55_il_crowd_v5b_035p_route_scatter_0,7,0_50ped_middle_start_v11_fg3.json,GOAL,25.0,0.84,0,0,,,0.698,450.325,475.32
+silverbolt_merged_canon,il_eval_v11_50ped_bottom_left_fg3,1,dgap_26-12-24_17-30-55_il_crowd_v5b_035p_route_scatter_0,8,0_50ped_middle_start_v11_fg3.json,GOAL,42.0,0.8,1,0.63,36.27,0.75,0.422,475.325,517.32
+silverbolt_merged_canon,il_eval_v11_50ped_bottom_left_fg3,2,dgap_26-12-24_17-30-55_il_crowd_v5b_035p_route_scatter_0,9,0_50ped_middle_start_v11_fg3.json,GOAL,44.0,0.94,0,0,,,0.557,517.325,561.32

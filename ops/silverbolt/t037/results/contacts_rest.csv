@@ -1,0 +1,4 @@
+run,stage,episode,session_episode,contact,t,t_end,length_s,sim_time,ped_id,other_peds,min_m,robot_speed_at_start,robot_speed_at_min,ped_speed_at_min
+silverbolt_merged_canon,il_crowd_v5b_035p_route_scatter_1,1,2,1,26.58,26.94,0.36,204.415,agent23,,0.51,0.61,0.57,0.17
+silverbolt_merged_canon,il_crowd_v1_050p_mixed_0_lite_fg3,2,6,1,54.96,55.45,0.49,426.795,agent40,,0.522,0.6,0.64,0.22
+silverbolt_merged_canon,il_eval_v11_50ped_bottom_left_fg3,1,8,1,36.27,36.91,0.63,511.595,agent23,,0.422,0.75,0.37,0.17

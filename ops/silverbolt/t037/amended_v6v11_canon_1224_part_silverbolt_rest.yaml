@@ -1,0 +1,51 @@
+# amended_v6v11_canon_1224_part_silverbolt_rest (T037 silverbolt): the remainder after move_base_flex crashed in episode 35 (2nd episode of
+# il_crowd_v5b_035p_route_scatter_0) of the first run: 1 more episode of route_scatter_0, then stages 13-15 unchanged (3 episodes each).
+# Header of the part file:
+# amended_v6v11_canon_1224_part_silverbolt (T037 silverbolt): groups 2-5 of the merged 25-stage suite amended_v6v11_canon_1224, 15 stages x 3 episodes,
+# DynamicGap, setup as T032/T035/T036 (static-map global planner 1a4b11d6, force factor 0, VMAX 0.25, projop off, shadow labels). Peds ascending within each group.
+# Sources:
+#  stages 1-6  (group 2): T045 jazz draft collision scenarios ops/jazz/t045/scenarios/, timeout 15 s as in ops/jazz/t045/t045_collision_drafts.yaml (bc5_1 35 peds, others 50)
+#  stage  7    (group 3): Dean's v7 without groups, silverbolt T034/T036 (md5 a0b0a712...), 41 peds, timeout 120 s
+#  stages 8-10 (group 4): silverbolt T035 summer canonical, gtonedrive:canonical_summer_video/scenarios/, 50 peds, timeout 30 s
+#  stages 11-15 (group 5): best_case_MGS_scenarios_1221_v5 stages with contacts (v5 stages 3,4,5,7,8), v5 timeouts; 35,35,35,35,50 peds
+stages:
+- name: il_crowd_v5b_035p_route_scatter_0
+  episodes: 1
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: il_crowd_v5b_035p_route_scatter_0.json
+- name: il_crowd_v5b_035p_route_scatter_1
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: il_crowd_v5b_035p_route_scatter_1.json
+- name: il_crowd_v1_050p_mixed_0_lite_fg3
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 110.0
+  config:
+    SCENARIO:
+      file: il_crowd_v1_050p_mixed_0_lite_fg3.json
+- name: il_eval_v11_50ped_bottom_left_fg3
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 110.0
+  config:
+    SCENARIO:
+      file: 0_50ped_middle_start_v11_fg3.json

@@ -1,0 +1,158 @@
+# amended_v6v11_canon_1224_part_silverbolt (T037 silverbolt): groups 2-5 of the merged 25-stage suite amended_v6v11_canon_1224, 15 stages x 3 episodes,
+# DynamicGap, setup as T032/T035/T036 (static-map global planner 1a4b11d6, force factor 0, VMAX 0.25, projop off, shadow labels). Peds ascending within each group.
+# Sources:
+#  stages 1-6  (group 2): T045 jazz draft collision scenarios ops/jazz/t045/scenarios/, timeout 15 s as in ops/jazz/t045/t045_collision_drafts.yaml (bc5_1 35 peds, others 50)
+#  stage  7    (group 3): Dean's v7 without groups, silverbolt T034/T036 (md5 a0b0a712...), 41 peds, timeout 120 s
+#  stages 8-10 (group 4): silverbolt T035 summer canonical, gtonedrive:canonical_summer_video/scenarios/, 50 peds, timeout 30 s
+#  stages 11-15 (group 5): best_case_MGS_scenarios_1221_v5 stages with contacts (v5 stages 3,4,5,7,8), v5 timeouts; 35,35,35,35,50 peds
+stages:
+- name: col_singlecross_bc5_1
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 15.0
+  config:
+    SCENARIO:
+      file: col_singlecross_bc5_1.json
+- name: col_headon_v6_1
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 15.0
+  config:
+    SCENARIO:
+      file: col_headon_v6_1.json
+- name: col_samedir_v11_1
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 15.0
+  config:
+    SCENARIO:
+      file: col_samedir_v11_1.json
+- name: col_stopped_v11_1
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 15.0
+  config:
+    SCENARIO:
+      file: col_stopped_v11_1.json
+- name: col_crowdcross_v11_2
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 15.0
+  config:
+    SCENARIO:
+      file: col_crowdcross_v11_2.json
+- name: col_singlecross_v6_2
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 15.0
+  config:
+    SCENARIO:
+      file: col_singlecross_v6_2.json
+- name: dean_clusters_v7_nogroups
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: dean_clusters_6x4_tight_sp0.65_v7_nogroups.json
+- name: canon_summer_2500_trapped
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 30.0
+  config:
+    SCENARIO:
+      file: canon_summer_2500_trapped.json
+- name: canon_summer_2658_dense
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 30.0
+  config:
+    SCENARIO:
+      file: canon_summer_2658_dense.json
+- name: canon_summer_3533_dead_end
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 30.0
+  config:
+    SCENARIO:
+      file: canon_summer_3533_dead_end.json
+- name: il_crowd_v5a_035p_mixed_edge_1
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: il_crowd_v5a_035p_mixed_edge_1.json
+- name: il_crowd_v5b_035p_route_scatter_0
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: il_crowd_v5b_035p_route_scatter_0.json
+- name: il_crowd_v5b_035p_route_scatter_1
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: il_crowd_v5b_035p_route_scatter_1.json
+- name: il_crowd_v1_050p_mixed_0_lite_fg3
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 110.0
+  config:
+    SCENARIO:
+      file: il_crowd_v1_050p_mixed_0_lite_fg3.json
+- name: il_eval_v11_50ped_bottom_left_fg3
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 110.0
+  config:
+    SCENARIO:
+      file: 0_50ped_middle_start_v11_fg3.json
