@@ -1,0 +1,11 @@
+v2: median first-within-1.5m t=0.70 s over 10/10 eps (jazz_ff0+nodyn); snapshot nodyn ep0 (its own first approach 0.70 s), sample t=0.70, 50 peds; pedocc max 0.473, frames 5950
+v3: median first-within-1.5m t=0.70 s over 10/10 eps (jazz_ff0+nodyn); snapshot nodyn ep1 (its own first approach 0.70 s), sample t=0.70, 50 peds; pedocc max 0.661, frames 5860
+v4: median first-within-1.5m t=0.70 s over 10/10 eps (jazz_ff0+nodyn); snapshot nodyn ep0 (its own first approach 0.70 s), sample t=0.70, 50 peds; pedocc max 0.675, frames 8210
+v5: median first-within-1.5m t=1.35 s over 10/10 eps (jazz_ff0+nodyn); snapshot nodyn ep3 (its own first approach 1.40 s), sample t=1.30, 50 peds; pedocc max 0.752, frames 5645
+v6: median first-within-1.5m t=0.70 s over 10/10 eps (jazz_ff0+nodyn); snapshot nodyn ep0 (its own first approach 0.70 s), sample t=0.70, 50 peds; pedocc max 0.722, frames 7220
+v7: median first-within-1.5m t=0.70 s over 10/10 eps (jazz_ff0+nodyn); snapshot nodyn ep0 (its own first approach 0.70 s), sample t=0.70, 50 peds; pedocc max 0.608, frames 8355
+v8: median first-within-1.5m t=0.70 s over 10/10 eps (jazz_ff0+nodyn); snapshot nodyn ep1 (its own first approach 0.70 s), sample t=0.70, 50 peds; pedocc max 0.861, frames 5430
+v9: median first-within-1.5m t=2.35 s over 10/10 eps (jazz_ff0+nodyn); snapshot nodyn ep4 (its own first approach 1.90 s), sample t=2.30, 50 peds; pedocc max 0.732, frames 8030
+v10: median first-within-1.5m t=0.70 s over 10/10 eps (jazz_ff0+nodyn); snapshot nodyn ep0 (its own first approach 0.70 s), sample t=0.70, 50 peds; pedocc max 0.854, frames 3965
+v11: median first-within-1.5m t=0.70 s over 10/10 eps (jazz_ff0+nodyn); snapshot nodyn ep0 (its own first approach 0.70 s), sample t=0.70, 50 peds; pedocc max 0.833, frames 5175
+keys 453 paths 200 contacts 43
