@@ -1,0 +1,11 @@
+clip,stage,episode,result,contacts,first_contact_t,contact_len_s,min_m,video_from_s,length_s,rtf,rtf_estimated,bytes
+t036_silverbolt_abdel_v7_nogroups_ep00_contact_t9.7.mp4,abdel_v7_nogroups,0,TIMEOUT,21,9.74,14.05,0.031,11.32,15.0,0.751,0,1199984
+t036_silverbolt_abdel_v7_nogroups_ep01_contact_t9.8.mp4,abdel_v7_nogroups,1,GOAL,1,9.82,12.0,0.042,173.08,15.0,0.765,0,1306162
+t036_silverbolt_abdel_v7_nogroups_ep02_contact_t10.0.mp4,abdel_v7_nogroups,2,GOAL,1,9.99,6.45,0.154,209.95,15.0,0.771,0,1496030
+t036_silverbolt_abdel_v7_nogroups_ep03_contact_t9.8.mp4,abdel_v7_nogroups,3,GOAL,1,9.78,12.08,0.021,237.67,15.0,0.772,0,1149534
+t036_silverbolt_abdel_v7_nogroups_ep04_contact_t12.0.mp4,abdel_v7_nogroups,4,GOAL,9,11.97,1.09,0.529,273.93,12.0,0.76,0,1084349
+t036_silverbolt_abdel_v7_nogroups_ep05_contact_t12.8.mp4,abdel_v7_nogroups,5,GOAL,3,12.77,3.8,0.072,362.2,12.0,0.778,0,1045547
+t036_silverbolt_abdel_v7_nogroups_ep06_contact_t9.8.mp4,abdel_v7_nogroups,6,GOAL,4,9.83,2.05,0.024,387.1,12.0,0.761,0,1174134
+t036_silverbolt_abdel_v7_nogroups_ep07_contact_t9.9.mp4,abdel_v7_nogroups,7,GOAL,1,9.92,10.09,0.054,478.49,15.0,0.772,0,1514195
+t036_silverbolt_abdel_v7_nogroups_ep08_contact_t9.7.mp4,abdel_v7_nogroups,8,GOAL,1,9.71,12.35,0.055,516.81,15.0,0.757,0,1321189
+t036_silverbolt_abdel_v7_nogroups_ep09_contact_t10.9.mp4,abdel_v7_nogroups,9,GOAL,7,10.95,22.52,0.408,551.58,15.0,0.759,0,1340552

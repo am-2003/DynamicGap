@@ -1,0 +1,11 @@
+run,stage,episode,session,session_episode,scenario,result,duration_s,goal_dist_m,contacts,contact_s,first_contact_s,speed_at_contact,min_ped_m,reset_sim_time,end_sim_time
+silverbolt_abdel_v7_nogroups,abdel_v7_nogroups,0,dgap_26-12-24_15-58-45_abdel_v7_nogroups,0,dean_clusters_6x4_tight_sp0.65_v7_nogroups.json,TIMEOUT,121.0,12.3,21,37.63,9.74,0.63,0.019,5.35,126.355
+silverbolt_abdel_v7_nogroups,abdel_v7_nogroups,1,dgap_26-12-24_15-58-45_abdel_v7_nogroups,1,dean_clusters_6x4_tight_sp0.65_v7_nogroups.json,GOAL,27.5,0.64,1,12.0,9.82,0.46,0.042,126.36,153.85
+silverbolt_abdel_v7_nogroups,abdel_v7_nogroups,2,dgap_26-12-24_15-58-45_abdel_v7_nogroups,2,dean_clusters_6x4_tight_sp0.65_v7_nogroups.json,GOAL,21.0,0.93,1,6.45,9.99,0.72,0.154,153.855,174.85
+silverbolt_abdel_v7_nogroups,abdel_v7_nogroups,3,dgap_26-12-24_15-58-45_abdel_v7_nogroups,3,dean_clusters_6x4_tight_sp0.65_v7_nogroups.json,GOAL,25.0,0.69,1,12.08,9.78,0.67,0.021,174.86,199.85
+silverbolt_abdel_v7_nogroups,abdel_v7_nogroups,4,dgap_26-12-24_15-58-45_abdel_v7_nogroups,4,dean_clusters_6x4_tight_sp0.65_v7_nogroups.json,GOAL,66.0,1.01,9,17.07,11.97,0.75,0.349,199.865,265.85
+silverbolt_abdel_v7_nogroups,abdel_v7_nogroups,5,dgap_26-12-24_15-58-45_abdel_v7_nogroups,5,dean_clusters_6x4_tight_sp0.65_v7_nogroups.json,GOAL,21.5,0.73,3,5.12,12.77,0.42,0.072,265.86,287.35
+silverbolt_abdel_v7_nogroups,abdel_v7_nogroups,6,dgap_26-12-24_15-58-45_abdel_v7_nogroups,6,dean_clusters_6x4_tight_sp0.65_v7_nogroups.json,GOAL,69.0,0.77,4,3.46,9.83,0.55,0.024,287.355,356.35
+silverbolt_abdel_v7_nogroups,abdel_v7_nogroups,7,dgap_26-12-24_15-58-45_abdel_v7_nogroups,7,dean_clusters_6x4_tight_sp0.65_v7_nogroups.json,GOAL,29.0,1.01,1,10.09,9.92,0.27,0.054,356.36,385.35
+silverbolt_abdel_v7_nogroups,abdel_v7_nogroups,8,dgap_26-12-24_15-58-45_abdel_v7_nogroups,8,dean_clusters_6x4_tight_sp0.65_v7_nogroups.json,GOAL,24.5,0.75,1,12.35,9.71,0.59,0.055,385.36,409.85
+silverbolt_abdel_v7_nogroups,abdel_v7_nogroups,9,dgap_26-12-24_15-58-45_abdel_v7_nogroups,9,dean_clusters_6x4_tight_sp0.65_v7_nogroups.json,GOAL,70.0,0.8,7,31.11,10.95,0.73,0.177,409.86,479.85

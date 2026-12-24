@@ -1,0 +1,12 @@
+# abdel_v7_nogroups_rec (T036 silverbolt): Dean's v7 without group code (members' waypoints shifted by formation offset), DynamicGap, setup as T032 (global costmap static map only), 10 episodes, timeout 120 s, screen recorded with score labels.
+stages:
+- name: abdel_v7_nogroups
+  episodes: 10
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: dean_clusters_6x4_tight_sp0.65_v7_nogroups.json
