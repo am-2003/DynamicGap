@@ -32,3 +32,8 @@ T042 run by hand. First: check nothing is left running (sim, record_view, labels
 the two ac375646 lines in the costmap file so far: apply 41b5849 exactly as described in `ops/jazz/hold/T042_nodyn_41b5849_and_run.md`
 step 1 (silverbolt T025's file, md5 1a4b11d6…) before running. After the run, diff your settings report against silverbolt
 T027's (`ops/silverbolt/t027/parity.txt`) and list every difference that is not host/date.
+
+**Restart note (Aditya, 11:31):** Aditya stopped the first T043 attempt by hand (it looked stalled after he clicked the
+desk RViz window) and wants it restarted. If `/root/il_data/bestcase_nodyn_rec` exists from that attempt, move it to
+`/root/il_data/_discarded/t043_attempt1_stopped/` (move, not delete), check nothing is left running (sim, record_view,
+ffmpeg, il_score_labels, labels_keeper, watchdog, stale rviz on :95), and start again from stage 1. Everything else as above.
