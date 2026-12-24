@@ -1,0 +1,32 @@
+T025 is finished: the run was recorded and clean on the second attempt. To get the peds out of the global planner I went beyond the task's literal two-line change.
+
+**Results (v7..v11, 5 episodes each, all screen-recorded):** all 25 episodes reached the goal. 2 of 25 had a contact (centre within 0.55 m), both on v11 (episodes 0 and 2, closest 0.46 m and 0.50 m).
+
+| env | this run (no peds in global planner) | jazz T035 (peds in global costmap) | jazz T040 |
+|---|---|---|---|
+| v7–v10 | 0/20 contact episodes, 3–5 s faster on v7–v9 | 0/20 | – |
+| v11 | 2/5 | 0/5 | 4/10 |
+
+So removing peds from the global planner made no difference on v7–v10. v11 was already this variable with the old setup.
+
+**What needs a decision:**
+- **The two lines from commit ac375646 alone don't remove the peds.** The system default costmap file already contains them, and the global costmap still marks the laser scan. On attempt 1, 14 of 50 peds were still in it. Abdel's next commit, 41b5849 ("last commit was wrong… Now dynamic agents have been removed"), also turns off the global costmap's obstacle layer. I added those lines, and the live check then showed 0 peds. Both versions of the file are backed up.
+- **Jazz T041 (v2..v6) should use the same file**, otherwise its half of the run uses a different global costmap from this one.
+
+**Attempt 1** was stopped after about 3 minutes and its data moved to `_discarded`. Besides the costmap problem, all model scores were NaN because the launch file overwrote the scorer path with an empty value. A small supervisor script now keeps setting the shadow-scorer parameters on each new ROS master, including the benchmark relaunch. It also restarts the label node and watches move_base_flex; the watchdog never fired.
+
+**Attempt 2 checks passed at +2 min:**
+- DynamicGap was driving.
+- Scores were finite at about 10 Hz, and the labels were publishing.
+- The recording still (`ops/silverbolt/t025/recording_check.jpg`) shows the robot, peds, trajectories, the purple global plan and `* 97% (2.2)` labels.
+- The video file kept growing for the whole run.
+
+One check I couldn't confirm literally: the planner's "learned gap scorer SHADOW … loaded" line never shows up in the ROS logs, because its output is buffered. The finite scores show the scorer did load.
+
+**Outputs:**
+- Two 12 s contact clips (about 1.3 MB each), a full labelled video (148 MB) and the score CSVs.
+- All uploaded to `gtonedrive:ewan_replicate_1222/nodyn_global_planner/silverbolt/`; the upload check found 17 matching files and 0 differences.
+- The local code changes are on the unpushed branch `shadow_labels_local`. `ops/silverbolt/t025/REVERT.md` has the commands to restore the costmap file, switch back to `mgs_bc` and rebuild.
+- Nothing is left running.
+
+The full report is at `ops/silverbolt/done/T025_no_dyn_agents_global_planner_with_score_labels.md`.

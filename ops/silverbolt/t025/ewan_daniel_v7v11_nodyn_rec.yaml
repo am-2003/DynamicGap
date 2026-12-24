@@ -1,0 +1,53 @@
+# ewan_daniel_v7v11_nodyn_rec (T025 silverbolt): DynamicGap, global costmap without dynamic agents, RViz-recorded.
+# v7..v11 stages of ops/jazz/t035/ewan_replicate_1222.yaml unchanged: gru_learn 0_50ped_middle_start_vN.json, 5 episodes each, timeout 180 s.
+stages:
+- name: ewan_50ped_daniel_v7
+  episodes: 5
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 180.0
+  config:
+    SCENARIO:
+      file: 0_50ped_middle_start_v7.json
+- name: ewan_50ped_daniel_v8
+  episodes: 5
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 180.0
+  config:
+    SCENARIO:
+      file: 0_50ped_middle_start_v8.json
+- name: ewan_50ped_daniel_v9
+  episodes: 5
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 180.0
+  config:
+    SCENARIO:
+      file: 0_50ped_middle_start_v9.json
+- name: ewan_50ped_daniel_v10
+  episodes: 5
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 180.0
+  config:
+    SCENARIO:
+      file: 0_50ped_middle_start_v10.json
+- name: ewan_50ped_daniel_v11
+  episodes: 5
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 180.0
+  config:
+    SCENARIO:
+      file: 0_50ped_middle_start_v11.json
