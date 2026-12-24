@@ -48,4 +48,9 @@ the edits, rebuild and run. Back up everything you change so it can be reverted;
    all to `gtonedrive:ewan_replicate_1222/nodyn_global_planner/jazz/`.
 6. **Leave the changes in place** but write `ops/jazz/t041/REVERT.md`: exact commands to restore the costmap file, switch dynamic_gap
    back to mgs_bc and rebuild.
+**RECORDING IS MANDATORY (Aditya).** Never run, or count, an episode that is not screen-recorded. If the recording check
+fails, stop the sim, fix the recording (stale RViz on :95, Xvfb, `IL_SOFTWARE_GL=1` / LIBGL_ALWAYS_SOFTWARE for RViz,
+display size, ffmpeg) and restart from the first stage; repeat until the still shows RViz with the labels. Re-check the
+recording file is still growing every ~10 min during the run; if it stops, stop the sim and restart the affected stage.
+If you can't get a recording working, stop and report needs-human rather than running unrecorded.
 Report: changes, checks, per-env table vs before, clip list.
