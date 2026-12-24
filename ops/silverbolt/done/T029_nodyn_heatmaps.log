@@ -1,0 +1,27 @@
+T029 is done. The no-dyn heatmaps are in `ops/silverbolt/t029/heatmaps/` and on OneDrive under `ewan_replicate_1222/nodyn_global_planner/heatmaps/` (both copies pass `rclone check`). Nothing was running, and I started or stopped no sims.
+
+**Jazz's `tracks.pkl` was not on OneDrive.** T039b kept it on jazz's local share. The four session bags it was built from are on OneDrive, so I downloaded only those (~5.6 GB) and re-ran jazz's unchanged extraction script on them. Jazz's unmodified plot script on the result gives the same `summary.csv` as jazz's, and all 20 PNGs are byte-identical to jazz's. So the comparison with jazz_ff0 and sun_ff0 is like-for-like, not a nodyn-only fallback.
+
+**Results over all 50 episodes** (jazz_ff0 / sun_ff0 / nodyn; every run reached the goal in 50/50):
+
+| | jazz_ff0 | sun_ff0 | nodyn |
+|---|---|---|---|
+| Crowd events (episodes) | 60 (35) | 65 (34) | 57 (36) |
+| Boxed-in events (episodes) | 14 (11) | 11 (9) | 22 (18) |
+| Time in a crowd, s per episode | 6.85 | 4.91 | 5.71 |
+| Mean time to goal, s | 32.1 | 32.9 | 31.5 |
+| Contacts | 5 | 18 | 5 |
+
+- **Crowds, time to goal, contacts:** nodyn is in the same range as the other two and has as few contacts as jazz.
+- **Boxed-in:** nodyn has the most events. The extra ones are spread over v3–v6, and with only 5 episodes per stage this is noisy.
+- The report has the full per-stage table.
+
+**Things that differ from the task:**
+- **One extra script change:** besides the two lines you asked for, I added nodyn to the two hardcoded run lists that build `summary.csv`. Without it there would be no nodyn rows and the script would crash.
+- **Overlapping labels:** the long nodyn label doesn't fit the figure layout, so legend text and some annotation boxes overlap. I left it because the task said "only change". A shorter label would fix it.
+- **First steps of the compact file:** `tracks_nodyn_compact.npz` is 178 KB, one key per episode with columns `[x, y, min_ped_dist]`. Its first 4 steps (0.4 s) after each reset can show a falsely small pedestrian distance, down to 0.11 m. From step 4 on it matches the episode CSV within 0.03 m, so drop steps 0–3 when you use it. Jazz's file has the same behaviour, and the boxed-in and crowd events are not affected.
+- **Commit:** I didn't commit. The lab-PC rules say `poll.sh` commits and pushes the report and outputs.
+
+I'd suggest uploading the reproduced `tracks.pkl` to the jazz heatmaps folder on OneDrive, so later tasks don't need the 5.6 GB download again. I didn't, since the task didn't ask for it.
+
+The report is in `ops/silverbolt/done/T029_nodyn_heatmaps.md`.

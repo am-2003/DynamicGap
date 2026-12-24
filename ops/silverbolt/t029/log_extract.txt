@@ -1,0 +1,6 @@
+session dgap_26-12-24_09-24-05_ewan_50ped_daniel_v7 /root/il_data/ewan_nodyn_rec/il_gap_selection/dgap_26-12-24_09-24-05_ewan_50ped_daniel_v7
+Characters replaced when decoding message pedsim_msgs/PedsimAgentsDataframe (will print only once): 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte
+  episodes 25 odom 36136 ped frames 6647
+session dgap_26-12-24_10-15-42_ewan_50ped_daniel_v2 /root/il_data/ewan_nodyn_rec_v2v6/il_gap_selection/dgap_26-12-24_10-15-42_ewan_50ped_daniel_v2
+  episodes 25 odom 42752 ped frames 7834
+wrote tracks_nodyn.pkl 6871 KB
