@@ -1,0 +1,41 @@
+T027 is done: all 25 episodes of Ewan v2..v6 ran with dynamic agents removed from the global planner, fully screen-recorded. They are scored and clipped, and the results are uploaded to OneDrive.
+
+**Setup**
+- The global costmap file is still T025's version (md5 `1a4b11d6…`).
+- I checked it against Abdel's actual 41b5849 diff, which is in the container's git history. The live settings come out the same.
+- The T025 local build of dynamic_gap is still in place.
+- T026 had never started, so there was no partial data to move.
+- The five scenario files match jazz's md5s, and the suite is identical to the v2..v6 part of T035.
+
+**First 3 minutes**: every check passed.
+- In 3 samples, 0 of 50 pedestrians sat on blocked cells of the global map. The walls are still blocked.
+- The local costmap still sees pedestrians.
+- DynamicGap is driving, and the scores and labels publish at 10 Hz.
+- The recording still is `ops/silverbolt/t027/recording_check.jpg`.
+
+**Results** (episodes with a pedestrian contact; every episode reached the goal):
+
+| env | no dynamic agents (this run) | jazz T035 | jazz T040 |
+|---|---|---|---|
+| v2 | 0/5 | 0/5 | – |
+| v3 | 1/5 | 0/5 | – |
+| v4 | 1/5 | 0/5 | – |
+| v5 | 0/5 | 0/5 | – |
+| v6 | 1/5 | 5/5 | 6/10 |
+
+- v6 drops from 5/5 to 1/5, while v3 and v4 each gain one brief graze (closest approach 0.47–0.50 m).
+- Across all 10 environments, with T025's v7..v11, it is 5/50 contact episodes and 50/50 goals. Jazz had the same 5/50, but all on v6.
+- With 5 episodes per environment, 0/5 against 1/5 is within the normal run-to-run spread.
+- The full table is `ops/silverbolt/ewan_nodyn/combined_v2v11.md`.
+
+**Outputs**
+- Three 12 s contact clips are in `ops/silverbolt/ewan_nodyn/clips/`.
+- The upload check showed 15 files matching and 0 differences. T027's files have their own names, so none of T025's files on OneDrive were overwritten.
+- The parity fingerprint is `ops/silverbolt/t027/parity.txt`. The only differences are the expected local changes, plus one config file the task generator rewrites at every launch.
+
+**Open points**
+- **Needs a decision:** Abdel's commit also set `Q_f` to 4.0 in the local planner settings. Later commits changed it to 0.05, and that is what jazz, T025 and this run all use. I left it alone because the task is only about the global costmap. If Abdel meant 4.0 to go with this change, the runs need repeating.
+- A 640 MB copy of the uploaded files is in `~/t027_upload/` on the host. It duplicates what is on OneDrive, so someone can move or remove it.
+- Nothing is running except an old stray `move_base_legacy_relay.py` process from an earlier run, which T025 also noted and left alone.
+
+The report is `ops/silverbolt/done/T027_ewan_v2v6_nodyn_labels.md`.

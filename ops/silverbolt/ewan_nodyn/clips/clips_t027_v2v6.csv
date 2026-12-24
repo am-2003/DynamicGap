@@ -1,0 +1,4 @@
+clip,stage,episode,result,contacts,first_contact_t,contact_len_s,min_m,video_from_s,length_s,rtf,rtf_estimated,bytes
+t027_silverbolt_dgap_ff0_nodyn_v3_ep03_contact_t29.3.mp4,v3,3,GOAL,1,29.26,0.41,0.468,417.79,12.0,0.585,0,1204263
+t027_silverbolt_dgap_ff0_nodyn_v4_ep03_contact_t31.0.mp4,v4,3,GOAL,1,30.97,1.03,0.495,781.97,12.0,0.591,0,1436966
+t027_silverbolt_dgap_ff0_nodyn_v6_ep00_contact_t19.9.mp4,v6,0,GOAL,1,19.95,0.44,0.489,1183.69,12.0,0.586,0,1443193

@@ -1,0 +1,4 @@
+run,stage,episode,session_episode,contact,t,t_end,length_s,sim_time,ped_id,other_peds,min_m,robot_speed_at_start,robot_speed_at_min,ped_speed_at_min
+silverbolt_ff0_nodyn,v3,3,8,1,29.26,29.66,0.41,251.015,agent12,,0.468,0.75,0.51,0.17
+silverbolt_ff0_nodyn,v4,3,13,1,30.97,32.0,1.03,461.225,agent14,agent46,0.495,0.53,0.48,0.22
+silverbolt_ff0_nodyn,v6,0,20,1,19.95,20.38,0.44,691.2,agent25,,0.489,0.58,0.52,0.17
