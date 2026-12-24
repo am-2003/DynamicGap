@@ -1,0 +1,106 @@
+s/silverbolt/t035/
+16:23:42   -> tail: option used in invalid context -- 3 -rw-r--r-- 1 root root 52265742 Dec 24 15:23 screen.mkv -rw-r--r-- 1 root root 63003 Dec 24 15:23 /root/share/t035/recording_check_150s.jpg
+16:23:44 RUN Read: /home/zaro/ops_dynamicgap/ops/silverbolt/t035/recording_check_150s.jpg
+16:23:44   -> 
+16:24:11 RUN Write: /home/zaro/ops_dynamicgap/ops/silverbolt/t035/t035_metrics.py
+16:24:11   -> File created successfully at: /home/zaro/ops_dynamicgap/ops/silverbolt/t035/t035_metrics.py (file state is current in your context — no need to Read it back)
+16:24:16 RUN Bash: cd /home/zaro/ops_dynamicgap/ops/silverbolt/t035 && cat > t035_summer_ref.py <<'EOF' """T035: the same metrics on the summer run, 30 s from each scenario's t0 (3 Hz recorder; ped velocity from positions).""" import json, pickle, sys, glob, os sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))) from t035_metrics import metrics S = pickle.load(open(sys.argv[1], "rb")) for mp in sorted(glob.glob(os.path.join(sys.argv[2], "*.meta.json"))): m = json.load(open(mp)); t0 = m["sim_time_t0_s"]; e = m["episode"] ss = [s for s in S if s["ep"] == e and s["peds"] and s["t"] >= t0 - 0.01] odom = [ ...
+16:24:16   -> canon_summer_2500_trapped ep 6 t0 144.365 episode ends at +36.6 s {"min_ped_m": 0.517, "contacts": 2, "t_ge3_within_1p5_s": 15.4, "progress_m": 8.7, "progress_15s_m": 3.93, "goal_dist_end_m": 5.61, "max_n3": 11, "boxed_stop_s": 0.0, "reversals": 2, "trapped": 1, "dense": 1, "boxed_in": 0, "dead_end" ...
+16:24:33 RUN Bash: python3 - <<'EOF' p="t035_metrics.py"; s=open(p).read() s=s.replace("""- boxed_stop_s: longest run with robot speed < 0.1 m/s,""","""- boxed_stop_s: longest run with the robot stopped (moved < 0.15 m over the last 1 s; odom jitters ~0.1 m),""") s=s.replace("- boxed_in: boxed_stop_s >= 1.0 (summer: 1.4 s stop with 5 peds within 1.5 m)", "- boxed_in: boxed_stop_s >= 0.8 (summer: ~1 s stop with 5 peds within 1.5 m)") s=s.replace(""" sp, hd = motion(t) opp = {"F", "B"} <= sides or {"L", "R"} <= sides if sp < 0.1 and n15 >= 3 and opp:""",""" sp, hd = motion(t) sp1, _ = motion(t, 1.0) opp = {"F", "B ...
+16:24:34   -> 19:- boxed_in: boxed_stop_s >= 0.8 (summer: ~1 s stop with 5 peds within 1.5 m) 81: sp1, _ = motion(t, 1.0) 83: if sp1 < 0.15 and n15 >= 3 and opp: 99: m["boxed_in"] = int(box_best >= 0.8) canon_summer_2500_trapped ep 6 t0 144.365 episode ends at +36.6 s {"min_ped_m": 0.517, "contacts": 2, "t_ge3_wi ...
+16:24:37 AGENT: Summer reference now flags each moment's own behaviour (with some overlap). Writing the container-side scorer on top of `il_bags`.
+16:24:45 RUN Write: /home/zaro/ops_dynamicgap/ops/silverbolt/t035/t035_score.py
+16:24:45   -> File created successfully at: /home/zaro/ops_dynamicgap/ops/silverbolt/t035/t035_score.py (file state is current in your context — no need to Read it back)
+16:24:47 RUN Bash: mkdir -p ~/il_share/t035/scripts && cp t035_metrics.py t035_score.py ~/il_share/t035/scripts/ && docker exec il_aditya bash -c 'R=/root/il_data/t035_canon_summer; cat $R/il_gap_selection/*/episodes.csv | grep -c begin; ls $R/il_gap_selection/; cd /root/share/t035/scripts && python3 t035_score.py /tmp/t035_partial.csv $R/il_gap_selection/dgap_*_canon_summer_2500_trapped 2>&1 | tail -8'
+16:24:48   -> 5 2026-12-24_15-21-01 dgap_26-12-24_15-21-04_canon_summer_2500_trapped Traceback (most recent call last): File "t035_score.py", line 23, in <module> for topic, m, t in il_bags.read_messages(d, ["/rto/odom", "/pedsim_simulator/pedsim_agents_data"]): File "/root/arena_ws/src/planners/dynamic_gap/il_to ...
+16:25:21 RUN Write: /home/zaro/ops_dynamicgap/ops/silverbolt/t035/t035_clips.py
+16:25:21   -> File created successfully at: /home/zaro/ops_dynamicgap/ops/silverbolt/t035/t035_clips.py (file state is current in your context — no need to Read it back)
+16:25:22 RUN Bash: docker exec il_aditya bash -c 'R=/root/il_data/t035_canon_summer; grep -c begin $R/il_gap_selection/dgap_*/episodes.csv; ls $R/il_gap_selection/; pgrep -af bin/roslaunch | cut -c1-120; tail -2 $R/il_score_labels.log'; cat ~/il_share/t035/watchdog.log; date
+16:25:22   -> 5 2026-12-24_15-21-01 dgap_26-12-24_15-21-04_canon_summer_2500_trapped 2587999 /usr/bin/python3 /opt/ros/noetic/bin/roslaunch arena_bringup start_trials_t041_shadow.launch tm_modules:=benchma 2596915 bash -c R=/root/il_data/t035_canon_summer; grep -c begin $R/il_gap_selection/dgap_*/episodes.csv; ls ...
+16:25:26 AGENT: The run is at episode 5 of 20 after about 4 minutes, so roughly 15 more. Waiting.
+16:25:28 RUN Bash: for i in $(seq 1 18); do docker exec il_aditya test -e /root/il_data/t035_canon_summer/video/video_done && break; sleep 50; done; date; docker exec il_aditya bash -c 'R=/root/il_data/t035_canon_summer; ls $R/video; grep -c begin $R/il_gap_selection/dgap_*/episodes.csv; cat /root/il_data/t035_canon_summer_run.out | tail -3'; cat ~/il_share/t035/watchdog.log
+16:35:28   -> Command was moved to the background (ID: be7sm3jd1) after running for 600s, the maximum for a foreground command. Output is being written to: /tmp/claude-1000/-home-zaro-ops-dynamicgap/98ee08a5-1510-4ab9-8c97-d546bc5ad410/tasks/be7sm3jd1.output. You will be notified when it completes. If it is still ...
+16:35:31 RUN Bash: docker exec il_aditya bash -c 'R=/root/il_data/t035_canon_summer; ls $R/video; grep -c begin $R/il_gap_selection/dgap_*/episodes.csv'; date
+16:35:31   -> ffmpeg.log record_view.log record_view.sh rviz_recording.log screen.mkv video_start_wall.txt 17 Thu Dec 24 04:35:31 PM EST 2026
+16:35:33 AGENT: Episode 17 of 20. I'll wait for the background wait loop to report.
+16:35:35 RUN Bash: sleep 240; docker exec il_aditya bash -c 'ls /root/il_data/t035_canon_summer/video; grep -c begin /root/il_data/t035_canon_summer/il_gap_selection/dgap_*/episodes.csv; pgrep -af "bin/roslaunch|Xvfb|labels_keeper|record_view" | cut -c1-80'; cat ~/il_share/t035/watchdog.log
+16:39:35   -> ffmpeg.log record_view.log record_view.sh rviz_recording.log screen.mkv video_done video_start_wall.txt 21 2586143 Xvfb :95 -screen 0 1400x1050x24 2615721 bash -c ls /root/il_data/t035_canon_summer/video; grep -c begin /root/il Thu Dec 24 04:39:02 PM EST 2026 run ended normally
+16:39:38 AGENT: Run finished; the watchdog logged "run ended normally". Stopping our Xvfb, checking the launch log for mbf deaths, then scoring.
+16:39:40 RUN Bash: docker exec il_aditya bash -c 'pkill -f "Xvfb :95"; grep -n "has died" /root/il_data/t035_canon_summer_launch.log | cut -c1-200; ls /root/il_data/t035_canon_summer/il_gap_selection/*/'; docker exec il_aditya bash -ic 'R=/root/il_data/t035_canon_summer; mkdir -p $R/scored; cd /root/share/t035/scripts && python3 t035_score.py $R/scored/t035_canon_summer_episodes.csv $R/il_gap_selection/dgap_*/ 2>&1 | tail -22' 2>&1 | grep -v "job control\|terminal process\|group ID\|tcsetattr"
+16:40:26   -> Characters replaced when decoding message pedsim_msgs/PedsimAgentsDataframe (will print only once): 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte stage=canon_summer_2500_trapped episode=0 session=dgap_26-12-24_15-21-04_canon_summer_2500_trapped session_episode=0 result=TIMEO ...
+16:40:50 RUN Bash: python3 - <<'EOF' p="t035_score.py"; s=open(p).read() s=s.replace('''(GOAL if final odom within 1.1 m of goal, TIMEOUT if duration >= timeout - 0.6, samples from reset + 0.3 s).''', '''(GOAL if final odom within 1.1 m of goal, TIMEOUT if duration >= timeout - 0.6, samples from reset + 0.3 s). The benchmark lets each episode run to ~31 s; 'result' is judged at the 30 s timeout (goal distance at <= 30 s), 'result_t038' with the final odom as score_t038.py does.''') s=s.replace(''' k = 0 for e, (a, b) in sorted(sp.items()): st = info[e]["stage"]''',''' k, prev = 0, None for e, (a, b) in sorted(sp ...
+16:41:36   -> stage,episode,result,result_t038,duration_s,min_ped_m,contacts,t_ge3_within_1p5_s,progress_m,progress_15s_m,goal_dist_end_m,max_n3,boxed_stop_s,reversals,trapped,dense,boxed_in,dead_end canon_summer_2500_trapped,0,TIMEOUT,TIMEOUT,31.0,0.69,0,2.3,11.09,4.17,3.24,10,0.0,2,1,1,0,1 canon_summer_2500_tra ...
+16:41:41 AGENT: Re-scored. Now generating stills, clips and the full labelled video.
+16:41:42 RUN Bash: cp /home/zaro/ops_dynamicgap/ops/silverbolt/t035/t035_clips.py ~/il_share/t035/scripts/ && docker exec il_aditya bash -c 'R=/root/il_data/t035_canon_summer; cd /root/share/t035/scripts && python3 t035_clips.py $R $R/scored/t035_canon_summer_episodes.csv $R/stills $R/clips $R/full 2>&1 | tail -30; ls -la $R/stills $R/clips $R/full'
+16:43:56   -> t035_canon_summer_2500_trapped_ep00_30s.mp4 video 4.4+50.0s rtf 0.600 t035_canon_summer_2658_dense_ep01_30s.mp4 video 321.1+50.5s rtf 0.594 t035_canon_summer_2858_boxed_in_ep00_30s.mp4 video 527.5+50.5s rtf 0.594 t035_canon_summer_3533_dead_end_ep00_30s.mp4 video 791.2+49.9s rtf 0.601 canon_summer_2 ...
+16:43:59 AGENT: Generated everything (episode RTF 0.59–0.60). Copying to the ops folder and checking a still.
+16:44:02 RUN Bash: mkdir -p stills clips results && cp -n ~/il_share/t035/../t035/recording_check.jpg . 2>/dev/null; docker exec il_aditya bash -c 'R=/root/il_data/t035_canon_summer; mkdir -p /root/share/t035/out && cp -rn $R/stills $R/clips $R/scored /root/share/t035/out/' && cp -n ~/il_share/t035/out/stills/* stills/ && cp -n ~/il_share/t035/out/clips/* clips/ && cp -n ~/il_share/t035/out/scored/t035_canon_summer_episodes.csv ~/il_share/t035/out/scored/score.log results/ && cp -n t035_canon_summer.yaml results/ ; ls stills clips results; du -sh clips
+16:44:02   -> cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead cp: warning: ...
+16:44:02 RUN Read: /home/zaro/ops_dynamicgap/ops/silverbolt/t035/stills/t035_canon_summer_2658_dense_ep01_t15s.jpg
+16:44:02   -> 
+16:44:06 AGENT: Labels and overlay look right. Uploading to `gtonedrive:canonical_summer_video/`.
+16:44:12 RUN Bash: docker exec il_aditya bash -c 'cp -rn /root/il_data/t035_canon_summer/full /root/share/t035/out/ && mkdir -p /root/share/t035/out/raw && cp -n /root/il_data/t035_canon_summer/video/video_start_wall.txt /root/share/t035/out/raw/ && cp -n /root/il_data/t035_canon_summer/il_gap_selection/dgap_*/episodes.csv /root/share/t035/out/raw/episodes.csv'; cd /home/zaro/ops_dynamicgap/ops/silverbolt/t035 && C="rclone --config $HOME/aditya_rclone.conf"; D=gtonedrive:canonical_summer_video; $C lsf $D 2>&1 | head; set -e; $C copy scenarios $D/scenarios; $C copy stills $D/stills; $C copy clips $D/clips; $C cop ...
+16:45:05   -> 2026/12/24 16:44:13 ERROR : error listing: directory not found 2026/12/24 16:44:13 NOTICE: Failed to lsf with 2 errors: last error was: error in ListJSON: directory not found 2026/12/24 16:44:28 ERROR : t035_silverbolt_canon_summer_full_labelled.mp4: Failed to copy: failed to open source object: ope ...
+16:45:13 AGENT: The snap rclone can't read `~/il_share`; T032 hit the same thing and staged in home. Staging the video, raw files and lib in `~/t035_upload/`.
+16:45:17 RUN Bash: mkdir -p ~/t035_upload/video ~/t035_upload/raw ~/t035_upload/scripts && cp -n ~/il_share/t035/out/full/t035_silverbolt_canon_summer_full_labelled.mp4 ~/t035_upload/video/ && cp -n ~/il_share/t035/out/raw/* ~/t035_upload/raw/ && cp -n ~/il_share/t035/src/il_snapshot_lib.py ~/t035_upload/scripts/ && cd /home/zaro/ops_dynamicgap/ops/silverbolt/t035 && cp -n t035_*.py t035_*.sh ~/t035_upload/scripts/ && C="rclone --config $HOME/aditya_rclone.conf"; D=gtonedrive:canonical_summer_video; $C copy ~/t035_upload/video $D/video && $C copy ~/t035_upload/raw $D/results/raw && $C copy ~/t035_upload/scripts  ...
+16:45:51   -> cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead cp: warning: ...
+16:45:54 AGENT: Upload verified: 41 objects, 166 MiB, 0 differences. Computing per-scenario aggregates for the report table.
+16:45:58 RUN Bash: python3 -I -c " import csv R=list(csv.DictReader(open('results/t035_canon_summer_episodes.csv'))) for st in dict.fromkeys(r['stage'] for r in R): E=[r for r in R if r['stage']==st]; k=next(x for x in ('trapped','dense','boxed_in','dead_end') if st.endswith(x)) f=lambda c: [float(e[c]) for e in E] print(st, 'GOAL %d/5'%sum(e['result']=='GOAL' for e in E), 'time', [e['duration_s'] if e['result']=='GOAL' else '30' for e in E], 'minped %.2f (%.2f-%.2f)'%(min(f('min_ped_m')),min(f('min_ped_m')),max(f('min_ped_m'))), 'ge3 mean %.1f'%(sum(f('t_ge3_within_1p5_s'))/5), [e['t_ge3_within_1p5_s'] for e in ...
+16:45:59   -> canon_summer_2500_trapped GOAL 0/5 time ['30', '30', '30', '30', '30'] minped 0.61 (0.61-0.89) ge3 mean 2.9 ['2.3', '7.2', '1.6', '3.1', '0.4'] prog mean 8.1 ['11.09', '1.92', '4.41', '12.22', '11.1'] p15 ['4.17', '2.8', '-0.31', '4.51', '5.06'] trapped 3 stop ['0.0', '0.2', '0.2', '0.0', '0.0'] rev ...
+16:46:09 RUN Bash: for f in scenarios/*.meta.json; do python3 -I -c " import json,sys; m=json.load(open(sys.argv[1])); print(m['moment'], m['episode'], m['stage_folder'].split()[0], m['sim_time_t0_s'], m['wall_time_t0_est'], m['video_time_t0_est'], m['behaviour_window_sim_s'], m['video_time_behaviour_est'], m['robot_t0'])" $f; done; md5sum scenarios/*.json | grep -v meta; ls; git -C /home/zaro/ops_dynamicgap status --short | head
+16:46:09   -> canon_summer_2500_trapped 6 dgap/gru_learn_scenario_3 144.365 1780775127.92 25:07.2 [144.4, 159.0] 25:07.3-25:41.5 [13.749, 9.944, -0.526] canon_summer_2658_dense 7 dgap/gru_learn_scenario_3 191.8 1780775239.12 26:58.4 [196.8, 201.0] 27:10.1-27:19.9 [17.491, 11.859, -0.332] canon_summer_2858_boxed_i ...
+16:46:12 AGENT: Tidying: moving `__pycache__` and the splash-screen still into `_discarded/`, then writing the report.
+16:46:13 RUN Bash: mv __pycache__ _discarded/ && mv recording_check.jpg _discarded/recording_check_rviz_splash.jpg && ls _discarded; docker exec il_aditya pgrep -af "roslaunch|rosmaster|Xvfb|rviz|ffmpeg|labels_keeper|il_score" | cut -c1-80; pgrep -af t035_watchdog | grep -v pgrep; date
+16:46:13   -> __pycache__ recording_check_rviz_splash.jpg scenarios_v1_container_v4_waypoints summer_reference_v1_strict_stop.txt Thu Dec 24 04:46:13 PM EST 2026
+16:46:54 RUN Write: /home/zaro/ops_dynamicgap/ops/silverbolt/done/T035_summer_video_canonical_scenarios.md
+16:46:54   -> File created successfully at: /home/zaro/ops_dynamicgap/ops/silverbolt/done/T035_summer_video_canonical_scenarios.md (file state is current in your context — no need to Read it back)
+16:46:59 RUN Bash: du -sh ~/t035_upload; cd /home/zaro/ops_dynamicgap/ops/silverbolt && python3 -I -c " import csv; R=list(csv.DictReader(open('t035/results/t035_canon_summer_episodes.csv'))); print(sum(int(r['dead_end']) for r in R if 'dead_end' not in r['stage']))"
+16:46:59   -> 133M /home/zaro/t035_upload 13
+16:47:02 RUN Bash: cd /home/zaro/ops_dynamicgap/ops/silverbolt/done && sed -i 's/it also fires in 12 of the other 15 episodes/it also fires in 13 of the other 15 episodes/; s#`~/t035_upload/` (142 MB, duplicates OneDrive)#`~/t035_upload/` (133 MB, duplicates OneDrive)#' T035_summer_video_canonical_scenarios.md && grep -c "13 of the other 15\|133 MB" T035_summer_video_canonical_scenarios.md
+16:47:02   -> 2 [This command modified 1 file you've previously read: T035_summer_video_canonical_scenarios.md. Call Read before editing.]
+16:47:16 AGENT: T035 is done: I found all four moments in the summer data, built the four 30 s scenarios and ran each 5 times (20/20 episodes, no crashes). Of the four behaviours, trapped and dense come back clearly, the dead end comes back only weakly, and boxed in does not come back. Everything is uploaded to `gtonedrive:canonical_summer_video/`, and the upload check shows 0 differences. **Where the moments are.** The resets you read off the video (99.85 / 119.84 / 143.865 s) are the starts of episodes 4, 5 and 6, so 25:06 is episode 6. The sim clock runs on from there, and the real-time factor works out to 0.4266. Episodes 6–15 were run on our `0_50ped_middle_start_v4` scenario. Sunstreaker's copy differs from ours in 3 waypoints, so I took those from the recording. | scenario | summer episode | snapsh ...
+16:47:16 DONE (success, 77 turns, 1981 s)
+T035 is done: I found all four moments in the summer data, built the four 30 s scenarios and ran each 5 times (20/20 episodes, no crashes). Of the four behaviours, trapped and dense come back clearly, the dead end comes back only weakly, and boxed in does not come back. Everything is uploaded to `gtonedrive:canonical_summer_video/`, and the upload check shows 0 differences.
+
+**Where the moments are.** The resets you read off the video (99.85 / 119.84 / 143.865 s) are the starts of episodes 4, 5 and 6, so 25:06 is episode 6. The sim clock runs on from there, and the real-time factor works out to 0.4266. Episodes 6–15 were run on our `0_50ped_middle_start_v4` scenario. Sunstreaker's copy differs from ours in 3 waypoints, so I took those from the recording.
+
+| scenario | summer episode | snapshot taken at (video) | what the data shows |
+|---|---|---|---|
+| trapped | 6 | 25:07 (reset + 0.5 s) | 12 m driven in 15 s, but only 3.9 m closer to the goal; ≥ 3 people within 1.5 m |
+| dense | 7 | 26:58 | 10–12 people within 3 m around 27:10–27:20 |
+| boxed in | 9 | 28:56 | people close in from front and behind; robot stops ~1.4 s with 5 within 1.5 m, then backs out (29:07–29:14) |
+| dead end | 15 | 35:27 | the room has no obstacles and the robot never comes within 5 m of a wall, so the "dead end" is a pocket of people; it reverses twice, then gets out (35:38–35:46) |
+
+Episode 14 (35:00–35:15) is an alternative for the dead end. The video times are estimates, about ±5 s at 35:33, and the choice of episode 15 depends on them.
+
+**Reproduction** (5 episodes each, timeout 30 s, same setup as T032):
+
+| scenario | result | closest person | net progress toward goal | behaviour back |
+|---|---|---|---|---|
+| trapped | 5 TIMEOUT | 0.61 m | 1.9–12.2 m | 3 of 5 |
+| dense | 1 GOAL (28.5 s), 4 TIMEOUT | 0.58 m | 3.5–9.1 m | 3 of 5 |
+| boxed in | 5 TIMEOUT | 0.73 m | 4.4–12.0 m | 0 of 5 (longest stop 0.7 s) |
+| dead end | 5 TIMEOUT | 0.69 m | 0.7–12.8 m | 4 of 5, but the test is weak: it also fires in 13 of the other 15 episodes |
+
+There were no contacts in any of the 20 episodes, while each summer window had 1–2. The "behaviour back" tests are rules of thumb I wrote; they're defined in `t035/t035_metrics.py`.
+
+**Why it differs from the video:**
+- **Walking speed:** people in the summer run walked at a median 0.51 m/s. With VMAX 0.25 ours walk at about 0.225 m/s, roughly 2.3× slower. That likely explains why boxed in doesn't reappear and why there are no contacts.
+- **Global planner:** the summer run had dynamic agents in the global planner; this run uses the static map only, as T032 did. Every frame of the video says so.
+
+**Decision for you or Abdel:** a rerun with VMAX ≈ 0.57 (summer walking speed) and/or dynamic agents in the global planner would get closer to the video. It needs a task that says so.
+
+**Cleanup a person can do:**
+- I copied the four `.meta.json` files into the container's scenarios folder by mistake. They're harmless and can be moved out.
+- Staging copies `~/t035_upload/` (133 MB, the same files as on OneDrive) and `~/il_share/t035/` can be moved to `_discarded`.
+- Uploads go through `~/t035_upload/` because the snap rclone can't read `~/il_share`.
+
+Nothing from this task is still running. The full report is `ops/silverbolt/done/T035_summer_video_canonical_scenarios.md`.
+
+Files are in `ops/silverbolt/t035/`:
+- scenarios/
+- stills/
+- clips/
+- results/
+- summer_reference.txt
+- the scripts

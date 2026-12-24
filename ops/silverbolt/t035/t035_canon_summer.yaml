@@ -1,0 +1,42 @@
+# t035_canon_summer (T035 silverbolt): 4 canonical 30 s scenarios from the summer DynamicGap video (sunstreaker run dgap_26-06-06_ped_50_3, source 0_50ped_middle_start_v4), DynamicGap, setup as T032 (global costmap static map only 1a4b11d6, force factor 0, VMAX 0.25, projop off, shadow labels), screen recorded.
+stages:
+- name: canon_summer_2500_trapped
+  episodes: 5
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 30.0
+  config:
+    SCENARIO:
+      file: canon_summer_2500_trapped.json
+- name: canon_summer_2658_dense
+  episodes: 5
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 30.0
+  config:
+    SCENARIO:
+      file: canon_summer_2658_dense.json
+- name: canon_summer_2858_boxed_in
+  episodes: 5
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 30.0
+  config:
+    SCENARIO:
+      file: canon_summer_2858_boxed_in.json
+- name: canon_summer_3533_dead_end
+  episodes: 5
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 30.0
+  config:
+    SCENARIO:
+      file: canon_summer_3533_dead_end.json

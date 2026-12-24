@@ -1,0 +1,5 @@
+clip,stage,episode,result,behaviour,behaviour_again,video_from_s,recorded_s,rtf,playback,bytes
+t035_canon_summer_2500_trapped_ep00_30s.mp4,canon_summer_2500_trapped,0,TIMEOUT,trapped,1,4.43,49.99,0.6,sim speed (30 s),8646925
+t035_canon_summer_2658_dense_ep01_30s.mp4,canon_summer_2658_dense,1,TIMEOUT,dense,1,321.09,50.47,0.594,sim speed (30 s),7843440
+t035_canon_summer_2858_boxed_in_ep00_30s.mp4,canon_summer_2858_boxed_in,0,TIMEOUT,boxed_in,0,527.5,50.48,0.594,sim speed (30 s),8930542
+t035_canon_summer_3533_dead_end_ep00_30s.mp4,canon_summer_3533_dead_end,0,TIMEOUT,dead_end,1,791.19,49.92,0.601,sim speed (30 s),8106844
