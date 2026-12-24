@@ -1,0 +1,272 @@
+diff --git a/docs/LEARNED_GAP_SCORER.md b/docs/LEARNED_GAP_SCORER.md
+index a4d1019..37b3d04 100644
+--- a/docs/LEARNED_GAP_SCORER.md
++++ b/docs/LEARNED_GAP_SCORER.md
+@@ -95,6 +95,33 @@ scorer did not run or the candidate is not selectable).
+ are not training labels (`il_bags.is_usable_label` needs the cursor);
+ `il_bags.session_report` (in a dataset's `dataset.yaml`) counts them as `model_ticks`.
+ 
++## See the scores in RViz
++
++With the scorer on, `il_tools/il_score_labels` writes the model's score past the end of every
++candidate trajectory (display "Model scores" in `arena.rviz`, group Trajectories), so
++`il_eval_model` videos have them too:
++
++- `* 62% (2.1)`: the trajectory the robot follows (larger, `*`);
++- `31% (1.4)`: an alternative. The percentage is the softmax over the tick's candidates (how
++  the model splits its preference), the number in brackets the raw score. Percentages always
++  add up to 100%, so they do not show that every option was bad, and raw scores are not
++  comparable between ticks;
++- `!`: DynamicGap's cost of this trajectory is infinite.
++
++A recorded session (schema 3 on) shows them without running the simulation again:
++
++```
++roscore &
++rosparam set use_sim_time true       # once roscore is up
++rviz -d $(rospack find dynamic_gap)/rviz/arena.rviz &
++rosrun dynamic_gap il_score_labels __ns:=/rto _paths:=true &
++rosbag play --clock SESSION_DIR/session_0.bag          # space pauses, s steps
++```
++
++To add it to another workspace whose planner publishes `ManualGapSample.model_score`: copy
++`il_tools/il_score_labels` (executable), add its `<node>` line from `start_trials.launch`, and
++add a MarkerArray display on `/<robot>/model_score_labels`. No C++ changes or rebuild.
++
+ ## Evaluate on held-out scenarios (time to goal, collisions, video)
+ 
+ `il_tools/il_eval_model` runs one or more models in closed loop on a benchmark suite and
+diff --git a/il_tools/il_score_labels b/il_tools/il_score_labels
+new file mode 100755
+index 0000000..1db7da9
+--- /dev/null
++++ b/il_tools/il_score_labels
+@@ -0,0 +1,130 @@
++#!/usr/bin/env python3
++"""Draw the learned gap scorer's score next to every candidate trajectory in RViz.
++
++    * 62% (2.1)     the trajectory the robot follows (larger, marked *)
++      31% (1.4)     an alternative
++      1% (-2.0) !   DynamicGap's own cost of this one is infinite (a pose too close to an obstacle)
++
++The number in brackets is the model's raw score. The percentage is the softmax of the raw
++scores over this tick's candidates, as in training: how the model splits its preference
++between them. It says nothing about whether all of them are bad, and raw scores are not
++comparable between ticks. Colour: red (0%) over orange to green (100%).
++
++Only this file is needed to use it in another workspace: the planner has to publish
++ManualGapSample with model_score (schema 3 on). It reads what the planner used and does not
++run the model itself.
++
++  live:    started by start_trials.launch with learned_gap_scorer:=true, or
++           rosrun dynamic_gap il_score_labels __ns:=/rto
++  replay:  rosbag play --clock SESSION_DIR/session_0.bag
++           rosrun dynamic_gap il_score_labels __ns:=/rto _paths:=true
++
++Subscribes manual_gap_sample, publishes model_score_labels (visualization_msgs/MarkerArray).
++Parameters: ~text_size (m, 0.28), ~paths (false; also draw the trajectories, which a
++recorded session has no markers for).
++"""
++
++import math
++
++CHAR_WIDTH = 0.42  # of the text height, RViz's font
++
++
++def softmax(scores):
++    top = max(scores)
++    weights = [math.exp(s - top) for s in scores]
++    total = sum(weights)
++    return [w / total for w in weights]
++
++
++def label_text(prob, score, chosen, infinite_cost):
++    return "{}{:.0f}% ({:.1f}){}".format("* " if chosen else "", 100.0 * prob, score, " !" if infinite_cost else "")
++
++
++def label_color(prob):
++    """Red over orange to green, dark enough for the white map."""
++    low, mid, high = (0.75, 0.0, 0.0), (0.85, 0.45, 0.0), (0.0, 0.5, 0.0)
++    a, b, t = (low, mid, 2.0 * prob) if prob < 0.5 else (mid, high, 2.0 * prob - 1.0)
++    return tuple(x + (y - x) * t for x, y in zip(a, b))
++
++
++def scored_candidates(sample):
++    """[(position in candidates[], candidate, probability)], most probable first; empty when the
++    scorer did not run this tick. Candidates without a score (infeasible) were no options."""
++    options = [(i, c) for i, c in enumerate(sample.candidates) if math.isfinite(c.model_score)]
++    if not options:
++        return []
++    probs = softmax([c.model_score for _, c in options])
++    return sorted(((i, c, p) for (i, c), p in zip(options, probs)), key=lambda o: -o[2])
++
++
++def past_end(rx, ry, ex, ey, width, height, gap=0.1):
++    """Centre of a label just past a trajectory's end (ex, ey), seen from the robot (rx, ry), so the
++    line does not run through the text."""
++    d = math.hypot(ex - rx, ey - ry)
++    ux, uy = ((ex - rx) / d, (ey - ry) / d) if d > 1e-6 else (0.0, 1.0)
++    return ex + ux * (width / 2 + gap), ey + uy * (height / 2 + gap)
++
++
++def free_spot(x, y, width, height, taken):
++    """The spot nearest (x, y), moving up or down in rows, whose box overlaps none of taken."""
++    for step in range(2 * len(taken) + 3):
++        yy = y + (step + 1) // 2 * height * (1 if step % 2 else -1)
++        if all(abs(x - tx) >= (width + tw) / 2 or abs(yy - ty) >= (height + th) / 2 for tx, ty, tw, th in taken):
++            break
++    return x, yy
++
++
++def markers(sample, text_size=0.28, paths=False):
++    from geometry_msgs.msg import Point
++    from std_msgs.msg import ColorRGBA
++    from visualization_msgs.msg import Marker, MarkerArray
++
++    def marker(**fields):
++        m = Marker(**fields)
++        m.header.frame_id = sample.header.frame_id  # stamp 0: the latest transform
++        m.pose.orientation.w = 1.0
++        return m
++
++    # one message holds the clear and every label, so all candidates show at once and none lingers
++    out = MarkerArray(markers=[marker(action=Marker.DELETEALL)])
++    robot = sample.robot_pose_odom.position
++    taken = []
++    for i, c, prob in scored_candidates(sample):
++        chosen = i == sample.selected_idx
++        color = ColorRGBA(*label_color(prob), 1.0)
++        end = c.terminal_pose.position
++
++        text = marker(type=Marker.TEXT_VIEW_FACING, ns="score", id=i, color=color)
++        text.text = label_text(prob, c.model_score, chosen, math.isinf(c.dg_cost))
++        text.scale.z = text_size * (1.4 if chosen else 1.0)
++        width = CHAR_WIDTH * text.scale.z * len(text.text)
++        x, y = past_end(robot.x, robot.y, end.x, end.y, width, text.scale.z)
++        x, y = free_spot(x, y, width, text.scale.z, taken)
++        taken.append((x, y, width, text.scale.z))
++        text.pose.position = Point(x, y, 1.0)  # above the other markers
++        out.markers.append(text)
++
++        if paths:
++            line = marker(type=Marker.LINE_STRIP, ns="path", id=i, color=color)
++            line.scale.x = 0.08 if chosen else 0.03
++            line.points = list(c.path)
++            out.markers.append(line)
++    return out
++
++
++def main():
++    import rospy
++    from manual_gap_msgs.msg import ManualGapSample
++    from visualization_msgs.msg import MarkerArray
++
++    rospy.init_node("il_score_labels")
++    text_size = float(rospy.get_param("~text_size", 0.28))
++    paths = bool(rospy.get_param("~paths", False))
++    pub = rospy.Publisher("model_score_labels", MarkerArray, queue_size=1)
++    rospy.Subscriber("manual_gap_sample", ManualGapSample,
++                     lambda s: pub.publish(markers(s, text_size, paths)), queue_size=1, buff_size=2 ** 24)
++    rospy.spin()
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/il_tools/test/test_il_score_labels.py b/il_tools/test/test_il_score_labels.py
+new file mode 100644
+index 0000000..4610bab
+--- /dev/null
++++ b/il_tools/test/test_il_score_labels.py
+@@ -0,0 +1,73 @@
++#!/usr/bin/env python3
++"""il_score_labels: one label per scored candidate (needs manual_gap_msgs, no ROS master)."""
++
++import importlib.machinery
++import importlib.util
++import math
++import os
++import unittest
++
++from manual_gap_msgs.msg import ManualGapCandidate, ManualGapSample
++from visualization_msgs.msg import Marker
++
++PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "il_score_labels")
++loader = importlib.machinery.SourceFileLoader("il_score_labels", PATH)
++labels = importlib.util.module_from_spec(importlib.util.spec_from_loader("il_score_labels", loader))
++loader.exec_module(labels)
++
++
++def sample(scores, selected, ends=None, costs=None):
++    s = ManualGapSample(selected_idx=selected)
++    s.header.frame_id = "rto/odom"
++    for i, score in enumerate(scores):
++        c = ManualGapCandidate(model_score=score, dg_cost=costs[i] if costs else 1.0)
++        c.terminal_pose.position.x, c.terminal_pose.position.y = ends[i] if ends else (3.0 * i, 0.0)
++        s.candidates.append(c)
++    return s
++
++
++def texts(array):
++    return {m.id: m for m in array.markers if m.type == Marker.TEXT_VIEW_FACING and m.action == Marker.ADD}
++
++
++class ScoreLabelsTest(unittest.TestCase):
++
++    def test_every_scored_candidate_in_one_message(self):
++        out = labels.markers(sample([2.0, 1.0, float("nan"), -3.0], selected=0))
++        self.assertEqual(Marker.DELETEALL, out.markers[0].action)
++        self.assertEqual({0: "* 73% (2.0)", 1: "27% (1.0)", 3: "0% (-3.0)"}, {i: m.text for i, m in texts(out).items()})
++
++    def test_infinite_dynamic_gap_cost_is_flagged(self):
++        out = texts(labels.markers(sample([1.0, 1.0], 1, costs=[2.0, float("inf")])))
++        self.assertEqual(("50% (1.0)", "* 50% (1.0) !"), (out[0].text, out[1].text))
++
++    def test_no_scores_only_clears(self):
++        for s in (sample([], -1), sample([float("nan")], -1)):
++            self.assertEqual([Marker.DELETEALL], [m.action for m in labels.markers(s).markers])
++
++    def test_large_scores_do_not_overflow(self):
++        probs = labels.softmax([5000.0, 4999.0, -5000.0])
++        self.assertAlmostEqual(1.0, sum(probs))
++        self.assertAlmostEqual(math.exp(1.0), probs[0] / probs[1])
++
++    def test_labels_of_trajectories_ending_together_do_not_overlap(self):
++        out = [m for m in texts(labels.markers(sample([1.0] * 14, 0, ends=[(1.0, 1.0)] * 14))).values()]
++        boxes = [(m.pose.position.x, m.pose.position.y, labels.CHAR_WIDTH * m.scale.z * len(m.text), m.scale.z) for m in out]
++        for i, (x, y, w, h) in enumerate(boxes):
++            for x2, y2, w2, h2 in boxes[:i]:
++                self.assertTrue(abs(x - x2) >= (w + w2) / 2 - 1e-9 or abs(y - y2) >= (h + h2) / 2 - 1e-9)
++
++    def test_label_is_past_the_end_of_its_trajectory(self):
++        out = texts(labels.markers(sample([1.0, 1.0], 0, ends=[(3.0, 0.0), (0.0, -3.0)])))
++        width = labels.CHAR_WIDTH * out[0].scale.z * len(out[0].text)
++        self.assertGreater(out[0].pose.position.x - width / 2, 3.0)
++        self.assertLess(out[1].pose.position.y + out[1].scale.z / 2, -3.0)
++
++    def test_paths_only_when_asked(self):
++        s = sample([1.0, 0.0], 0)
++        self.assertFalse([m for m in labels.markers(s).markers if m.type == Marker.LINE_STRIP and m.ns == "path"])
++        self.assertEqual(2, len([m for m in labels.markers(s, paths=True).markers if m.ns == "path"]))
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/rviz/arena.rviz b/rviz/arena.rviz
+index e2338fb..2bbf872 100644
+--- a/rviz/arena.rviz
++++ b/rviz/arena.rviz
+@@ -504,6 +504,14 @@ Visualization Manager:
+                 allTraj: true
+               Queue Size: 100
+               Value: true
++            - Class: rviz/MarkerArray
++              Enabled: true
++              Marker Topic: /rto/model_score_labels
++              Name: Model scores
++              Namespaces:
++                {}
++              Queue Size: 100
++              Value: true
+           Enabled: true
+           Name: Trajectories
+         - Class: rviz/Group

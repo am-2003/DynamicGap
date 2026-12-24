@@ -1,0 +1,162 @@
+From 4fdf959d12c6bc622e1cd2067a0f25c87a63f290 Mon Sep 17 00:00:00 2001
+From: am-2003 <am-2003@users.noreply.github.com>
+Date: Thu, 24 Dec 2026 10:07:31 -0500
+Subject: [PATCH] LOCAL ONLY: shadow scoring (/learned_gap_scorer_shadow) +
+ purple global plan snippet
+
+---
+ include/dynamic_gap/Planner.h              | 10 ++++
+ src/Planner.cpp                            | 57 ++++++++++++++++++++--
+ src/visualization/TrajectoryVisualizer.cpp |  4 +-
+ 3 files changed, 66 insertions(+), 5 deletions(-)
+
+diff --git a/include/dynamic_gap/Planner.h b/include/dynamic_gap/Planner.h
+index d579a5a9..f28a43a3 100644
+--- a/include/dynamic_gap/Planner.h
++++ b/include/dynamic_gap/Planner.h
+@@ -210,6 +210,9 @@ namespace dynamic_gap
+             * selected the robot holds still
+             */
+             bool externalSelectionMode() const { return manualSelectionMode_ || learnedSelectionMode_; }
++            // LOCAL ONLY (score labels): /learned_gap_scorer_shadow, DynamicGap drives, the scorer only scores
++            bool shadowScoreMode_ = false;
++            bool recordSampleMode() const { return externalSelectionMode() || shadowScoreMode_; }
+             geometry_msgs::PointStamped cursorPosOdomFrame_;
+             bool hasCursorPos_ = false;
+             geometry_msgs::PointStamped trajCreationPointOdomFrame_;
+@@ -349,6 +352,13 @@ namespace dynamic_gap
+             * scores higher. No usable choice: trajFlag NONE (the robot holds still)
+             * \return position in sample.candidates of the choice, -1 if none
+             */
++            void shadowScoreCandidates(const int & trajFlag, const int & dgTrajIdx,
++                                       const std::vector<GapTube *> & gapTubes,
++                                       const std::vector<Trajectory> & gapTrajs,
++                                       const std::vector<std::vector<float>> & gapTrajPoseCosts,
++                                       const std::vector<float> & gapTrajTerminalPoseCosts,
++                                       manual_gap_msgs::ManualGapSample & sample);
++
+             int selectLearnedTrajectory(int & trajFlag,
+                                         const std::vector<GapTube *> & gapTubes,
+                                         const std::vector<Trajectory> & gapTrajs,
+diff --git a/src/Planner.cpp b/src/Planner.cpp
+index e851b97d..64781ac6 100644
+--- a/src/Planner.cpp
++++ b/src/Planner.cpp
+@@ -179,6 +179,23 @@ namespace dynamic_gap
+                                        << learnedGapScorerError_ << ". The robot will hold still.");
+         }
+         ROS_INFO_STREAM_NAMED("Planner", "learned gap scorer: " << (learnedSelectionMode_ ? "on" : "off"));
++        // LOCAL ONLY (score labels, not for upstream): DynamicGap drives; the learned scorer scores every
++        // candidate each tick and manual_gap_sample is published, so il_score_labels can show the model's
++        // softmax next to DynamicGap's trajectories. Selection, control and resets are DynamicGap's own.
++        if (!learnedSelectionMode_ && !manualSelectionMode_ && ros::param::param("/learned_gap_scorer_shadow", false))
++        {
++            shadowScoreMode_ = true;
++            const std::string scorerPath = ros::param::param("/learned_gap_scorer_path", std::string(""));
++            if (scorerPath.empty())
++                learnedGapScorerError_ = "/learned_gap_scorer_path not set";
++            else if (learnedGapScorer_.load(scorerPath, learnedGapScorerError_))
++                learnedGapScorerError_.clear();
++            if (learnedGapScorer_.isLoaded())
++                ROS_INFO_STREAM_NAMED("Planner", "learned gap scorer SHADOW (scores only, DynamicGap drives): loaded " << scorerPath);
++            else
++                ROS_ERROR_STREAM_NAMED("Planner", "learned gap scorer SHADOW: cannot load " << scorerPath << ": "
++                                       << learnedGapScorerError_ << " (DynamicGap still drives, no scores)");
++        }
+         // ROS_INFO_STREAM("man_gap from param server: " << nh_.param<bool>("man_gap", false));
+         // ROS_INFO_STREAM("manualSelectionMode_ set to: " << manualSelectionMode_);
+ 
+@@ -258,7 +275,7 @@ namespace dynamic_gap
+         manualCandidateMarkerPub_ = nh_.advertise<visualization_msgs::MarkerArray>(
+             "manual_candidate_markers", 1);
+ 
+-        if (externalSelectionMode())
++        if (recordSampleMode())
+         {
+             manualSamplePub_ = nh_.advertise<manual_gap_msgs::ManualGapSample>("manual_gap_sample", 10);
+             manualScanGapsPub_ = nh_.advertise<manual_gap_msgs::ManualGapScanGaps>("manual_gap_scan_gaps", 50);
+@@ -1369,6 +1386,34 @@ void Planner::jointPoseAccCB(const nav_msgs::Odometry::ConstPtr & rbtOdomMsg,
+         return cMsg;
+     }
+ 
++    void Planner::shadowScoreCandidates(const int & trajFlag, const int & dgTrajIdx,
++                                        const std::vector<GapTube *> & gapTubes,
++                                        const std::vector<Trajectory> & gapTrajs,
++                                        const std::vector<std::vector<float>> & gapTrajPoseCosts,
++                                        const std::vector<float> & gapTrajTerminalPoseCosts,
++                                        manual_gap_msgs::ManualGapSample & sample)
++    {
++        // LOCAL ONLY: record and score this tick's candidates; changes nothing DynamicGap does
++        boost::mutex::scoped_lock lock(manualSelectionMutex_);
++        fillSampleObservation(sample);
++        std::vector<bool> feasible = feasibleTrajs(gapTrajs);
++        std::vector<int> displayIds = denseDisplayIds(feasible);
++        for (size_t i = 0; i < gapTrajs.size(); i++)
++            sample.candidates.push_back(buildCandidateMsg(i, gapTubes, gapTrajs, gapTrajPoseCosts,
++                                                          gapTrajTerminalPoseCosts, displayIds.at(i)));
++        sample.source = sample.SOURCE_NONE;
++        sample.dg_pick_idx = (trajFlag == GAP) ? dgTrajIdx : -1;
++        sample.selected_idx = sample.dg_pick_idx;  // il_score_labels marks DynamicGap's pick with *
++        if (learnedGapScorer_.isLoaded() && !sample.candidates.empty())
++        {
++            Eigen::VectorXf scores;
++            learnedGapScorer_.choose(sample, {}, scores);
++            for (int i = 0; i < scores.size() && i < (int) sample.candidates.size(); i++)
++                sample.candidates[i].model_score = sample.candidates[i].feasible && sample.candidates[i].shown
++                                                   ? scores(i) : std::numeric_limits<float>::quiet_NaN();
++        }
++    }
++
+     int Planner::selectLearnedTrajectory(int & trajFlag,
+                                          const std::vector<GapTube *> & gapTubes,
+                                          const std::vector<Trajectory> & gapTrajs,
+@@ -2661,7 +2706,7 @@ void Planner::jointPoseAccCB(const nav_msgs::Odometry::ConstPtr & rbtOdomMsg,
+         sampleObservationFilled_ = false;
+         ScopeExit<std::function<void()>> publishSampleOnReturn([&]()
+         {
+-            if (externalSelectionMode())
++            if (recordSampleMode())
+                 publishManualSample(sample);
+         });
+ 
+@@ -2693,9 +2738,9 @@ void Planner::jointPoseAccCB(const nav_msgs::Odometry::ConstPtr & rbtOdomMsg,
+         isGoalReached();
+ 
+         std::vector<Gap *> copiedRawGaps;
+-        std::vector<Gap *> planningGaps = deepCopyCurrentSimplifiedGaps(externalSelectionMode() ? &sample.scan : nullptr,
++        std::vector<Gap *> planningGaps = deepCopyCurrentSimplifiedGaps(recordSampleMode() ? &sample.scan : nullptr,
+                                                                         &copiedRawGaps);
+-        if (externalSelectionMode())
++        if (recordSampleMode())
+             fillSampleEdges(copiedRawGaps, sample);
+         std::vector<Ungap *> ungaps, recedingUngaps;
+ 
+@@ -2895,6 +2940,10 @@ void Planner::jointPoseAccCB(const nav_msgs::Odometry::ConstPtr & rbtOdomMsg,
+                     gapTrajs, gapTrajPoseCosts, gapTrajTerminalPoseCosts,
+                     ungapTrajs, ungapTrajPoseCosts, ungapTrajTerminalPoseCosts,
+                     idlingTrajs, idlingPathPoseCosts, idlingPathTerminalPoseCosts);
++
++            if (shadowScoreMode_)
++                shadowScoreCandidates(trajFlag, lowestCostTrajIdx, gapTubes, gapTrajs,
++                                      gapTrajPoseCosts, gapTrajTerminalPoseCosts, sample);
+         }
+ 
+         if (externalSelectionMode())
+diff --git a/src/visualization/TrajectoryVisualizer.cpp b/src/visualization/TrajectoryVisualizer.cpp
+index bffd07bf..e8b72bd2 100644
+--- a/src/visualization/TrajectoryVisualizer.cpp
++++ b/src/visualization/TrajectoryVisualizer.cpp
+@@ -451,7 +451,9 @@ namespace dynamic_gap
+         globalPlanSnippetMarker.scale.y = 0.04; // 0.01;
+         globalPlanSnippetMarker.scale.z = 0.0001;
+         globalPlanSnippetMarker.color.a = 1;
+-        globalPlanSnippetMarker.color.r = 1.0;
++        globalPlanSnippetMarker.color.r = 0.5; // LOCAL ONLY: purple global plan (Abdel)
++        globalPlanSnippetMarker.color.g = 0.0;
++        globalPlanSnippetMarker.color.b = 0.5;
+         globalPlanSnippetMarker.lifetime = ros::Duration(0);
+ 
+         for (const geometry_msgs::PoseStamped & poseStamped : globalPlanSnippet) 
+-- 
+2.43.0
+

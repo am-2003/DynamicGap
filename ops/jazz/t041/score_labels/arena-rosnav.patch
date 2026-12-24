@@ -1,0 +1,14 @@
+diff --git a/arena_bringup/launch/start_trials.launch b/arena_bringup/launch/start_trials.launch
+index 0ea312876..1496f8102 100644
+--- a/arena_bringup/launch/start_trials.launch
++++ b/arena_bringup/launch/start_trials.launch
+@@ -199,6 +199,9 @@
+ 
+   <node type="il_goal_cursor" name="il_goal_cursor" pkg="dynamic_gap" ns="$(arg model)" output="screen" if="$(arg il_goal_cursor)" />
+ 
++  <!-- the learned gap scorer's score next to every candidate trajectory, in RViz -->
++  <node type="il_score_labels" name="il_score_labels" pkg="dynamic_gap" ns="$(arg model)" output="screen" if="$(arg learned_gap_scorer)" />
++
+   <include file="$(find arena_bringup)/launch/record_il.launch" if="$(arg record_il)">
+     <arg name="data_root" value="$(arg il_data_root)" />
+     <arg name="session" value="$(arg il_session)" />

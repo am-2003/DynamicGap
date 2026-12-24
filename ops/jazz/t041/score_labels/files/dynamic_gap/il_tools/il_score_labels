@@ -1,0 +1,130 @@
+#!/usr/bin/env python3
+"""Draw the learned gap scorer's score next to every candidate trajectory in RViz.
+
+    * 62% (2.1)     the trajectory the robot follows (larger, marked *)
+      31% (1.4)     an alternative
+      1% (-2.0) !   DynamicGap's own cost of this one is infinite (a pose too close to an obstacle)
+
+The number in brackets is the model's raw score. The percentage is the softmax of the raw
+scores over this tick's candidates, as in training: how the model splits its preference
+between them. It says nothing about whether all of them are bad, and raw scores are not
+comparable between ticks. Colour: red (0%) over orange to green (100%).
+
+Only this file is needed to use it in another workspace: the planner has to publish
+ManualGapSample with model_score (schema 3 on). It reads what the planner used and does not
+run the model itself.
+
+  live:    started by start_trials.launch with learned_gap_scorer:=true, or
+           rosrun dynamic_gap il_score_labels __ns:=/rto
+  replay:  rosbag play --clock SESSION_DIR/session_0.bag
+           rosrun dynamic_gap il_score_labels __ns:=/rto _paths:=true
+
+Subscribes manual_gap_sample, publishes model_score_labels (visualization_msgs/MarkerArray).
+Parameters: ~text_size (m, 0.28), ~paths (false; also draw the trajectories, which a
+recorded session has no markers for).
+"""
+
+import math
+
+CHAR_WIDTH = 0.42  # of the text height, RViz's font
+
+
+def softmax(scores):
+    top = max(scores)
+    weights = [math.exp(s - top) for s in scores]
+    total = sum(weights)
+    return [w / total for w in weights]
+
+
+def label_text(prob, score, chosen, infinite_cost):
+    return "{}{:.0f}% ({:.1f}){}".format("* " if chosen else "", 100.0 * prob, score, " !" if infinite_cost else "")
+
+
+def label_color(prob):
+    """Red over orange to green, dark enough for the white map."""
+    low, mid, high = (0.75, 0.0, 0.0), (0.85, 0.45, 0.0), (0.0, 0.5, 0.0)
+    a, b, t = (low, mid, 2.0 * prob) if prob < 0.5 else (mid, high, 2.0 * prob - 1.0)
+    return tuple(x + (y - x) * t for x, y in zip(a, b))
+
+
+def scored_candidates(sample):
+    """[(position in candidates[], candidate, probability)], most probable first; empty when the
+    scorer did not run this tick. Candidates without a score (infeasible) were no options."""
+    options = [(i, c) for i, c in enumerate(sample.candidates) if math.isfinite(c.model_score)]
+    if not options:
+        return []
+    probs = softmax([c.model_score for _, c in options])
+    return sorted(((i, c, p) for (i, c), p in zip(options, probs)), key=lambda o: -o[2])
+
+
+def past_end(rx, ry, ex, ey, width, height, gap=0.1):
+    """Centre of a label just past a trajectory's end (ex, ey), seen from the robot (rx, ry), so the
+    line does not run through the text."""
+    d = math.hypot(ex - rx, ey - ry)
+    ux, uy = ((ex - rx) / d, (ey - ry) / d) if d > 1e-6 else (0.0, 1.0)
+    return ex + ux * (width / 2 + gap), ey + uy * (height / 2 + gap)
+
+
+def free_spot(x, y, width, height, taken):
+    """The spot nearest (x, y), moving up or down in rows, whose box overlaps none of taken."""
+    for step in range(2 * len(taken) + 3):
+        yy = y + (step + 1) // 2 * height * (1 if step % 2 else -1)
+        if all(abs(x - tx) >= (width + tw) / 2 or abs(yy - ty) >= (height + th) / 2 for tx, ty, tw, th in taken):
+            break
+    return x, yy
+
+
+def markers(sample, text_size=0.28, paths=False):
+    from geometry_msgs.msg import Point
+    from std_msgs.msg import ColorRGBA
+    from visualization_msgs.msg import Marker, MarkerArray
+
+    def marker(**fields):
+        m = Marker(**fields)
+        m.header.frame_id = sample.header.frame_id  # stamp 0: the latest transform
+        m.pose.orientation.w = 1.0
+        return m
+
+    # one message holds the clear and every label, so all candidates show at once and none lingers
+    out = MarkerArray(markers=[marker(action=Marker.DELETEALL)])
+    robot = sample.robot_pose_odom.position
+    taken = []
+    for i, c, prob in scored_candidates(sample):
+        chosen = i == sample.selected_idx
+        color = ColorRGBA(*label_color(prob), 1.0)
+        end = c.terminal_pose.position
+
+        text = marker(type=Marker.TEXT_VIEW_FACING, ns="score", id=i, color=color)
+        text.text = label_text(prob, c.model_score, chosen, math.isinf(c.dg_cost))
+        text.scale.z = text_size * (1.4 if chosen else 1.0)
+        width = CHAR_WIDTH * text.scale.z * len(text.text)
+        x, y = past_end(robot.x, robot.y, end.x, end.y, width, text.scale.z)
+        x, y = free_spot(x, y, width, text.scale.z, taken)
+        taken.append((x, y, width, text.scale.z))
+        text.pose.position = Point(x, y, 1.0)  # above the other markers
+        out.markers.append(text)
+
+        if paths:
+            line = marker(type=Marker.LINE_STRIP, ns="path", id=i, color=color)
+            line.scale.x = 0.08 if chosen else 0.03
+            line.points = list(c.path)
+            out.markers.append(line)
+    return out
+
+
+def main():
+    import rospy
+    from manual_gap_msgs.msg import ManualGapSample
+    from visualization_msgs.msg import MarkerArray
+
+    rospy.init_node("il_score_labels")
+    text_size = float(rospy.get_param("~text_size", 0.28))
+    paths = bool(rospy.get_param("~paths", False))
+    pub = rospy.Publisher("model_score_labels", MarkerArray, queue_size=1)
+    rospy.Subscriber("manual_gap_sample", ManualGapSample,
+                     lambda s: pub.publish(markers(s, text_size, paths)), queue_size=1, buff_size=2 ** 24)
+    rospy.spin()
+
+
+if __name__ == "__main__":
+    main()
