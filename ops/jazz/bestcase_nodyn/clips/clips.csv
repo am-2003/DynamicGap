@@ -1,0 +1,4 @@
+clip,stage,episode,result,contacts,first_contact_t,contact_len_s,min_m,video_from_s,length_s,rtf,rtf_estimated,bytes
+t043_jazz_bestcase_nodyn_il_crowd_v5a_035p_mixed_edge_1_ep00_contact_t36.5.mp4,il_crowd_v5a_035p_mixed_edge_1,0,GOAL,1,36.46,0.24,0.53,461.58,12.0,0.973,0,1265012
+t043_jazz_bestcase_nodyn_il_crowd_v5b_035p_route_scatter_0_ep03_contact_t49.7.mp4,il_crowd_v5b_035p_route_scatter_0,3,GOAL,1,49.7,0.09,0.542,931.16,12.0,0.96,0,1501051
+t043_jazz_bestcase_nodyn_il_crowd_v5b_035p_route_scatter_1_ep02_contact_t18.2.mp4,il_crowd_v5b_035p_route_scatter_1,2,GOAL,1,18.25,0.23,0.517,1166.29,12.0,0.957,0,1177586

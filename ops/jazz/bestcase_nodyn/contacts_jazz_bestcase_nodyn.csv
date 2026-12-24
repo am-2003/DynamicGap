@@ -1,0 +1,4 @@
+run,stage,episode,session_episode,contact,t,t_end,length_s,sim_time,ped_id,other_peds,min_m,robot_speed_at_start,robot_speed_at_min,ped_speed_at_min
+jazz_bestcase_nodyn,il_crowd_v5a_035p_mixed_edge_1,0,10,1,36.46,36.7,0.24,450.33,agent5,,0.53,0.75,0.75,0.17
+jazz_bestcase_nodyn,il_crowd_v5b_035p_route_scatter_0,3,18,1,49.7,49.79,0.09,897.565,agent23,,0.542,0.14,0.14,0.17
+jazz_bestcase_nodyn,il_crowd_v5b_035p_route_scatter_1,2,22,1,18.25,18.48,0.23,1119.615,agent10,,0.517,0.75,0.41,0.17

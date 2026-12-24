@@ -1,0 +1,103 @@
+bf is alive. The still is black, so I'm trying other offsets:
+11:36:56 RUN Bash: cd /home/zaro/ops_dynamicgap; docker exec il_aditya bash -c 'V=/root/il_data/bestcase_nodyn_rec/video; cp $V/screen.mkv /tmp/t044_part.mkv; ls -la $V/screen.mkv; for t in 30 60 100 140; do ffmpeg -loglevel error -y -ss $t -i /tmp/t044_part.mkv -frames:v 1 /tmp/t044_s$t.jpg; python3 -c "from PIL import Image,ImageStat; im=Image.open(\"/tmp/t044_s$t.jpg\").convert(\"L\"); print($t, \"luma\", ImageStat.Stat(im).mean[0])"; done; cat $V/video_start_wall.txt; date +%s'
+11:36:57   -> -rw-r--r-- 1 root root 35784388 Dec 24 10:36 /root/il_data/bestcase_nodyn_rec/video/screen.mkv 30 luma 191.1175755102041 60 luma 191.90361836734695 100 luma 190.12684965986395 Traceback (most recent call last): File "<string>", line 1, in <module> File "/usr/lib/python3/dist-packages/PIL/Image.py",  ...
+11:37:00 RUN Bash: cd /home/zaro/ops_dynamicgap; docker cp il_aditya:/tmp/t044_s100.jpg ops/jazz/t044/recording_check.jpg
+11:37:00   -> (Bash completed with no output)
+11:37:00 RUN Read: /home/zaro/ops_dynamicgap/ops/jazz/t044/recording_check.jpg
+11:37:00   -> 
+11:37:02 AGENT: Recording is good. I'm writing the interim report now, then waiting for the run to finish (about 50 episodes, roughly 45 min).
+11:37:04 RUN Bash: sleep 240; date; docker exec il_aditya bash -c 'grep -h "^reset" /root/il_data/bestcase_nodyn_rec/il_gap_selection/dgap_*/episodes.csv | tail -2 | cut -d, -f1-4,8; tail -3 /root/il_data/bestcase_nodyn_rec/il_score_labels.log'; cat /tmp/t044_watchdog.log
+11:39:04   -> Command did not complete within its 120s timeout and was moved to the background (ID: b3x9ktt75). Output is being written to: /tmp/claude-1001/-home-zaro-ops-dynamicgap/0a733225-d722-4848-8243-5e08e2f72654/tasks/b3x9ktt75.output. You will be notified when it completes. If it is still running after 1 ...
+11:39:20 RUN Write: /home/zaro/ops_dynamicgap/ops/jazz/done/T044_restart_best_case_v5_run.md
+11:39:20   -> File created successfully at: /home/zaro/ops_dynamicgap/ops/jazz/done/T044_restart_best_case_v5_run.md (file state is current in your context — no need to Read it back)
+11:39:21 AGENT: Interim report is written. Next I'm updating T043's status line to point here.
+11:39:23 RUN Edit: /home/zaro/ops_dynamicgap/ops/jazz/done/T043_best_case_v5_dg_nodyn_labels.md
+11:39:23   -> The file /home/zaro/ops_dynamicgap/ops/jazz/done/T043_best_case_v5_dg_nodyn_labels.md has been updated successfully. You may not have seen this part of the file. Its first lines and the lines around your edit: 1 # T043: DynamicGap on best_case_MGS_scenarios_1221_v5, all 10 stages, no dynamic agents  ...
+11:39:23 RUN Read: /tmp/claude-1001/-home-zaro-ops-dynamicgap/0a733225-d722-4848-8243-5e08e2f72654/tasks/b3x9ktt75.output
+11:39:23   -> <system-reminder>Warning: the file exists but the contents are empty.</system-reminder>
+11:39:26 AGENT: While it runs, I'm preparing the post-run steps.
+11:39:27 RUN Bash: cd /home/zaro/ops_dynamicgap; sed -n 1,40p ops/jazz/ewan_analysis/score_t038.py; grep -n "argv\|add_argument\|il_data\|/root/share" ops/jazz/ewan_analysis/score_t038.py | head -20; echo ----; grep -n "argv\|il_data\|/root/share\|OUT\|clips" ops/jazz/t043/make_clips_t043.py | head -30
+11:39:27   -> # T038 (jazz): per-episode + per-contact scoring for the Ewan-replication runs. # Contact/result logic is the T016 scorer (ops/silverbolt/t016/score_positions_v2_contacts.py) unchanged: # contact = robot-to-ped centre <= 0.55 m, contacts separated by > 0.5 s, samples from reset+0.3 s to # episode en ...
+11:39:30 RUN Bash: cd /home/zaro/ops_dynamicgap; grep -h -o "score_t038.py [^;|&'\"]*" ops/jazz/done/T04[0-2]*.log | sort -u | head; grep -h -o "make_clips_t04[0-9].py [^;|&'\"]*" ops/jazz/done/T04[0-2]*.log | sort -u | head; grep -h -o "rclone [^;|&'\"]*copy[^;|&'\"]*" ops/jazz/done/T04[0-2]*.log | sort -u | head; ls ops/jazz/t041 ops/jazz/t042
+11:39:30   -> score_t038.py ~/aditya_il_share/t042/ score_t038.py jazz_ff0_rec /root/il_data/ewan_v6v11_rec/il_gap_selection/dgap_26* . 2> score_t038.py ops/jazz/ewan_v6v11_rec: attempt2_mbf_crash clips contacts_jazz_ff0_rec.csv episodes_jazz_ff0_rec.csv ewan_daniel_v6v11_r ... make_clips_t040.py make_clips_t040. ...
+11:39:33 RUN Bash: cd /home/zaro/ops_dynamicgap; grep -h "score_t038.py jazz_ff0_rec\|make_clips_t040.py /root/il_data\|rclone --config ~/aditya_rclone.conf copy ~/aditya_il_share/ewan_v6v11_rec_t040" ops/jazz/done/T040*.log | cut -c1-1200
+11:39:33   -> 17:19:55 RUN Bash: docker exec il_aditya bash -ic 'grep -c "has died" /root/il_data/ewan_v6v11_rec_launch.log; grep "has died" /root/il_data/ewan_v6v11_rec_launch.log | cut -c1-90; ls /root/il_data/ewan_v6v11_rec/il_gap_selection/; mkdir -p /root/il_data/ewan_v6v11_rec/scored; cd /root/il_data/ewan_ ...
+11:39:36 RUN Bash: cd /home/zaro/ops_dynamicgap; rclone --config ~/aditya_rclone.conf lsf gtonedrive:best_case_MGS_scenarios_1221_v5/ 2>&1 | head; rclone --config ~/aditya_rclone.conf lsf -R gtonedrive:best_case_MGS_scenarios_1221_v5/dg_nodyn_labels/ 2>&1 | head; git fetch -q origin ops 2>&1 | tail -2; git ls-tree -r --name-only origin/ops ops/silverbolt/ | grep -i "t027\|parity" | head
+11:39:38   -> best_case_MGS_scenarios_1221_v5.yaml mgs_train_1222.yaml mgs_v5_noncompliant.mp4 scenarios/ 2026/12/24 11:39:37 ERROR : error listing: directory not found 2026/12/24 11:39:37 NOTICE: Failed to lsf with 2 errors: last error was: error in ListJSON: directory not found ops/silverbolt/_discarded/parity_ ...
+11:39:39 AGENT: The upload target is new (nothing there to overwrite), and silverbolt's T027 parity file doesn't exist yet. Checking run progress:
+11:39:40 RUN Bash: cat /tmp/claude-1001/-home-zaro-ops-dynamicgap/0a733225-d722-4848-8243-5e08e2f72654/tasks/b3x9ktt75.output
+11:39:40   -> (Bash completed with no output)
+11:39:42 RUN Bash: date; docker exec il_aditya bash -c 'grep -h "^reset" /root/il_data/bestcase_nodyn_rec/il_gap_selection/dgap_*/episodes.csv | tail -2 | cut -d, -f1-4,8; tail -3 /root/il_data/bestcase_nodyn_rec/il_score_labels.log; pgrep -f lib/mbf_costmap_nav/mbf_costmap_nav'; cat /tmp/t044_watchdog.log
+11:39:42   -> Thu Dec 24 11:39:42 AM EST 2026 reset,5,1798130307.268,211.865,"[6.772 reset,6,1798130341.566,244.365,"[6.772 Thu Dec 24 10:34:51 CST 2026 started labels node 3326857 (master 3325351) 3327458 3339355
+11:39:45 AGENT: Episode 6 at 11:39 with mbf alive. Waiting for the run to end:
+11:39:47 RUN Bash: until docker exec il_aditya test -e /root/il_data/bestcase_nodyn_rec/video/video_done || ! pgrep -f t044_watchdog >/dev/null; do sleep 30; done; date; cat /tmp/t044_watchdog.log; docker exec il_aditya bash -c 'grep -h "^reset" /root/il_data/bestcase_nodyn_rec/il_gap_selection/dgap_*/episodes.csv | wc -l; ls /root/il_data/bestcase_nodyn_rec/il_gap_selection/'
+11:39:47   -> Command running in background with ID: bc6a945sd. Output is being written to: /tmp/claude-1001/-home-zaro-ops-dynamicgap/0a733225-d722-4848-8243-5e08e2f72654/tasks/bc6a945sd.output. You will be notified when it completes. To check interim output, use Read on that file path.
+11:39:49 AGENT: I'll be notified when the run ends or the watchdog stops it.
+11:39:50 RUN Bash: sleep 110; cat /tmp/claude-1001/-home-zaro-ops-dynamicgap/0a733225-d722-4848-8243-5e08e2f72654/tasks/b3x9ktt75.output
+11:41:40   -> Thu Dec 24 11:41:04 AM EST 2026 reset,8,1798130437.918,335.865,"[6.772 reset,9,1798130463.837,359.865,"[6.772 Thu Dec 24 10:34:51 CST 2026 started labels node 3326857 (master 3325351) [exited with code 0]
+11:41:41 AGENT: That was the earlier progress check (episode 9 at 11:41). I'm still waiting on the run's end.
+11:41:42 RUN Bash: sleep 100; date; docker exec il_aditya bash -c 'grep -h "^reset" /root/il_data/bestcase_nodyn_rec/il_gap_selection/dgap_*/episodes.csv | tail -1 | cut -d, -f1-4,8-9'; cat /tmp/t044_watchdog.log
+11:43:23   -> Thu Dec 24 11:43:23 AM EST 2026 reset,12,1798130589.599,478.360,"[24.822, 7.521
+11:43:23 AGENT: Stage 3 is running normally this time (episode 12). Waiting for the run to finish.
+11:43:24 RUN Bash: sleep 1; cat /tmp/claude-1001/-home-zaro-ops-dynamicgap/0a733225-d722-4848-8243-5e08e2f72654/tasks/bc6a945sd.output
+11:43:25   -> (Bash completed with no output)
+11:43:28 RUN Bash: sleep 580; date; docker exec il_aditya bash -c 'grep -h "^reset" /root/il_data/bestcase_nodyn_rec/il_gap_selection/dgap_*/episodes.csv | tail -1 | cut -d, -f1-4,8-9'; cat /tmp/t044_watchdog.log
+11:53:08   -> Thu Dec 24 11:53:08 AM EST 2026 reset,20,1798131122.852,986.865,"[18.347, 19.938
+11:53:10 RUN Bash: sleep 590; date; docker exec il_aditya bash -c 'grep -h "^reset" /root/il_data/bestcase_nodyn_rec/il_gap_selection/dgap_*/episodes.csv | tail -1 | cut -d, -f1-4,8-9'; cat /tmp/t044_watchdog.log
+12:03:00   -> Thu Dec 24 12:03:00 PM EST 2026 reset,33,1798131743.318,1566.865,"[29.147, 5.752
+12:03:04 RUN Bash: sleep 590; date; docker exec il_aditya bash -c 'grep -h "^reset" /root/il_data/bestcase_nodyn_rec/il_gap_selection/dgap_*/episodes.csv | tail -1 | cut -d, -f1-4,8-9'; cat /tmp/t044_watchdog.log
+12:12:54   -> Thu Dec 24 12:12:54 PM EST 2026 reset,33,1798131743.318,1566.865,"[29.147, 5.752 Thu Dec 24 12:04:16 PM EST 2026 mbf_costmap_nav process gone for 60s -> stopping run
+12:13:01 AGENT: The watchdog stopped the run at 12:04:16: mbf_costmap_nav was gone for 60 s, during episode 33. Investigating:
+12:13:03 RUN Bash: docker exec il_aditya bash -c 'pgrep -af "roslaunch|rosmaster|rviz|ffmpeg|record_view|labels|il_score" | cut -c1-120; D=/root/il_data/bestcase_nodyn_rec; ls -la --time-style=+%T $D/video; ls $D/il_gap_selection; L=$(ls -td /root/.ros/log/*/ | head -1); echo $L; grep -h "move_base_flex-5\]" $L/task_generator_node-8.log | grep -v "env\[\|start w\|cwd\|starting\|launched" | cut -c1-200; grep -h "S \[\|E \[" $L/task_generator_node-8.log | tail -3; grep -n "has died" /root/il_data/bestcase_nodyn_rec_launch.log | cut -c1-200'
+12:13:03   -> 3387808 bash -c pgrep -af "roslaunch|rosmaster|rviz|ffmpeg|record_view|labels|il_score" | cut -c1-120; D=/root/il_data/b total 537920 drwxr-xr-x 2 root root 4096 11:04:33 . drwxr-xr-x 4 root root 4096 10:34:51 .. -rw-r--r-- 1 root root 0 10:34:51 ffmpeg.log -rw-r--r-- 1 root root 0 10:34:40 record_v ...
+12:13:06 AGENT: mbf segfaulted again (exit -11) at 12:03:20 EST, in stage 7, episode 4/5. Everything is stopped cleanly. Checking which episodes are complete and what mbf logged:
+12:13:09 RUN Bash: docker exec il_aditya bash -c 'D=/root/il_data/bestcase_nodyn_rec/il_gap_selection/dgap_*; grep -E "^(reset)" $D/episodes.csv | cut -d, -f2,4,8 | awk -F, "{print \$3}" | uniq -c; grep -c "^begin" $D/episodes.csv; grep "^reset" $D/episodes.csv | tail -1 | cut -c1-140; L=/root/.ros/log/ef8e7034-ffb7-11f1-a007-1e5dd4d65022; ls $L | grep move_base_flex; tail -5 $L/rto-move_base_flex-5*.log 2>/dev/null | cut -c1-250; tail -12 $L/rosout.log | grep -i "rto/move_base_flex\|DynamicGap" | cut -c1-250'
+12:13:09   -> 5 "[24.536 5 "[6.772 5 "[24.822 5 "[9.11 5 "[18.347 5 "[29.332 4 "[29.147 34 reset,33,1798131743.318,1566.865,"[10.964, 4.337, 0.023]","[29.147, 5.752, 0.023]",110.0,il_crowd_v1_050p_mixed_0_lite_fg3,6,il_crowd_v1_050 rto-move_base_flex-5-stdout.log 1500.240000000 ERROR /rto/move_base_legacy_relay [ ...
+12:13:17 RUN Bash: cd /home/zaro/ops_dynamicgap/ops/jazz; docker exec il_aditya mkdir -p /root/il_data/bestcase_nodyn_rec/scored; docker cp ewan_analysis/score_t038.py il_aditya:/root/il_data/bestcase_nodyn_rec/scored/; docker cp t043/make_clips_t043.py il_aditya:/root/il_data/bestcase_nodyn_rec/scored/; docker exec il_aditya bash -ic 'cd /root/il_data/bestcase_nodyn_rec/scored; python3 score_t038.py jazz_bestcase_nodyn /root/il_data/bestcase_nodyn_rec/il_gap_selection/dgap_26* . 2>&1 | grep -v "Characters replaced" | tail -45; ls; head -3 episodes_jazz_bestcase_nodyn.csv; wc -l *.csv' 2>&1 | grep -v "job contro ...
+12:14:25   -> jazz_bestcase_nodyn il_crowd_v5a_035p_mixed_edge_2 0 dgap_26-12-24_10-34-47_il_crowd_v5a_035p_mixed_edge_2 0 il_crowd_v5a_035p_mixed_edge_2.json GOAL 34.5 0.78 0 0 0.773 5.35 39.855 jazz_bestcase_nodyn il_crowd_v5a_035p_mixed_edge_2 1 dgap_26-12-24_10-34-47_il_crowd_v5a_035p_mixed_edge_2 1 il_crowd_ ...
+12:14:28 AGENT: 33 complete episodes: 32 GOAL and 1 TIMEOUT, with 3 contacts. Episode 34 is CUT_OFF. Making clips and the full video now:
+12:14:30 RUN Bash: cd /home/zaro/ops_dynamicgap/ops/jazz; time docker exec il_aditya bash -ic 'cd /root/il_data/bestcase_nodyn_rec/scored; cat contacts_jazz_bestcase_nodyn.csv; python3 make_clips_t043.py /root/il_data/bestcase_nodyn_rec . jazz_bestcase_nodyn /root/il_data/bestcase_nodyn_rec/clips /root/il_data/bestcase_nodyn_rec/full 2>&1 | tail -15; ls -l /root/il_data/bestcase_nodyn_rec/clips /root/il_data/bestcase_nodyn_rec/full' 2>&1 | grep -v "job control\|terminal process\|tcsetattr"
+12:17:20   -> run,stage,episode,session_episode,contact,t,t_end,length_s,sim_time,ped_id,other_peds,min_m,robot_speed_at_start,robot_speed_at_min,ped_speed_at_min jazz_bestcase_nodyn,il_crowd_v5a_035p_mixed_edge_1,0,10,1,36.46,36.7,0.24,450.33,agent5,,0.53,0.75,0.75,0.17 jazz_bestcase_nodyn,il_crowd_v5b_035p_rout ...
+12:17:25 RUN Bash: cd /home/zaro/ops_dynamicgap/ops/jazz; mkdir -p bestcase_nodyn/clips; for f in $(docker exec il_aditya bash -c 'ls /root/il_data/bestcase_nodyn_rec/clips/'); do docker cp il_aditya:/root/il_data/bestcase_nodyn_rec/clips/$f bestcase_nodyn/clips/; done; docker cp il_aditya:/root/il_data/bestcase_nodyn_rec/scored/episodes_jazz_bestcase_nodyn.csv bestcase_nodyn/; docker cp il_aditya:/root/il_data/bestcase_nodyn_rec/scored/contacts_jazz_bestcase_nodyn.csv bestcase_nodyn/; ls -la bestcase_nodyn bestcase_nodyn/clips; cat bestcase_nodyn/clips/clips.csv; ffmpeg -loglevel error -y -ss 6 -i bestcase_nody ...
+12:17:25   -> Exit code 127 bestcase_nodyn: total 24 drwxrwxr-x 3 zaro zaro 4096 Dec 24 12:17 . drwxrwxr-x 33 zaro zaro 4096 Dec 24 12:17 .. drwxrwxr-x 2 zaro zaro 4096 Dec 24 12:17 clips -rw-r--r-- 1 zaro zaro 494 Dec 24 12:14 contacts_jazz_bestcase_nodyn.csv -rw-r--r-- 1 zaro zaro 6724 Dec 24 12:14 episodes_jaz ...
+12:17:27 RUN Bash: cd /home/zaro/ops_dynamicgap/ops/jazz; docker exec il_aditya ffmpeg -loglevel error -y -ss 6 -i /root/il_data/bestcase_nodyn_rec/clips/t043_jazz_bestcase_nodyn_il_crowd_v5a_035p_mixed_edge_1_ep00_contact_t36.5.mp4 -frames:v 1 /tmp/t044_clipframe.jpg && docker cp il_aditya:/tmp/t044_clipframe.jpg t044/clip_frame_check.jpg
+12:17:28   -> (Bash completed with no output)
+12:17:28 RUN Read: /home/zaro/ops_dynamicgap/ops/jazz/t044/clip_frame_check.jpg
+12:17:28   -> 
+12:17:29 AGENT: The clip overlay is correct. Building the per-stage table:
+12:17:34 RUN Bash: cd /home/zaro/ops_dynamicgap/ops/jazz; python3 -I - bestcase_nodyn/episodes_jazz_bestcase_nodyn.csv <<'EOF' import csv,sys from collections import OrderedDict S=OrderedDict() for r in csv.DictReader(open(sys.argv[1])): S.setdefault(r["stage"],[]).append(r) print("| # | stage | episodes | goals | contact eps | contacts | mean time s (all / goal) |\n|---|---|---|---|---|---|---|") tot=[0,0,0,0] for i,(s,rs) in enumerate(S.items(),1): ok=[r for r in rs if r["result"]!="CUT_OFF"]; cut=len(rs)-len(ok) g=[r for r in ok if r["result"]=="GOAL"]; ce=sum(int(r["contacts"])>0 for r in ok); c=sum(int(r["c ...
+12:17:34   -> | # | stage | episodes | goals | contact eps | contacts | mean time s (all / goal) | |---|---|---|---|---|---|---| | 1 | il_crowd_v5a_035p_mixed_edge_2 | 5 | 5 | 0 | 0 | 41.3 / 41.3 | | 2 | il_crowd_v5a_035p_mixed_edge_0 | 5 | 5 | 0 | 0 | 40.4 / 40.4 | | 3 | il_crowd_v5a_035p_mixed_edge_1 | 5 | 5 |  ...
+12:17:39 RUN Bash: cd /home/zaro/ops_dynamicgap/ops/jazz; grep -A6 "^- name" t043/best_case_v5_all_nodyn_rec.yaml | grep -E "name|timeout" | tail -8; docker exec il_aditya pgrep -af "roslaunch|rosmaster|rviz|ffmpeg|labels" ; docker exec il_aditya du -sh /root/il_data/bestcase_nodyn_rec
+12:17:40   -> - name: il_crowd_v1_050p_mixed_0_lite_fg3 timeout: 110.0 - name: il_eval_v11_50ped_bottom_left_fg3 timeout: 110.0 - name: il_eval_sg11_50ped_fg3 timeout: 110.0 - name: il_eval_v3_50ped_bottom_left_fg3 timeout: 110.0 1.4G /root/il_data/bestcase_nodyn_rec
+12:17:40 AGENT: Writing the final report.
+12:18:09 RUN Write: /home/zaro/ops_dynamicgap/ops/jazz/done/T044_restart_best_case_v5_run.md
+12:18:09   -> The file /home/zaro/ops_dynamicgap/ops/jazz/done/T044_restart_best_case_v5_run.md has been updated successfully. (file state is current in your context — no need to Read it back)
+12:18:20 AGENT: I restarted the run, but it stopped again at stage 7 when move_base_flex crashed (exit -11) at 12:03 EST. 33 of the 50 episodes are complete, scored and clipped; stages 8–10 never ran. I've marked the report needs-human and held the OneDrive upload until you decide how to finish. **Was attempt 1 really stalled?** Yes, and clicking RViz didn't cause it. move_base_flex crashed at 11:27:14, the robot then sat out episode 9's 120 s timeout, and the reset into stage 3 at 11:29:38 never finished. After that the sim clock stopped and the recording froze on an empty map. The T043 watchdog missed it because the "has died" line only reached the launch log at shutdown. I moved attempt 1 to `/root/il_data/_discarded/t043_attempt1_stopped_by_hand/`. **The rerun:** T043's setup was all still in place. I ...
+12:18:20 DONE (success, 59 turns, 2735 s)
+I restarted the run, but it stopped again at stage 7 when move_base_flex crashed (exit -11) at 12:03 EST. 33 of the 50 episodes are complete, scored and clipped; stages 8–10 never ran. I've marked the report needs-human and held the OneDrive upload until you decide how to finish.
+
+**Was attempt 1 really stalled?** Yes, and clicking RViz didn't cause it. move_base_flex crashed at 11:27:14, the robot then sat out episode 9's 120 s timeout, and the reset into stage 3 at 11:29:38 never finished. After that the sim clock stopped and the recording froze on an empty map. The T043 watchdog missed it because the "has died" line only reached the launch log at shutdown. I moved attempt 1 to `/root/il_data/_discarded/t043_attempt1_stopped_by_hand/`.
+
+**The rerun:** T043's setup was all still in place. I relaunched at 11:34:40 with the same commands, and all start-up checks passed, including the new `ops/jazz/t044/recording_check.jpg`. The one change is the watchdog: `t044_watchdog.sh` also stops the run if the move_base_flex process has been gone for 60 s. That is what caught the second crash and stopped the run cleanly, so the container is now idle.
+
+| Stages | Episodes | Goals | Contacts |
+|---|---|---|---|
+| 1–6 | 30 | 29 (1 timeout, stage 4) | 3, all in stages 3–5 |
+| 7 | 3, plus 1 cut off by the crash | 3 | 0 |
+| 8–10 | not run | | |
+
+- **Scoring:** done under run name `jazz_bestcase_nodyn`; per-stage table in the report.
+- **Clips:** 3 contact clips, one per contact, in `ops/jazz/bestcase_nodyn/clips/`. I checked one frame and the overlay, including "global planner: static map only", is correct.
+- **Full video:** made, covering all 34 recorded episodes with the last one marked as cut off.
+- **Upload:** not done. Everything is ready in `/root/il_data/bestcase_nodyn_rec/{scored,clips,full}`. I held it so a partial set doesn't look like the finished result in `dg_nodyn_labels/jazz/`.
+- **Settings diff vs silverbolt:** not possible yet, because silverbolt's T027 parity file isn't on the `ops` branch.
+- **T043 report:** its status line now says it's superseded and points to the T044 report.
+
+Decision for you: how to finish stages 7–10. This crash has now hit jazz twice today, about 6 and 29 minutes into runs, so it may happen again.
+- **Resume (my suggestion):** run only the remaining 17 episodes (2 of stage 7, then 8–10) into a new folder, then score and upload both parts together.
+- **Full rerun:** the whole suite from stage 1.
+- **Accept 33/50:** I upload what exists now.
+
+Future runs on jazz should use the new watchdog; the old one can't see this crash.
+
+The full report is at `ops/jazz/done/T044_restart_best_case_v5_run.md`.

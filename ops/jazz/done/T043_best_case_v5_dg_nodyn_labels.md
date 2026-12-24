@@ -1,5 +1,5 @@
 # T043: DynamicGap on best_case_MGS_scenarios_1221_v5, all 10 stages, no dynamic agents in the global planner, recorded with softmax labels
-Status: partially-done (INTERIM). The run started at 11:21 EST and all start-up checks passed. Scoring, clips, upload and the parity diff come after the run; this report is updated then.
+Status: superseded by T044 (`ops/jazz/done/T044_restart_best_case_v5_run.md`). Attempt 1 (started 11:21 EST) stalled after move_base_flex segfaulted at 11:27:14, and Aditya stopped it at 11:31. T044 restarted the run and does the scoring, clips, upload and parity diff.
 When: 2026-12-24 11:20– EST on jazz
 
 ## Done
