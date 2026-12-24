@@ -1,0 +1,102 @@
+# best_case_v5_all_nodyn_rec (T043 jazz): DynamicGap, global costmap static map only (41b5849), all 10 stages of best_case_MGS_scenarios_1221_v5.yaml in file order, 5 episodes each, timeouts as in the file, screen recorded with score labels.
+stages:
+- name: il_crowd_v5a_035p_mixed_edge_2
+  episodes: 5
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: il_crowd_v5a_035p_mixed_edge_2.json
+- name: il_crowd_v5a_035p_mixed_edge_0
+  episodes: 5
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: il_crowd_v5a_035p_mixed_edge_0.json
+- name: il_crowd_v5a_035p_mixed_edge_1
+  episodes: 5
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: il_crowd_v5a_035p_mixed_edge_1.json
+- name: il_crowd_v5b_035p_route_scatter_0
+  episodes: 5
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: il_crowd_v5b_035p_route_scatter_0.json
+- name: il_crowd_v5b_035p_route_scatter_1
+  episodes: 5
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: il_crowd_v5b_035p_route_scatter_1.json
+- name: il_snapshots_v2_09_lite_fg3
+  episodes: 5
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 60.0
+  config:
+    SCENARIO:
+      file: il_snapshots_v2_09_lite_fg3.json
+- name: il_crowd_v1_050p_mixed_0_lite_fg3
+  episodes: 5
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 110.0
+  config:
+    SCENARIO:
+      file: il_crowd_v1_050p_mixed_0_lite_fg3.json
+- name: il_eval_v11_50ped_bottom_left_fg3
+  episodes: 5
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 110.0
+  config:
+    SCENARIO:
+      file: 0_50ped_middle_start_v11_fg3.json
+- name: il_eval_sg11_50ped_fg3
+  episodes: 5
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 110.0
+  config:
+    SCENARIO:
+      file: smartgap_scenario11_fg3.json
+- name: il_eval_v3_50ped_bottom_left_fg3
+  episodes: 5
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 110.0
+  config:
+    SCENARIO:
+      file: 0_50ped_middle_start_v3_fg3.json

@@ -27,3 +27,11 @@ mkdir -p launch/_discarded configs/benchmark/suites/_discarded
 mv launch/start_trials_t041_shadow.launch launch/_discarded/
 mv configs/benchmark/suites/ewan_daniel_v2v6_nodyn_rec.yaml configs/benchmark/suites/_discarded/
 ```
+
+## T043 additions (2026-12-24, jazz)
+No code/config change beyond the T041/T042 state above. New untracked files only:
+```bash
+cd /root/arena_ws/src/arena/arena-rosnav/arena_bringup
+mv configs/benchmark/suites/best_case_v5_all_nodyn_rec.yaml configs/benchmark/suites/_discarded/   # md5 c33374349ca8...
+# host share helpers (harmless): ~/aditya_il_share/t043/{labels_keeper.sh,make_clips_t043.py}
+```
