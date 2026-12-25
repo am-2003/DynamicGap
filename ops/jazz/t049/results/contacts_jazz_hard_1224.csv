@@ -1,0 +1,17 @@
+run,stage,episode,session_episode,contact,t,t_end,length_s,sim_time,ped_id,other_peds,min_m,robot_speed_at_start,robot_speed_at_min,ped_speed_at_min
+jazz_hard_1224,dean_clusters_6x4_tight_sp0.65_v7_nogroups,0,0,1,10.36,15.57,5.21,15.64,agent21,agent29|agent30,0.234,0.6,0.75,0.17
+jazz_hard_1224,dean_clusters_6x4_tight_sp0.65_v7_nogroups,0,0,2,16.2,21.97,5.77,21.475,agent30,agent32,0.455,0.64,0.72,0.55
+jazz_hard_1224,dean_clusters_6x4_tight_sp0.65_v7_nogroups,1,1,1,14.44,22.89,8.45,41.725,agent39,agent37,0.438,0.75,0.75,0.55
+jazz_hard_1224,dean_clusters_6x4_tight_sp0.65_v7_nogroups,1,1,2,24.09,34.77,10.68,51.375,agent37,agent39,0.418,0.75,0.71,0.55
+jazz_hard_1224,dean_clusters_6x4_tight_sp0.65_v7_nogroups,1,1,3,36.75,37.52,0.77,64.03,agent38,agent37,0.478,0.53,0.75,0.52
+jazz_hard_1224,dean_clusters_6x4_tight_sp0.65_v7_nogroups,1,1,4,41.26,41.8,0.54,68.54,agent38,,0.476,0.59,0.71,0.72
+jazz_hard_1224,dean_clusters_6x4_tight_sp0.65_v7_nogroups,2,2,1,10.06,11.06,1.0,97.845,agent31,,0.038,0.21,0.63,0.54
+jazz_hard_1224,col_headon_v6_1,0,3,1,6.16,6.56,0.4,163.44,agent5,,0.468,0.75,0.54,0.17
+jazz_hard_1224,col_headon_v6_1,1,4,1,5.75,6.16,0.41,171.04,agent5,,0.467,0.75,0.49,0.17
+jazz_hard_1224,amended_1224_10_boxedin_bc4v3bc8,0,6,1,76.39,77.16,0.78,264.67,agent0,,0.505,0.08,0.12,0.21
+jazz_hard_1224,amended_1224_10_boxedin_bc4v3bc8,1,7,1,28.62,32.46,3.84,337.91,agent34,agent37|agent39|agent40|agent48,0.039,0.58,0.72,0.17
+jazz_hard_1224,amended_1224_10_boxedin_bc4v3bc8,2,8,1,5.65,6.07,0.42,379.94,agent16,,0.493,0.0,0.3,0.17
+jazz_hard_1224,amended_1224_10_boxedin_bc4v3bc8,2,8,2,72.69,73.21,0.53,446.97,agent44,,0.476,0.17,0.53,0.17
+jazz_hard_1224,amended_1224_10_boxedin_bc4v3bc8,2,8,3,91.59,93.53,1.94,465.88,agent31,agent4,0.105,0.41,0.77,0.17
+jazz_hard_1224,amended_1224_10_boxedin_bc4v3bc8,2,8,4,98.47,99.07,0.6,472.76,agent37,,0.44,0.16,0.42,0.17
+jazz_hard_1224,amended_1224_8_crossstream_v4bc7,1,13,1,33.41,33.73,0.32,691.69,agent32,,0.535,0.75,0.74,0.17
