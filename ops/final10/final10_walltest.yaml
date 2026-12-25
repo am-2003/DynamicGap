@@ -1,0 +1,22 @@
+# wall-speed test: the two Dean v7 stages with wall vmax 0.62 (was 0.8), 3 episodes each
+stages:
+- name: dean_clusters_6x4_tight_sp0.65_v7_nogroups_w062
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: dean_clusters_6x4_tight_sp0.65_v7_nogroups_w062.json
+- name: dean_clusters_6x4_tight_sp0.65_v7_nogroups_m1_w062
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: dean_clusters_6x4_tight_sp0.65_v7_nogroups_m1_w062.json
