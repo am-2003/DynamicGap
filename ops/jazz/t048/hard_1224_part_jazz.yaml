@@ -1,0 +1,106 @@
+# hard_1224_part_jazz (T048 jazz, 2026-12-24): 7 of the 14 hard_1224 stages for jazz, ~949 s sim (other part ~948 s)
+# Built by ops/jazz/t048/make_suite_t048.py. gru_learn, 3 episodes per stage, each stage's own timeout, peds ascending
+# (RViz stale circles). Setup as T044/T046/T047/T037: DynamicGap, static-map global planner, ff 0, VMAX 0.25, projop off.
+# Evidence = all runs of the identical scenario file (same md5) on jazz/silverbolt today: T047, T037, T046, T045, T036, T035,
+# T043/T044, T032 (ops/jazz/t048/pooled_t048.csv). Contact episode = >= 1 ped centre <= 0.55 m (score_t038).
+# Stages (peds, timeout, md5, est. sim s for 3 eps):
+#   1. dean_clusters_6x4_tight_sp0.65_v7_nogroups (41 peds, 120 s, md5 a0b0a712, ~159 s): KEPT. Dean's v7 without groups: eastbound 0.8 m/s wall vs westbound clusters on the robot's line (~10 s). Pooled 13/13 = 100% (T036:10/10 T037:3/3), min 0.01 m
+#   2. col_headon_v6_1 (50 peds, 15 s, md5 90a2932b, ~24 s): KEPT. T045 draft, T3 head-on (agent5 meets the robot at ~5.8 s every episode). Pooled 6/6 = 100% (T037:3/3 T045:3/3), min 0.46 m
+#   3. amended_1224_10_boxedin_bc4v3bc8 (50 peds, 120 s, md5 8b5e81a0, ~272 s): KEPT. T046 amended, boxed in (grown from T045 bc4/v3/bc8 drafts). Pooled 6/8 = 75% (T046:4/5 T047:2/3), min 0.29 m
+#   4. amended_1224_9_pinned_v4bc7 (50 peds, 120 s, md5 66d33823, ~190 s): KEPT. T046 amended, pinned (grown from v4/bc7 drafts). Pooled 5/8 = 62% (T046:3/5 T047:2/3), min 0.36 m
+#   5. amended_1224_8_crossstream_v4bc7 (50 peds, 120 s, md5 0d4e7d36, ~159 s): KEPT. T046 amended, crossing stream (v4/bc7). Pooled 4/8 = 50% (T046:2/5 T047:2/3), min 0.38 m
+#   6. amended_1224_2_midcross_v6_h1 (50 peds, 120 s, md5 771cba8c, ~101 s): NEW, hardened once from amended_1224_2_midcross_v6 (pooled 3/8 = 38% (T046:2/5 T047:1/3), min 0.54 m): middle crossing: 3 clones each of agent38/9, 0.9 m ahead / 0.9, 1.8 m behind on the same path; the same number of far peds removed. Untested; estimate = source rate
+#   7. col_singlecross_v6_2_h1 (50 peds, 15 s, md5 5a06f30a, ~44 s): NEW, hardened once from col_singlecross_v6_2 (pooled 2/6 = 33% (T037:1/3 T045:1/3), min 0.45 m): single crossing (agent16 at ~5.5 s, both PCs): 3 clones of agent16, 0.9 m ahead / 0.9, 1.8 m behind on the same path; the same number of far peds removed. Untested; estimate = source rate
+# Expected contact-episode rate of hard_1224 (mean of stage estimates): 62%; without Dean's two stages 56%; the 7 kept stages alone 70%.
+# Removed from amended_v6v11_canon_1224 (rule: pooled rate < 40%, or 0 contacts in >= 5 episodes):
+#   amended_1224_3_latecross_v6: 1/8 = 12% (T046:1/5 T047:0/3), min 0.51 m
+#   amended_1224_4_turncross_v6: 0/8 = 0% (T046:0/5 T047:0/3), min 0.55 m (0 contacts in >= 5 episodes)
+#   amended_1224_6_cornerstop_v11: 2/8 = 25% (T046:2/5 T047:0/3), min 0.45 m
+#   amended_1224_7_swcross_v11: 0/8 = 0% (T046:0/5 T047:0/3), min 0.60 m (0 contacts in >= 5 episodes)
+#   col_singlecross_bc5_1: 1/6 = 17% (T037:0/3 T045:1/3), min 0.51 m
+#   col_crowdcross_v11_2: 1/6 = 17% (T037:0/3 T045:1/3), min 0.49 m
+#   canon_summer_2500_trapped: 0/8 = 0% (T035:0/5 T037:0/3), min 0.59 m (0 contacts in >= 5 episodes)
+#   canon_summer_2658_dense: 0/8 = 0% (T035:0/5 T037:0/3), min 0.58 m (0 contacts in >= 5 episodes)
+#   canon_summer_3533_dead_end: 0/8 = 0% (T035:0/5 T037:0/3), min 0.63 m (0 contacts in >= 5 episodes)
+#   il_crowd_v5a_035p_mixed_edge_1: 1/8 = 12% (T037:0/3 T043/T044:1/5), min 0.53 m
+#   il_crowd_v5b_035p_route_scatter_0: 1/8 = 12% (T037:0/3 T043/T044:1/5), min 0.54 m
+#   il_crowd_v5b_035p_route_scatter_1: 2/8 = 25% (T037:1/3 T043/T044:1/5), min 0.51 m
+#   il_crowd_v1_050p_mixed_0_lite_fg3: 3/11 = 27% (T032:2/5 T037:1/3 T043/T044:0/3), min 0.51 m
+#   0_50ped_middle_start_v11_fg3: 2/8 = 25% (T032:1/5 T037:1/3), min 0.42 m
+# Replaced by a hardened variant (30-40%; the original is removed, its _h1 goes in):
+#   amended_1224_1_startcrowd_v6: 3/8 = 38% (T046:2/5 T047:1/3), min 0.49 m -> replaced by amended_1224_1_startcrowd_v6_h1
+#   amended_1224_2_midcross_v6: 3/8 = 38% (T046:2/5 T047:1/3), min 0.54 m -> replaced by amended_1224_2_midcross_v6_h1
+#   col_stopped_v11_1: 2/6 = 33% (T037:0/3 T045:2/3), min 0.48 m -> replaced by col_stopped_v11_1_h1
+#   col_singlecross_v6_2: 2/6 = 33% (T037:1/3 T045:1/3), min 0.45 m -> replaced by col_singlecross_v6_2_h1
+# Not mirrored: col_headon_v6_1 (100%) - its head-on ped spawns 1.5 m from the goal, fg3 would remove the situation.
+stages:
+- name: dean_clusters_6x4_tight_sp0.65_v7_nogroups
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: dean_clusters_6x4_tight_sp0.65_v7_nogroups.json
+- name: col_headon_v6_1
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 15.0
+  config:
+    SCENARIO:
+      file: col_headon_v6_1.json
+- name: amended_1224_10_boxedin_bc4v3bc8
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: amended_1224_10_boxedin_bc4v3bc8.json
+- name: amended_1224_9_pinned_v4bc7
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: amended_1224_9_pinned_v4bc7.json
+- name: amended_1224_8_crossstream_v4bc7
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: amended_1224_8_crossstream_v4bc7.json
+- name: amended_1224_2_midcross_v6_h1
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: amended_1224_2_midcross_v6_h1.json
+- name: col_singlecross_v6_2_h1
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 15.0
+  config:
+    SCENARIO:
+      file: col_singlecross_v6_2_h1.json

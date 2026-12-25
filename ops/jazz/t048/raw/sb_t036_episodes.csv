@@ -1,0 +1,22 @@
+event,episode,wall_time,sim_time,start,goal,timeout,stage,stage_index,scenario_file,seed
+begin,0,1798149533.283,5.340,,,120.0,,,dean_clusters_6x4_tight_sp0.65_v7_nogroups.json,2082612835
+reset,0,1798149534.068,5.350,"[8.0, 12.0, 0.0]","[19.5, 12.0, 0.0]",120.0,abdel_v7_nogroups,0,dean_clusters_6x4_tight_sp0.65_v7_nogroups.json,2082612835
+begin,1,1798149695.139,126.355,"[8.0, 12.0, 0.0]","[19.5, 12.0, 0.0]",120.0,abdel_v7_nogroups,0,dean_clusters_6x4_tight_sp0.65_v7_nogroups.json,2082612835
+reset,1,1798149695.967,126.360,"[8.0, 12.0, 0.0]","[19.5, 12.0, 0.0]",120.0,abdel_v7_nogroups,0,dean_clusters_6x4_tight_sp0.65_v7_nogroups.json,2082612835
+begin,2,1798149731.887,153.850,"[8.0, 12.0, 0.0]","[19.5, 12.0, 0.0]",120.0,abdel_v7_nogroups,0,dean_clusters_6x4_tight_sp0.65_v7_nogroups.json,2082612835
+reset,2,1798149732.710,153.855,"[8.0, 12.0, 0.0]","[19.5, 12.0, 0.0]",120.0,abdel_v7_nogroups,0,dean_clusters_6x4_tight_sp0.65_v7_nogroups.json,2082612835
+begin,3,1798149759.927,174.850,"[8.0, 12.0, 0.0]","[19.5, 12.0, 0.0]",120.0,abdel_v7_nogroups,0,dean_clusters_6x4_tight_sp0.65_v7_nogroups.json,2082612835
+reset,3,1798149760.723,174.860,"[8.0, 12.0, 0.0]","[19.5, 12.0, 0.0]",120.0,abdel_v7_nogroups,0,dean_clusters_6x4_tight_sp0.65_v7_nogroups.json,2082612835
+begin,4,1798149793.086,199.850,"[8.0, 12.0, 0.0]","[19.5, 12.0, 0.0]",120.0,abdel_v7_nogroups,0,dean_clusters_6x4_tight_sp0.65_v7_nogroups.json,2082612835
+reset,4,1798149793.889,199.865,"[8.0, 12.0, 0.0]","[19.5, 12.0, 0.0]",120.0,abdel_v7_nogroups,0,dean_clusters_6x4_tight_sp0.65_v7_nogroups.json,2082612835
+begin,5,1798149880.732,265.850,"[8.0, 12.0, 0.0]","[19.5, 12.0, 0.0]",120.0,abdel_v7_nogroups,0,dean_clusters_6x4_tight_sp0.65_v7_nogroups.json,2082612835
+reset,5,1798149881.489,265.860,"[8.0, 12.0, 0.0]","[19.5, 12.0, 0.0]",120.0,abdel_v7_nogroups,0,dean_clusters_6x4_tight_sp0.65_v7_nogroups.json,2082612835
+begin,6,1798149909.126,287.350,"[8.0, 12.0, 0.0]","[19.5, 12.0, 0.0]",120.0,abdel_v7_nogroups,0,dean_clusters_6x4_tight_sp0.65_v7_nogroups.json,2082612835
+reset,6,1798149909.884,287.355,"[8.0, 12.0, 0.0]","[19.5, 12.0, 0.0]",120.0,abdel_v7_nogroups,0,dean_clusters_6x4_tight_sp0.65_v7_nogroups.json,2082612835
+begin,7,1798150000.577,356.350,"[8.0, 12.0, 0.0]","[19.5, 12.0, 0.0]",120.0,abdel_v7_nogroups,0,dean_clusters_6x4_tight_sp0.65_v7_nogroups.json,2082612835
+reset,7,1798150001.357,356.360,"[8.0, 12.0, 0.0]","[19.5, 12.0, 0.0]",120.0,abdel_v7_nogroups,0,dean_clusters_6x4_tight_sp0.65_v7_nogroups.json,2082612835
+begin,8,1798150038.893,385.350,"[8.0, 12.0, 0.0]","[19.5, 12.0, 0.0]",120.0,abdel_v7_nogroups,0,dean_clusters_6x4_tight_sp0.65_v7_nogroups.json,2082612835
+reset,8,1798150039.696,385.360,"[8.0, 12.0, 0.0]","[19.5, 12.0, 0.0]",120.0,abdel_v7_nogroups,0,dean_clusters_6x4_tight_sp0.65_v7_nogroups.json,2082612835
+begin,9,1798150072.053,409.850,"[8.0, 12.0, 0.0]","[19.5, 12.0, 0.0]",120.0,abdel_v7_nogroups,0,dean_clusters_6x4_tight_sp0.65_v7_nogroups.json,2082612835
+reset,9,1798150072.852,409.860,"[8.0, 12.0, 0.0]","[19.5, 12.0, 0.0]",120.0,abdel_v7_nogroups,0,dean_clusters_6x4_tight_sp0.65_v7_nogroups.json,2082612835
+begin,10,1798150165.099,479.850,"[8.0, 12.0, 0.0]","[19.5, 12.0, 0.0]",120.0,abdel_v7_nogroups,0,dean_clusters_6x4_tight_sp0.65_v7_nogroups.json,2082612835

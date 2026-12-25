@@ -1,0 +1,125 @@
+{
+ "amended_1224_1_startcrowd_v6_h1": {
+  "pushed": 0,
+  "goal_min": 3.049343044001445,
+  "start_min": 1.050053808145087,
+  "wall_min": 1.350000023841858,
+  "spawn_sep_min": 0.12869343417595125,
+  "peds": 50,
+  "route": 15.958085630801708,
+  "clone_sep_min": 0.599686584809099,
+  "clone_start_min": 3.3524744592613978,
+  "keys": [
+   "agent49",
+   "agent38",
+   "agent14"
+  ],
+  "clones": 9,
+  "dropped": [
+   "agent20",
+   "agent27",
+   "agent33",
+   "agent37",
+   "agent4",
+   "agent41",
+   "agent45",
+   "agent48",
+   "agent5"
+  ]
+ },
+ "amended_1224_2_midcross_v6_h1": {
+  "pushed": 0,
+  "goal_min": 3.050369321901859,
+  "start_min": 1.0500595221224376,
+  "wall_min": 0.6500000357627869,
+  "spawn_sep_min": 0.35345438178073263,
+  "peds": 50,
+  "route": 15.105807161485941,
+  "clone_sep_min": 0.8833232703829336,
+  "clone_start_min": 1.2952548011877825,
+  "keys": [
+   "agent38",
+   "agent9"
+  ],
+  "clones": 6,
+  "dropped": [
+   "agent26",
+   "agent4",
+   "agent45",
+   "agent46",
+   "agent48",
+   "agent5"
+  ]
+ },
+ "col_stopped_v11_1_h1": {
+  "pushed": 6,
+  "goal_min": 3.0499340976486686,
+  "start_min": 1.1926948478131358,
+  "wall_min": 0.9000000357627869,
+  "spawn_sep_min": 0.41720258867845,
+  "peds": 50,
+  "route": 5.728942834415439,
+  "clone_sep_min": 0.802673657223158,
+  "clone_start_min": 1.1926948478131358,
+  "keys": [
+   "agent26",
+   "agent11"
+  ],
+  "clones": 6,
+  "dropped": [
+   "agent12",
+   "agent13",
+   "agent24",
+   "agent29",
+   "agent40",
+   "agent5"
+  ]
+ },
+ "col_singlecross_v6_2_h1": {
+  "pushed": 6,
+  "goal_min": 3.0497601545039577,
+  "start_min": 1.3762285420670504,
+  "wall_min": 1.25,
+  "spawn_sep_min": 0.5462398740480228,
+  "peds": 50,
+  "route": 7.524027445457652,
+  "clone_sep_min": 0.8997877527506131,
+  "clone_start_min": 1.690444024509537,
+  "keys": [
+   "agent16"
+  ],
+  "clones": 3,
+  "dropped": [
+   "agent26",
+   "agent30",
+   "agent45"
+  ]
+ },
+ "dean_clusters_6x4_tight_sp0.65_v7_nogroups_m1": {
+  "pushed": 0,
+  "goal_min": 3.7021108843469284,
+  "start_min": 5.005059939701022,
+  "wall_min": 1.0500000715255737,
+  "spawn_sep_min": 0.6499999999999986,
+  "peds": 41,
+  "route": 11.5
+ },
+ "amended_1224_10_boxedin_bc4v3bc8_m1": {
+  "pushed": 0,
+  "goal_min": 3.0031924680246522,
+  "start_min": 1.190808128961171,
+  "wall_min": 0.6000000238418579,
+  "spawn_sep_min": 0.29208389205843055,
+  "peds": 50,
+  "route": 12.088065188441039
+ },
+ "amended_1224_9_pinned_v4bc7_m1": {
+  "pushed": 0,
+  "goal_min": 3.0029693638130923,
+  "start_min": 1.271309561043258,
+  "wall_min": 0.6500000357627869,
+  "spawn_sep_min": 0.4172025886784525,
+  "peds": 50,
+  "route": 12.217277356268868
+ }
+}

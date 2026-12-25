@@ -1,0 +1,104 @@
+rs replaced when decoding message pedsim_msgs/PedsimAgentsDataframe (will print only once): 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte Characters replaced when decoding message pedsim_msgs/PedsimAgentsDataframe (will print only once): 'utf-8' codec can't decode by ...
+19:39:57 AGENT: Contact positions extracted from the bags. Now checking map bounds and the T046 builder's conventions so the new variants follow the same rules.
+19:39:59 RUN Bash: sed -n 1,36p t046/make_amended_t046.py; sed -n 37,140p t046/make_amended_t046.py | grep -n "BOUND\|lo\b\|29\|22\|clip\|mode" | head; docker exec il_aditya bash -c 'f=$(find /root/arena_ws/src -path "*gru_learn*" -name "map*.yaml" | head -3); echo $f; cat $(echo $f | cut -d" " -f1)'
+19:39:59   -> # T046 (jazz): amended 10-stage suite (v6/v11-like collision stages + 3 stages grown from T045 drafts). # usage (container): python3 make_amended_t046.py <out_dir> [--only N --seed-add K --extra-peds M] (writes json + preview png to out_dir) # # Rules (same conditions as the best_case suites): # - g ...
+19:40:04 RUN Bash: python3 - <<'EOF' import json d=json.load(open('t047/scenarios/dean_clusters_6x4_tight_sp0.65_v7_nogroups.json')) print({k:(v if k!='obstacles' else {kk:len(vv) for kk,vv in v.items()}) for k,v in d.items() if k!='_comment'}) print(d.get('_comment','')[:500]) print(json.dumps(d['obstacles']['dynamic'][0])); print(json.dumps(d['obstacles']['dynamic'][30])) import glob for f in sorted(glob.glob('t047/scenarios/*.json')): s=json.load(open(f)); P=s['obstacles']['dynamic'] xs=[q[0] for p in P for q in [p['pos']]+p['waypoints']]; ys=[q[1] for p in P for q in [p['pos']]+p['waypoints']] keys=set(k for ...
+19:40:04   -> {'robots': [{'start': [8.0, 12.0, 0.0], 'goal': [19.5, 12.0, 0.0]}], 'obstacles': {'static': 0, 'dynamic': 41, 'interactive': 0}, 'pedestrian_groups': {'enabled': False, 'auto': False, 'spawn_in_formation': True, 'lateral_spacing': 0.65, 'seed': -1}} v7_nogroups = Dean's v7 for setups without pedest ...
+19:40:08 RUN Bash: docker exec il_aditya bash -c 'cd /root/arena_ws/src/arena/simulation-setup/worlds/gru_learn/map; cat map.yaml; python3 -c "from PIL import Image; im=Image.open(\"map.png\"); print(im.size, im.mode)"; grep -n "class FreeMap" -A40 /root/arena_ws/src/planners/dynamic_gap/il_tools/il_crowd_scenarios | grep -n "def \|origin\|res" ; grep -n "^def ped" -A8 /root/arena_ws/src/planners/dynamic_gap/il_tools/il_crowd_scenarios'
+19:40:08   -> free_thresh: 0.196 image: map.png negate: 0 occupied_thresh: 0.65 origin: - 0.0 - 0.0 - 0.0 resolution: 0.05 type: indoor (626, 481) P 2:55- """Occupancy map with a distance-to-obstacle grid (metres).""" 4:57- def __init__(self, occ, resolution, origin): 6:59- self.res = float(resolution) 7:60- self ...
+19:40:13 RUN Bash: docker exec il_aditya bash -c 'sed -n 55,110p /root/arena_ws/src/planners/dynamic_gap/il_tools/il_crowd_scenarios | grep -n "def " ; cd /root/arena_ws/src/planners/dynamic_gap/il_tools && python3 -c " import importlib.machinery,numpy as np ics=importlib.machinery.SourceFileLoader(\"ics\",\"il_crowd_scenarios\").load_module() fm=ics.FreeMap.load(ics.find_map_yaml(\"/root/arena_ws/src\",\"gru_learn\")) d=fm.dist; print(d.shape, fm.res, fm.ox, fm.oy) ys,xs=np.where(d>0.3); print(\"free>0.3 rows\",ys.min(),ys.max(),\"cols\",xs.min(),xs.max()) ys,xs=np.where(d>0); print(\"free rows\",ys.min(),ys.ma ...
+19:40:14   -> 3: def __init__(self, occ, resolution, origin): 11: def _distance(occ): 21: def load(cls, yaml_path): 34: def _read_image(path): 45: def to_cell(self, x, y): 50: def clearance(self, x, y): 56: def bounds(self): (481, 626) 0.05 0.0 0.0 free>0.3 rows 18 464 cols 18 611 free rows 8 470 cols 7 617 ['_di ...
+19:40:55 RUN Bash: head -50 t047/amended_v6v11_canon_1224_part_silverbolt.yaml; grep -v "^#" t047/amended_v6v11_canon_1224.yaml | head -30; python3 - <<'EOF' import json,math for st,ids in [('amended_1224_1_startcrowd_v6',['agent49','agent38','agent14']),('amended_1224_2_midcross_v6',['agent38','agent9']),('col_stopped_v11_1',['agent26','agent11']),('col_singlecross_v6_2',['agent16'])]: d=json.load(open(f't047/scenarios/{st}.json')); P={p['name']:p for p in d['obstacles']['dynamic']} for i in ids: print(st,i,P[i]['pos'][:2],P[i]['waypoints'],P[i]['waypoint_mode']) EOF
+19:40:55   -> # amended_v6v11_canon_1224_part_silverbolt (T047 jazz, 2026-12-24): part run on silverbolt (T037) = groups 2-5 of amended_v6v11_canon_1224 (15 stages) # Built by ops/jazz/t047/make_merged_t047.py. gru_learn, 3 episodes per stage, peds ascending within each group # (RViz stale circles); ties keep the ...
+19:41:40 RUN Write: /home/zaro/ops_dynamicgap/ops/jazz/t048/make_hard_t048.py
+19:41:40   -> File created successfully at: /home/zaro/ops_dynamicgap/ops/jazz/t048/make_hard_t048.py (file state is current in your context — no need to Read it back)
+19:41:44 RUN Bash: cp t048/make_hard_t048.py ~/aditya_il_share/t048/ && cp -r t047/scenarios ~/aditya_il_share/t048/src_t047 && docker exec il_aditya bash -ic 'cd /root/share/t048 && python3 make_hard_t048.py src_t047 contact_pos.csv out' 2>&1 | grep -v "job control\|ioctl"
+19:41:45   -> amended_1224_1_startcrowd_v6_h1 {'pushed': 0, 'goal_min': 3.05, 'start_min': 1.05, 'wall_min': 1.35, 'spawn_sep_min': 0.13, 'peds': 50, 'route': 15.96, 'keys': ['agent49', 'agent38', 'agent14'], 'clones': 9} amended_1224_2_midcross_v6_h1 {'pushed': 1, 'goal_min': 3.05, 'start_min': 1.05, 'wall_min': ...
+19:41:57 AGENT: Two issues to fix: some clone spawns sit 0.13 m from other peds (need ≥0.7 m), and the drafts weren't fg3 originally, so the pushes need checking against the head-on ped.
+19:41:59 RUN Bash: cd ~/aditya_il_share/t048 && python3 - <<'EOF' import json,math d2=lambda a,b: math.hypot(a[0]-b[0],a[1]-b[1]) for n in ['col_headon_v6_1','col_stopped_v11_1','col_singlecross_v6_2','dean_clusters_6x4_tight_sp0.65_v7_nogroups']: s=json.load(open(f'src_t047/{n}.json')); G=s['robots'][0]['goal']; S=s['robots'][0]['start'] for p in s['obstacles']['dynamic']: for i,q in enumerate([p['pos']]+p['waypoints']): if d2(q,G)<3.0: print(n,p['name'],'pt',i,[round(x,2) for x in q[:2]],'dist goal %.2f'%d2(q,G)) print(n,'start',S,'goal',G) EOF
+19:41:59   -> col_headon_v6_1 agent5 pt 0 [6.5, 3.18] dist goal 1.51 col_headon_v6_1 agent5 pt 2 [6.8, 3.0] dist goal 1.82 col_headon_v6_1 agent17 pt 2 [2.7, 3.8] dist goal 2.35 col_headon_v6_1 agent34 pt 2 [5.7, 5.6] dist goal 2.40 col_headon_v6_1 agent48 pt 1 [7.2, 4.2] dist goal 2.38 col_headon_v6_1 agent49 pt ...
+19:42:20 RUN Bash: cd /home/zaro/ops_dynamicgap/ops/jazz/t048 && python3 - <<'EOF' s=open('make_hard_t048.py').read() s=s.replace("""M1 = ['dean_clusters_6x4_tight_sp0.65_v7_nogroups', 'col_headon_v6_1', 'amended_1224_10_boxedin_bc4v3bc8', 'amended_1224_9_pinned_v4bc7']""","""# col_headon_v6_1 (100%) is not mirrored: its head-on ped (agent5) spawns 1.5 m from the goal, so fg3 would remove the # situation; the kept original stays in the suite as it is. M1 = ['dean_clusters_6x4_tight_sp0.65_v7_nogroups', 'amended_1224_10_boxedin_bc4v3bc8', 'amended_1224_9_pinned_v4bc7']""") s=s.replace(""" q['_clone_of'] = k clone ...
+19:42:20   -> 61: spawn_sep_min=min(d2(a['pos'], b['pos']) for i, a in enumerate(P) for b in P[i + 1:]),
+19:42:26 RUN Bash: python3 - <<'EOF' s=open('make_hard_t048.py').read() s=s.replace(""" for q in clones: q.pop('_clone_of'); newP.append(q) sc['obstacles']['dynamic'] = newP chk = finish(sc)""",""" for q in clones: q.pop('_clone_of'); newP.append(q) sc['obstacles']['dynamic'] = newP chk = finish(sc) cn = {q['name'] for q in clones} chk['clone_sep_min'] = min(d2(a['pos'], b['pos']) for a in newP if a['name'] in cn for b in newP if b is not a) chk['clone_start_min'] = min(d2(a['pos'], S) for a in newP if a['name'] in cn)""") open('make_hard_t048.py','w').write(s) EOF mkdir -p ~/aditya_il_share/t048/_discarded && m ...
+19:42:26   -> mv: cannot move '/home/zaro/aditya_il_share/t048/out' to '/home/zaro/aditya_il_share/t048/_discarded/out_try1_clone_overlap': Permission denied
+19:42:28 RUN Bash: docker exec il_aditya bash -ic 'cd /root/share/t048 && mkdir -p _discarded && mv out _discarded/out_try1_clone_overlap && python3 make_hard_t048.py src_t047 contact_pos.csv out' 2>&1 | grep -v "job control\|ioctl"
+19:42:29   -> amended_1224_1_startcrowd_v6_h1 {'pushed': 0, 'goal_min': 3.05, 'start_min': 1.05, 'wall_min': 1.35, 'spawn_sep_min': 0.13, 'peds': 50, 'route': 15.96, 'keys': ['agent49', 'agent38', 'agent14'], 'clones': 9} amended_1224_2_midcross_v6_h1 {'pushed': 1, 'goal_min': 3.05, 'start_min': 1.05, 'wall_min': ...
+19:42:32 RUN Bash: cp /home/zaro/ops_dynamicgap/ops/jazz/t048/make_hard_t048.py ~/aditya_il_share/t048/ && docker exec il_aditya bash -ic 'cd /root/share/t048 && mv out _discarded/out_try2_stale_script && python3 make_hard_t048.py src_t047 contact_pos.csv out' 2>&1 | grep -v "job control\|ioctl"
+19:42:33   -> amended_1224_1_startcrowd_v6_h1 {'pushed': 0, 'goal_min': 3.05, 'start_min': 1.05, 'wall_min': 1.35, 'spawn_sep_min': 0.13, 'peds': 50, 'route': 15.96, 'clone_sep_min': 0.3, 'clone_start_min': 3.35, 'keys': ['agent49', 'agent38', 'agent14'], 'clones': 9} amended_1224_2_midcross_v6_h1 {'pushed': 1, ' ...
+19:42:41 RUN Bash: python3 - <<'EOF' s=open('make_hard_t048.py').read() old=s[s.index(" for lat in (0.0,"):s.index(" clones.append(q)")] new=""" best = None for al in (0.0, 0.3, -0.3, 0.6, -0.6): for lat in (0.0, 0.35, -0.35, 0.7, -0.7, 1.0, -1.0): cand = [q['pos'][0] - uy * lat + ux * al, q['pos'][1] + ux * lat + uy * al] sep = min(d2(cand, o) for o in others) ok = sep >= 0.7 and d2(cand, S) >= 1.05 and fm.clearance(cand[0], cand[1]) >= 0.3 if best is None or (ok, sep) > (best[0], best[1]): best = (ok, sep, lat, al, cand) if ok: break if best[0]: break _, _, lat, al, cand = best q['pos'] = cand + [0.0] q['waypo ...
+19:42:42   -> amended_1224_1_startcrowd_v6_h1 {'pushed': 0, 'goal_min': 3.05, 'start_min': 1.05, 'wall_min': 1.35, 'spawn_sep_min': 0.13, 'peds': 50, 'route': 15.96, 'clone_sep_min': 0.6, 'clone_start_min': 3.35, 'keys': ['agent49', 'agent38', 'agent14'], 'clones': 9} amended_1224_2_midcross_v6_h1 {'pushed': 0, ' ...
+19:42:47 RUN Bash: cd ~/aditya_il_share/t048 && python3 - <<'EOF' import json,math d2=lambda a,b: math.hypot(a[0]-b[0],a[1]-b[1]) s=json.load(open('out/amended_1224_1_startcrowd_v6_h1.json')); P=s['obstacles']['dynamic'] src={p['name'] for p in json.load(open('src_t047/amended_1224_1_startcrowd_v6.json'))['obstacles']['dynamic']} cl=[p for p in P if p['name'] not in src] for c in cl: o=min((p for p in P if p is not c),key=lambda p:d2(p['pos'],c['pos'])); print(c['name'],c['pos'][:2],'nearest',o['name'],o['pos'][:2],round(d2(o['pos'],c['pos']),2)) EOF
+19:42:47   -> agent149 [10.799, 12.355] nearest agent49 [9.939, 12.089] 0.9 agent150 [9.079, 11.823] nearest agent31 [9.89, 11.97] 0.82 agent151 [8.219, 11.557] nearest agent150 [9.079, 11.823] 0.9 agent152 [13.213, 11.246] nearest agent7 [14.068, 11.649] 0.95 agent153 [14.691, 9.776] nearest agent14 [14.018, 9.2 ...
+19:42:55 RUN Bash: cd /home/zaro/ops_dynamicgap/ops/jazz/t048 && mkdir -p scenarios && cp ~/aditya_il_share/t048/out/*.json scenarios/ && cp ~/aditya_il_share/t048/contact_pos.csv . && ls scenarios; python3 -c "import matplotlib; print('mpl ok')"; cat pooled_t048.csv | cut -d, -f1,7-8,13 | head -30
+19:42:55   -> amended_1224_10_boxedin_bc4v3bc8_m1.json amended_1224_1_startcrowd_v6_h1.json amended_1224_2_midcross_v6_h1.json amended_1224_9_pinned_v4bc7_m1.json build_summary_t048.json col_singlecross_v6_2_h1.json col_stopped_v11_1_h1.json dean_clusters_6x4_tight_sp0.65_v7_nogroups_m1.json Traceback (most recen ...
+19:43:04 RUN Bash: mv scenarios/build_summary_t048.json . && cat > preview_t048.py <<'EOF' # T048: preview of the new scenarios (robot start/goal, ped spawns + first leg; clones/new peds in red). Runs in il_aditya. import sys, json, glob, os, math import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt src, new, out = sys.argv[1:4] fs = sorted(glob.glob(os.path.join(new, '*.json'))); fig, axs = plt.subplots(2, 4, figsize=(24, 10)); axs = axs.ravel() for ax, f in zip(axs, fs): n = os.path.basename(f)[:-5]; s = json.load(open(f)); base = n.rsplit('_', 1)[0] so = {p['name'] for p in json.load(open ...
+19:43:05   -> Exit code 1 Traceback (most recent call last): File "preview_t048.py", line 8, in <module> so = {p['name'] for p in json.load(open(os.path.join(src, base + '.json')))['obstacles']['dynamic']} FileNotFoundError: [Errno 2] No such file or directory: 'src_t047/build_summary.json' cp: cannot stat '/home ...
+19:43:08 RUN Bash: sed -i "s#glob.glob(os.path.join(new, '\*.json'))#[f for f in glob.glob(os.path.join(new, '*.json')) if 'summary' not in f]#" preview_t048.py && cp preview_t048.py ~/aditya_il_share/t048/ && docker exec il_aditya bash -ic 'cd /root/share/t048 && python3 preview_t048.py src_t047 out previews_t048.png' 2>&1 | grep -v "job control\|ioctl"; cp ~/aditya_il_share/t048/previews_t048.png .
+19:43:12   -> (Bash completed with no output)
+19:43:13 RUN Read: /home/zaro/ops_dynamicgap/ops/jazz/t048/previews_t048.png
+19:43:13   -> 
+19:43:18 AGENT: Previews look right. Writing the suite builder.
+19:43:45 RUN Write: /home/zaro/ops_dynamicgap/ops/jazz/t048/make_suite_t048.py
+19:43:45   -> File created successfully at: /home/zaro/ops_dynamicgap/ops/jazz/t048/make_suite_t048.py (file state is current in your context — no need to Read it back)
+19:43:49 RUN Bash: python3 make_suite_t048.py && grep -v "^#" hard_1224.yaml | grep -c "name:" && head -40 hard_1224.yaml && python3 -c " import yaml for f in ['hard_1224.yaml','hard_1224_part_jazz.yaml','hard_1224_part_silverbolt.yaml']: d=yaml.safe_load(open(f)); print(f,len(d['stages']),[ (s['name'][:25],s['timeout']) for s in d['stages']])"
+19:43:49   -> 7af25c03f6d7703a4ba4ed50f5f41eea hard_1224.yaml ba5998160ba36729e6d0395cbfc05f57 hard_1224_part_jazz.yaml a2b37aaabbb31c9a0f6a3f0b16eaa037 hard_1224_part_silverbolt.yaml parts {'jazz': (7, 949, ['dean_clusters_6x4_tight_sp0.65_v7_nogroups', 'col_headon_v6_1', 'amended_1224_10_boxedin_bc4v3bc8', 'ame ...
+19:43:52 AGENT: Suites written: 14 stages, parts balanced at ~949/948 s sim, expected rate 62%. Uploading.
+19:43:54 RUN Bash: RC="rclone --config $HOME/aditya_rclone.conf"; $RC lsf gtonedrive:amended_v6v11_1224/ ; $RC lsf gtonedrive:amended_v6v11_1224/hard_1224/ 2>&1 | head -3; ls -la; du -sh raw
+19:43:56   -> clips/ full/ merged/ results/ scenarios/ scripts/ suite/ 2026/12/24 19:43:56 ERROR : error listing: directory not found 2026/12/24 19:43:56 NOTICE: Failed to lsf with 2 errors: last error was: error in ListJSON: directory not found total 360 drwxrwxr-x 4 zaro zaro 4096 Dec 24 19:43 . drwxrwxr-x 37 z ...
+19:44:00 RUN Bash: RC="rclone --config $HOME/aditya_rclone.conf"; $RC copy . gtonedrive:amended_v6v11_1224/hard_1224/ 2>&1 | tail -3; $RC check --one-way --size-only . gtonedrive:amended_v6v11_1224/hard_1224/ 2>&1 | tail -2; md5sum -c hard_1224_scenarios.md5 2>/dev/null | grep -v OK; for f in $(awk '{print $2}' hard_1224_scenarios.md5); do [ -f scenarios/$f ] && echo "new $f" || (cd ../t047/scenarios && md5sum $f | grep -qf <(grep " $f" ../../t048/hard_1224_scenarios.md5 | cut -c1-32) && echo "kept-ok $f"); done
+19:44:10   -> 2026/12/24 19:44:10 NOTICE: OneDrive root 'amended_v6v11_1224/hard_1224': 0 differences found 2026/12/24 19:44:10 NOTICE: OneDrive root 'amended_v6v11_1224/hard_1224': 28 matching files dean_clusters_6x4_tight_sp0.65_v7_nogroups.json: FAILED open or read dean_clusters_6x4_tight_sp0.65_v7_nogroups_m1 ...
+19:44:12 RUN Bash: cd /home/zaro/ops_dynamicgap/ops/jazz/t048/scenarios && grep -E "_h1|_m1" ../hard_1224_scenarios.md5 | md5sum -c
+19:44:12   -> dean_clusters_6x4_tight_sp0.65_v7_nogroups_m1.json: OK amended_1224_1_startcrowd_v6_h1.json: OK amended_1224_2_midcross_v6_h1.json: OK col_stopped_v11_1_h1.json: OK col_singlecross_v6_2_h1.json: OK amended_1224_10_boxedin_bc4v3bc8_m1.json: OK amended_1224_9_pinned_v4bc7_m1.json: OK
+19:44:13 AGENT: Now the report.
+19:44:40 RUN Write: /home/zaro/ops_dynamicgap/ops/jazz/done/T048_prune_harden_suite.md
+19:44:40   -> File created successfully at: /home/zaro/ops_dynamicgap/ops/jazz/done/T048_prune_harden_suite.md (file state is current in your context — no need to Read it back)
+19:44:42 RUN Bash: cd /home/zaro/ops_dynamicgap/ops/jazz/t048 && grep -c "replaced by" hard_1224.yaml; grep "Not mirrored" hard_1224_part_jazz.yaml | head -1
+19:44:42   -> 4 # Not mirrored: col_headon_v6_1 (100%) - its head-on ped spawns 1.5 m from the goal, fg3 would remove the situation.
+19:44:52 AGENT: T048 is done. The pruned suite `hard_1224` has 14 stages, and the past runs predict a contact in about **62%** of episodes, up from 33% for the full 25-stage suite. That figure is only an estimate: 7 of the 14 stages are new and have not been run, and no sim was run for this task. **Evidence:** I pooled every run of the same 25 scenario files from today on both PCs: 196 episodes, 65 with a contact. **Removed (14 stages, all below 40%):** - The 3 summer canon stages and amended stages 4 and 7: 0% each, with at least 5 episodes. - The 5 best_case v5 stages: 12–27%. - Amended stages 3 and 6: 12% and 25%. - `col_singlecross_bc5_1` and `col_crowdcross_v11_2`: 17% each. **Kept (7 stages):** | stage | contact rate | |---|---| | `col_headon_v6_1` | 6/6 | | Dean v7 nogroups | 13/13 | | amended 10 | ...
+19:44:52 DONE (success, 45 turns, 812 s)
+T048 is done. The pruned suite `hard_1224` has 14 stages, and the past runs predict a contact in about **62%** of episodes, up from 33% for the full 25-stage suite. That figure is only an estimate: 7 of the 14 stages are new and have not been run, and no sim was run for this task.
+
+**Evidence:** I pooled every run of the same 25 scenario files from today on both PCs: 196 episodes, 65 with a contact.
+
+**Removed (14 stages, all below 40%):**
+- The 3 summer canon stages and amended stages 4 and 7: 0% each, with at least 5 episodes.
+- The 5 best_case v5 stages: 12–27%.
+- Amended stages 3 and 6: 12% and 25%.
+- `col_singlecross_bc5_1` and `col_crowdcross_v11_2`: 17% each.
+
+**Kept (7 stages):**
+| stage | contact rate |
+|---|---|
+| `col_headon_v6_1` | 6/6 |
+| Dean v7 nogroups | 13/13 |
+| amended 10 | 6/8 |
+| amended 9 | 5/8 |
+| amended 5 | 4/8 |
+| amended 8 | 4/8 |
+| `col_samedir_v11_1` | 3/6 |
+
+Together they had a contact in 70% of their episodes.
+
+**Hardened once (`_h1`), replacing their originals:**
+- Covers amended 1 and 2 (38% each), `col_stopped_v11_1` and `col_singlecross_v6_2` (33% each).
+- Each ped that touched the robot gets 3 copies walking its same path, 0.9 m ahead and 0.9 m and 1.8 m behind. That makes the stream that hit the robot denser at the same spot.
+- The peds farthest from the route are removed so the ped count stays the same.
+
+**Added (`_m1`):**
+- Kept plus hardened made only 11 stages, one short of 12, so I added left-right mirrors of Dean v7, amended 10 and amended 9.
+- I did not mirror `col_headon_v6_1`. Its head-on ped starts 1.5 m from the goal, so keeping the goal 3 m clear would remove the collision.
+
+**Checks:**
+- Every new file keeps the goal 3 m clear of peds and every ped at least 1 m from the robot at spawn.
+- One added ped starts 0.6 m from another ped (the target was 0.7 m). The source file already has a pair only 0.13 m apart, so I accepted it.
+
+**Rate breakdown:**
+- New variants are counted at their source stage's rate.
+- Without Dean's two stages the expected rate is 56%.
+
+**Files:**
+- The jazz and silverbolt part files are each about 949 s of sim time, and each holds one Dean stage.
+- Everything is in `ops/jazz/t048/` and uploaded to `gtonedrive:amended_v6v11_1224/hard_1224/`; the upload check found 28 matching files and no differences.
+- The report is `ops/jazz/done/T048_prune_harden_suite.md`.
+
+The 7 new scenario files and 3 suites are not installed on either PC yet. The next run task needs to copy them in without overwriting. The 7 kept files are already installed on both PCs.
