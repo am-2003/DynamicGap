@@ -1,6 +1,6 @@
 # final10 drive suite: the 10 final stages (Dean wall vmax 0.62), 2 episodes each, for manual driving (man_gap:=true)
 stages:
-- name: dean_clusters_6x4_tight_sp0.65_v7_nogroups_w062
+- name: dean_clusters_6x4_tight_sp0.65_v7_nogroups_w062_g1
   episodes: 2
   robot: rto
   map: gru_learn
@@ -9,8 +9,8 @@ stages:
   timeout: 120.0
   config:
     SCENARIO:
-      file: dean_clusters_6x4_tight_sp0.65_v7_nogroups_w062.json
-- name: dean_clusters_6x4_tight_sp0.65_v7_nogroups_m1_w062
+      file: dean_clusters_6x4_tight_sp0.65_v7_nogroups_w062_g1.json
+- name: dean_clusters_6x4_tight_sp0.65_v7_nogroups_m1_w062_g1
   episodes: 2
   robot: rto
   map: gru_learn
@@ -19,7 +19,7 @@ stages:
   timeout: 120.0
   config:
     SCENARIO:
-      file: dean_clusters_6x4_tight_sp0.65_v7_nogroups_m1_w062.json
+      file: dean_clusters_6x4_tight_sp0.65_v7_nogroups_m1_w062_g1.json
 - name: col_headon_v6_1
   episodes: 2
   robot: rto
