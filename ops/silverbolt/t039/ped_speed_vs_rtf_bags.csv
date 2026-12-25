@@ -1,0 +1,198 @@
+source,pc,vmax_setting,vmax_agent_median,session,episode,stage,sim_dur_s,wall_dur_s,rtf,n_intervals,frac_moving,ped_speed_sim_median,ped_speed_sim_mean,ped_speed_sim_p90,ped_speed_wall_median,twist_speed_median,note
+silverbolt_0.5_v7_eval,silverbolt,0.5,0.5,dgap_26-12-08_14-04-57_il_eval_v7_50ped_bottom_right,0,il_eval_v7_50ped_bottom_right,31.0,52.37,0.5919,2800,1.0,0.7355,0.7161,0.7703,0.4353,0.4425,
+silverbolt_0.5_v7_eval,silverbolt,0.5,0.5,dgap_26-12-08_15-23-17_il_eval_v7_50ped_bottom_right,0,il_eval_v7_50ped_bottom_right,37.5,64.65,0.5801,3450,1.0,0.7484,0.7319,0.795,0.4341,0.4433,
+silverbolt_0.5_v7_eval,silverbolt,0.5,0.5,dgap_26-12-08_16-02-08_il_eval_v7_50ped_bottom_right,0,il_eval_v7_50ped_bottom_right,63.5,108.24,0.5866,6000,1.0,0.741,0.7202,0.7752,0.4347,0.4454,
+silverbolt_0.5_v7_eval,silverbolt,0.5,0.5,dgap_26-12-08_17-19-43_il_eval_v7_50ped_bottom_right,0,il_eval_v7_50ped_bottom_right,34.0,57.99,0.5863,3100,1.0,0.741,0.7206,0.7723,0.4344,0.4424,
+silverbolt_0.5_v7_eval,silverbolt,0.5,0.5,dgap_26-12-08_17-59-41_il_eval_v7_50ped_bottom_right,0,il_eval_v7_50ped_bottom_right,62.0,104.3,0.5945,5850,1.0,0.7347,0.7108,0.7646,0.4367,0.4476,
+silverbolt_0.5_v7_eval,silverbolt,0.5,0.5,dgap_26-12-08_19-17-04_il_eval_v7_50ped_bottom_right,0,il_eval_v7_50ped_bottom_right,33.0,56.08,0.5884,3000,1.0,0.741,0.7199,0.7723,0.436,0.4447,
+silverbolt_0.5_v7_eval,silverbolt,0.5,0.5,dgap_26-12-08_19-55-06_il_eval_v7_50ped_bottom_right,0,il_eval_v7_50ped_bottom_right,36.5,61.59,0.5926,3350,1.0,0.7339,0.7144,0.772,0.435,0.4448,
+silverbolt_0.5_v7_eval,silverbolt,0.5,0.5,dgap_26-12-08_21-05-38_il_eval_v7_50ped_bottom_right,0,il_eval_v7_50ped_bottom_right,35.01,59.74,0.5859,3200,1.0,0.7467,0.7256,0.7797,0.4375,0.4451,
+silverbolt_0.5_v7_eval,silverbolt,0.5,0.5,dgap_26-12-08_22-23-07_il_eval_v7_50ped_bottom_right,0,il_eval_v7_50ped_bottom_right,43.01,73.73,0.5833,4000,1.0,0.7484,0.7271,0.7875,0.4365,0.4457,
+silverbolt_0.5_v7_eval,silverbolt,0.5,0.5,dgap_26-12-08_23-12-01_il_eval_v7_50ped_bottom_right,0,il_eval_v7_50ped_bottom_right,40.51,69.29,0.5846,3750,1.0,0.7478,0.7249,0.7799,0.4371,0.4452,
+silverbolt_0.5_v7_eval,silverbolt,0.5,0.5,dgap_26-12-08_23-50-15_il_eval_v7_50ped_bottom_right,0,il_eval_v7_50ped_bottom_right,34.0,57.86,0.5876,3100,1.0,0.741,0.7223,0.7722,0.4354,0.4434,
+silverbolt_0.5_v7_eval,silverbolt,0.5,0.5,dgap_26-12-09_00-26-51_il_eval_v7_50ped_bottom_right,0,il_eval_v7_50ped_bottom_right,32.0,54.19,0.5905,2900,1.0,0.741,0.7201,0.7721,0.4376,0.4457,
+silverbolt_0.5_sg5_eval,silverbolt,0.5,0.5,dgap_26-12-09_01-02-25_il_eval_sg5_35ped_shelves,0,il_eval_sg5_35ped_shelves,121.0,136.77,0.8847,8085,1.0,0.5021,0.4906,0.5172,0.4442,0.45,
+silverbolt_0.5_sg5_eval,silverbolt,0.5,0.5,dgap_26-12-09_01-39-19_il_eval_sg5_35ped_shelves,0,il_eval_sg5_35ped_shelves,54.0,58.95,0.916,3500,1.0,0.4854,0.474,0.4999,0.4446,0.45,
+silverbolt_0.5_sg5_eval,silverbolt,0.5,0.5,dgap_26-12-09_02-08-00_il_eval_sg5_35ped_shelves,0,il_eval_sg5_35ped_shelves,99.5,110.66,0.8992,6650,1.0,0.4904,0.482,0.51,0.4409,0.45,
+silverbolt_0.5_sg5_eval,silverbolt,0.5,0.5,dgap_26-12-09_02-43-53_il_eval_sg5_35ped_shelves,0,il_eval_sg5_35ped_shelves,46.51,51.23,0.9079,3010,1.0,0.4886,0.4804,0.508,0.4436,0.45,
+silverbolt_0.5_sg5_eval,silverbolt,0.5,0.5,dgap_26-12-09_03-17-54_il_eval_sg5_35ped_shelves,0,il_eval_sg5_35ped_shelves,54.0,59.82,0.9027,3535,1.0,0.4933,0.4812,0.5049,0.4453,0.45,
+silverbolt_0.5_sg5_eval,silverbolt,0.5,0.5,dgap_26-12-09_03-36-40_il_eval_sg5_35ped_shelves,0,il_eval_sg5_35ped_shelves,60.5,67.94,0.8905,3955,1.0,0.4951,0.4864,0.514,0.4409,0.45,
+silverbolt_0.5_sg5_eval,silverbolt,0.5,0.5,dgap_26-12-09_03-56-23_il_eval_sg5_35ped_shelves,0,il_eval_sg5_35ped_shelves,121.0,134.56,0.8992,8120,1.0,0.4951,0.4857,0.5099,0.4452,0.45,
+silverbolt_0.5_sg5_eval,silverbolt,0.5,0.5,dgap_26-12-09_04-32-48_il_eval_sg5_35ped_shelves,0,il_eval_sg5_35ped_shelves,52.02,57.3,0.9078,3360,1.0,0.4902,0.4784,0.5049,0.445,0.45,
+silverbolt_0.5_sg5_eval,silverbolt,0.5,0.5,dgap_26-12-09_04-54-49_il_eval_sg5_35ped_shelves,0,il_eval_sg5_35ped_shelves,60.0,65.61,0.9146,3885,1.0,0.4847,0.4765,0.5066,0.4433,0.45,
+silverbolt_0.5_sg5_eval,silverbolt,0.5,0.5,dgap_26-12-09_05-27-23_il_eval_sg5_35ped_shelves,0,il_eval_sg5_35ped_shelves,82.0,90.9,0.9021,5425,1.0,0.4903,0.4813,0.5096,0.4423,0.45,
+silverbolt_0.5_sg5_eval,silverbolt,0.5,0.5,dgap_26-12-09_05-48-55_il_eval_sg5_35ped_shelves,0,il_eval_sg5_35ped_shelves,49.5,53.88,0.9188,3185,1.0,0.4827,0.4731,0.499,0.4435,0.45,
+silverbolt_0.5_sg5_eval,silverbolt,0.5,0.5,dgap_26-12-09_06-23-47_il_eval_sg5_35ped_shelves,0,il_eval_sg5_35ped_shelves,73.0,79.01,0.924,4795,1.0,0.4799,0.4699,0.4951,0.4434,0.45,
+silverbolt_0.5_sg5_eval,silverbolt,0.5,0.5,dgap_26-12-09_06-51-08_il_eval_sg5_35ped_shelves,0,il_eval_sg5_35ped_shelves,53.5,59.96,0.8923,3500,1.0,0.497,0.4866,0.5172,0.4435,0.45,
+silverbolt_0.5_sg5_eval,silverbolt,0.5,0.5,dgap_26-12-09_07-13-59_il_eval_sg5_35ped_shelves,0,il_eval_sg5_35ped_shelves,121.05,136.32,0.888,8120,1.0,0.4999,0.4888,0.5141,0.4439,0.45,
+silverbolt_0.5_sg5_eval,silverbolt,0.5,0.5,dgap_26-12-09_07-50-22_il_eval_sg5_35ped_shelves,0,il_eval_sg5_35ped_shelves,77.0,83.22,0.9252,5075,1.0,0.4799,0.4699,0.4951,0.444,0.45,
+silverbolt_0.5_sg5_eval,silverbolt,0.5,0.5,dgap_26-12-09_08-22-01_il_eval_sg5_35ped_shelves,0,il_eval_sg5_35ped_shelves,103.01,114.9,0.8965,6860,1.0,0.4934,0.4849,0.5115,0.4423,0.45,
+silverbolt_0.5_sg5_eval,silverbolt,0.5,0.5,dgap_26-12-09_08-53-12_il_eval_sg5_35ped_shelves,0,il_eval_sg5_35ped_shelves,121.02,131.97,0.917,8015,1.0,0.4848,0.4748,0.4995,0.4445,0.45,
+silverbolt_0.5_sg5_eval,silverbolt,0.5,0.5,dgap_26-12-09_09-14-11_il_eval_sg5_35ped_shelves,0,il_eval_sg5_35ped_shelves,93.5,104.28,0.8967,6230,1.0,0.4934,0.4829,0.5115,0.4424,0.45,
+silverbolt_0.5_sg5_eval,silverbolt,0.5,0.5,dgap_26-12-09_09-46-27_il_eval_sg5_35ped_shelves,0,il_eval_sg5_35ped_shelves,64.0,71.27,0.898,4200,1.0,0.4934,0.4836,0.5097,0.443,0.45,
+silverbolt_0.5_sg5_eval,silverbolt,0.5,0.5,dgap_26-12-09_10-06-38_il_eval_sg5_35ped_shelves,0,il_eval_sg5_35ped_shelves,70.51,78.68,0.8961,4655,1.0,0.495,0.4837,0.51,0.4436,0.45,
+silverbolt_0.5_sg5_eval,silverbolt,0.5,0.5,dgap_26-12-09_10-28-01_il_eval_sg5_35ped_shelves,0,il_eval_sg5_35ped_shelves,73.5,81.74,0.8992,4865,1.0,0.4904,0.4812,0.51,0.441,0.45,
+silverbolt_0.5_sg5_eval,silverbolt,0.5,0.5,dgap_26-12-09_11-01-00_il_eval_sg5_35ped_shelves,0,il_eval_sg5_35ped_shelves,51.51,56.5,0.9117,3325,1.0,0.4857,0.4768,0.5,0.4428,0.45,
+silverbolt_0.5_sg5_eval,silverbolt,0.5,0.5,dgap_26-12-09_11-20-10_il_eval_sg5_35ped_shelves,0,il_eval_sg5_35ped_shelves,65.5,72.95,0.8979,4305,1.0,0.4934,0.4831,0.5099,0.443,0.45,
+silverbolt_0.5_sg5_eval,silverbolt,0.5,0.5,dgap_26-12-09_11-39-04_il_eval_sg5_35ped_shelves,0,il_eval_sg5_35ped_shelves,50.01,56.01,0.8927,3255,1.0,0.4982,0.4877,0.5143,0.4448,0.45,
+silverbolt_0.5_sg5_eval,silverbolt,0.5,0.5,dgap_26-12-09_12-13-52_il_eval_sg5_35ped_shelves,0,il_eval_sg5_35ped_shelves,63.01,70.39,0.8951,4165,1.0,0.4951,0.4861,0.51,0.4432,0.45,
+silverbolt_0.5_sg5_eval,silverbolt,0.5,0.5,dgap_26-12-09_12-34-22_il_eval_sg5_35ped_shelves,0,il_eval_sg5_35ped_shelves,51.01,56.02,0.9105,3290,1.0,0.4886,0.4778,0.5049,0.4448,0.45,
+silverbolt_0.5_sg5_eval,silverbolt,0.5,0.5,dgap_26-12-09_13-03-50_il_eval_sg5_35ped_shelves,0,il_eval_sg5_35ped_shelves,61.51,67.59,0.91,4025,1.0,0.4874,0.4754,0.5,0.4436,0.45,
+silverbolt_0.5_sg5_eval,silverbolt,0.5,0.5,dgap_26-12-09_13-35-17_il_eval_sg5_35ped_shelves,0,il_eval_sg5_35ped_shelves,49.51,54.82,0.9031,3220,1.0,0.4934,0.4819,0.5049,0.4455,0.45,
+silverbolt_0.5_sg5_eval,silverbolt,0.5,0.5,dgap_26-12-09_14-00-42_il_eval_sg5_35ped_shelves,0,il_eval_sg5_35ped_shelves,61.51,68.81,0.894,4060,1.0,0.495,0.4843,0.5103,0.4425,0.45,
+silverbolt_0.5_sg5_eval,silverbolt,0.5,0.5,dgap_26-12-09_14-25-58_il_eval_sg5_35ped_shelves,0,il_eval_sg5_35ped_shelves,70.51,79.88,0.8827,4690,1.0,0.5019,0.4906,0.5143,0.443,0.45,
+silverbolt_0.5_sg5_eval,silverbolt,0.5,0.5,dgap_26-12-09_14-42-04_il_eval_sg5_35ped_shelves,0,il_eval_sg5_35ped_shelves,53.49,58.26,0.9182,3465,1.0,0.4811,0.4749,0.5032,0.4417,0.45,
+silverbolt_0.5_sg5_eval,silverbolt,0.5,0.5,dgap_26-12-09_15-06-27_il_eval_sg5_35ped_shelves,0,il_eval_sg5_35ped_shelves,55.0,61.18,0.899,3605,1.0,0.4943,0.4843,0.5122,0.4444,0.45,
+silverbolt_0.5_sg5_eval,silverbolt,0.5,0.5,dgap_26-12-09_15-26-38_il_eval_sg5_35ped_shelves,0,il_eval_sg5_35ped_shelves,55.0,61.37,0.8961,3605,1.0,0.4951,0.486,0.5165,0.4436,0.45,
+silverbolt_0.5_sg5_eval,silverbolt,0.5,0.5,dgap_26-12-09_16-01-52_il_eval_sg5_35ped_shelves,0,il_eval_sg5_35ped_shelves,85.0,92.85,0.9155,5600,1.0,0.4827,0.4733,0.5,0.4419,0.45,
+silverbolt_0.5_sg5_eval,silverbolt,0.5,0.5,dgap_26-12-09_16-36-08_il_eval_sg5_35ped_shelves,0,il_eval_sg5_35ped_shelves,84.01,94.95,0.8848,5565,1.0,0.5025,0.4898,0.5142,0.4446,0.45,
+silverbolt_0.25_T025_v7,silverbolt,0.25,0.25,dgap_26-12-24_09-24-05_ewan_50ped_daniel_v7,0,ewan_50ped_daniel_v7,35.01,59.57,0.5876,3200,1.0,0.375,0.3638,0.39,0.2203,0.2239,
+silverbolt_0.25_T025_v7,silverbolt,0.25,0.25,dgap_26-12-24_09-24-05_ewan_50ped_daniel_v7,3,ewan_50ped_daniel_v7,35.0,59.41,0.5891,3200,1.0,0.3748,0.3616,0.3861,0.2208,0.2242,
+silverbolt_0.25_T025_v7,silverbolt,0.25,0.25,dgap_26-12-24_09-24-05_ewan_50ped_daniel_v7,5,ewan_50ped_daniel_v8,28.99,48.85,0.5934,2600,1.0,0.3678,0.3555,0.386,0.2183,0.2222,
+silverbolt_0.25_T025_v7,silverbolt,0.25,0.25,dgap_26-12-24_09-24-05_ewan_50ped_daniel_v7,8,ewan_50ped_daniel_v8,29.0,48.73,0.595,2600,1.0,0.3675,0.3546,0.3823,0.2187,0.2209,
+silverbolt_0.25_T025_v7,silverbolt,0.25,0.25,dgap_26-12-24_09-24-05_ewan_50ped_daniel_v7,11,ewan_50ped_daniel_v9,55.49,93.88,0.5911,5200,1.0,0.3713,0.3597,0.3861,0.2194,0.2248,
+silverbolt_0.25_T025_v7,silverbolt,0.25,0.25,dgap_26-12-24_09-24-05_ewan_50ped_daniel_v7,13,ewan_50ped_daniel_v9,40.5,68.58,0.5905,3750,1.0,0.3717,0.3593,0.3859,0.2195,0.224,
+silverbolt_0.25_T025_v7,silverbolt,0.25,0.25,dgap_26-12-24_09-24-05_ewan_50ped_daniel_v7,16,ewan_50ped_daniel_v10,23.0,38.16,0.6025,2050,1.0,0.3669,0.3538,0.377,0.2211,0.2243,
+silverbolt_0.25_T025_v7,silverbolt,0.25,0.25,dgap_26-12-24_09-24-05_ewan_50ped_daniel_v7,19,ewan_50ped_daniel_v10,21.99,36.68,0.5995,1950,1.0,0.3676,0.3559,0.3822,0.2204,0.2243,
+silverbolt_0.25_T025_v7,silverbolt,0.25,0.25,dgap_26-12-24_09-24-05_ewan_50ped_daniel_v7,21,ewan_50ped_daniel_v11,24.5,41.71,0.5872,2200,1.0,0.3742,0.3608,0.3899,0.2197,0.2229,
+silverbolt_0.25_T025_v7,silverbolt,0.25,0.25,dgap_26-12-24_09-24-05_ewan_50ped_daniel_v7,24,ewan_50ped_daniel_v11,28.5,48.69,0.5852,2600,1.0,0.3747,0.3626,0.3933,0.2193,0.224,
+silverbolt_0.25_T027_v2v6,silverbolt,0.25,0.25,dgap_26-12-24_10-15-42_ewan_50ped_daniel_v2,0,ewan_50ped_daniel_v2,45.01,75.24,0.5982,4200,1.0,0.3712,0.3642,0.3861,0.2221,0.225,
+silverbolt_0.25_T027_v2v6,silverbolt,0.25,0.25,dgap_26-12-24_10-15-42_ewan_50ped_daniel_v2,3,ewan_50ped_daniel_v2,31.0,51.66,0.6,2800,1.0,0.3676,0.3602,0.386,0.2206,0.225,
+silverbolt_0.25_T027_v2v6,silverbolt,0.25,0.25,dgap_26-12-24_10-15-42_ewan_50ped_daniel_v2,5,ewan_50ped_daniel_v3,24.0,40.16,0.5976,2150,1.0,0.3674,0.3547,0.3846,0.2196,0.2232,
+silverbolt_0.25_T027_v2v6,silverbolt,0.25,0.25,dgap_26-12-24_10-15-42_ewan_50ped_daniel_v2,8,ewan_50ped_daniel_v3,33.5,57.25,0.5851,3050,1.0,0.3748,0.364,0.3931,0.2193,0.2228,
+silverbolt_0.25_T027_v2v6,silverbolt,0.25,0.25,dgap_26-12-24_10-15-42_ewan_50ped_daniel_v2,11,ewan_50ped_daniel_v4,45.5,78.14,0.5822,4250,1.0,0.3786,0.3666,0.393,0.2204,0.2249,
+silverbolt_0.25_T027_v2v6,silverbolt,0.25,0.25,dgap_26-12-24_10-15-42_ewan_50ped_daniel_v2,13,ewan_50ped_daniel_v4,49.0,82.96,0.5906,4600,1.0,0.3724,0.3587,0.3861,0.22,0.2245,
+silverbolt_0.25_T027_v2v6,silverbolt,0.25,0.25,dgap_26-12-24_10-15-42_ewan_50ped_daniel_v2,16,ewan_50ped_daniel_v5,37.0,62.45,0.5924,3400,1.0,0.3734,0.362,0.3861,0.2212,0.2249,
+silverbolt_0.25_T027_v2v6,silverbolt,0.25,0.25,dgap_26-12-24_10-15-42_ewan_50ped_daniel_v2,19,ewan_50ped_daniel_v5,28.5,49.09,0.5805,2550,1.0,0.3817,0.3694,0.3932,0.2216,0.2249,
+silverbolt_0.25_T027_v2v6,silverbolt,0.25,0.25,dgap_26-12-24_10-15-42_ewan_50ped_daniel_v2,21,ewan_50ped_daniel_v6,26.0,44.56,0.5833,2350,1.0,0.375,0.3628,0.39,0.2187,0.2217,
+silverbolt_0.25_T027_v2v6,silverbolt,0.25,0.25,dgap_26-12-24_10-15-42_ewan_50ped_daniel_v2,24,ewan_50ped_daniel_v6,53.5,91.42,0.5852,5050,1.0,0.3727,0.3609,0.3903,0.2181,0.2234,
+silverbolt_0.25_T035_canon,silverbolt,0.25,0.25,dgap_26-12-24_15-21-04_canon_summer_2500_trapped,0,canon_summer_2500_trapped,31.0,51.66,0.6001,2800,1.0,0.3712,0.3592,0.3857,0.2228,0.2245,
+silverbolt_0.25_T035_canon,silverbolt,0.25,0.25,dgap_26-12-24_15-21-04_canon_summer_2500_trapped,2,canon_summer_2500_trapped,31.0,52.17,0.5941,2800,1.0,0.3712,0.3603,0.3899,0.2206,0.2242,
+silverbolt_0.25_T035_canon,silverbolt,0.25,0.25,dgap_26-12-24_15-21-04_canon_summer_2500_trapped,4,canon_summer_2500_trapped,30.99,52.24,0.5932,2800,1.0,0.3743,0.362,0.3898,0.222,0.2248,
+silverbolt_0.25_T035_canon,silverbolt,0.25,0.25,dgap_26-12-24_15-21-04_canon_summer_2500_trapped,6,canon_summer_2658_dense,30.99,52.13,0.5944,2800,1.0,0.3707,0.3577,0.3823,0.2204,0.224,
+silverbolt_0.25_T035_canon,silverbolt,0.25,0.25,dgap_26-12-24_15-21-04_canon_summer_2500_trapped,8,canon_summer_2658_dense,28.5,48.05,0.5931,2550,1.0,0.3713,0.3594,0.3824,0.2202,0.2242,
+silverbolt_0.25_T035_canon,silverbolt,0.25,0.25,dgap_26-12-24_15-21-04_canon_summer_2500_trapped,11,canon_summer_2858_boxed_in,30.99,51.27,0.6045,2800,1.0,0.3656,0.354,0.3786,0.221,0.2243,
+silverbolt_0.25_T035_canon,silverbolt,0.25,0.25,dgap_26-12-24_15-21-04_canon_summer_2500_trapped,13,canon_summer_2858_boxed_in,30.99,51.49,0.6017,2800,1.0,0.3675,0.3562,0.3823,0.2211,0.224,
+silverbolt_0.25_T035_canon,silverbolt,0.25,0.25,dgap_26-12-24_15-21-04_canon_summer_2500_trapped,15,canon_summer_3533_dead_end,30.99,51.57,0.6009,2850,1.0,0.371,0.354,0.3786,0.2229,0.2242,
+silverbolt_0.25_T035_canon,silverbolt,0.25,0.25,dgap_26-12-24_15-21-04_canon_summer_2500_trapped,17,canon_summer_3533_dead_end,31.0,52.54,0.5899,2800,1.0,0.3713,0.3626,0.3899,0.219,0.2238,
+silverbolt_0.25_T035_canon,silverbolt,0.25,0.25,dgap_26-12-24_15-21-04_canon_summer_2500_trapped,19,canon_summer_3533_dead_end,31.0,52.34,0.5921,2850,1.0,0.3716,0.3602,0.3899,0.22,0.2245,
+silverbolt_0.25_T036_abdel_v7,silverbolt,0.25,0.25,dgap_26-12-24_15-58-45_abdel_v7_nogroups,0,abdel_v7_nogroups,121.01,161.07,0.7513,9512,1.0,0.2857,0.4693,0.8913,0.2146,0.2209,
+silverbolt_0.25_T036_abdel_v7,silverbolt,0.25,0.25,dgap_26-12-24_15-58-45_abdel_v7_nogroups,1,abdel_v7_nogroups,27.49,35.92,0.7653,2009,1.0,0.2913,0.5072,0.9294,0.2229,0.225,
+silverbolt_0.25_T036_abdel_v7,silverbolt,0.25,0.25,dgap_26-12-24_15-58-45_abdel_v7_nogroups,2,abdel_v7_nogroups,21.0,27.22,0.7714,1476,1.0,0.289,0.4933,0.9091,0.2229,0.2249,
+silverbolt_0.25_T036_abdel_v7,silverbolt,0.25,0.25,dgap_26-12-24_15-58-45_abdel_v7_nogroups,3,abdel_v7_nogroups,24.99,32.36,0.7722,1804,1.0,0.2885,0.5001,0.9204,0.2227,0.225,
+silverbolt_0.25_T036_abdel_v7,silverbolt,0.25,0.25,dgap_26-12-24_15-58-45_abdel_v7_nogroups,4,abdel_v7_nogroups,65.99,86.84,0.7598,5125,1.0,0.2913,0.4817,0.9085,0.2213,0.2247,
+silverbolt_0.25_T036_abdel_v7,silverbolt,0.25,0.25,dgap_26-12-24_15-58-45_abdel_v7_nogroups,5,abdel_v7_nogroups,21.49,27.64,0.7776,1558,1.0,0.2882,0.4875,0.8869,0.2241,0.225,
+silverbolt_0.25_T036_abdel_v7,silverbolt,0.25,0.25,dgap_26-12-24_15-58-45_abdel_v7_nogroups,6,abdel_v7_nogroups,69.0,90.69,0.7608,5371,1.0,0.2912,0.4863,0.9174,0.2216,0.2248,
+silverbolt_0.25_T036_abdel_v7,silverbolt,0.25,0.25,dgap_26-12-24_15-58-45_abdel_v7_nogroups,7,abdel_v7_nogroups,28.99,37.54,0.7723,2132,1.0,0.2905,0.5009,0.9143,0.2244,0.225,
+silverbolt_0.25_T036_abdel_v7,silverbolt,0.25,0.25,dgap_26-12-24_15-58-45_abdel_v7_nogroups,8,abdel_v7_nogroups,24.49,32.36,0.7569,1804,1.0,0.2965,0.5072,0.932,0.2244,0.225,
+silverbolt_0.25_T036_abdel_v7,silverbolt,0.25,0.25,dgap_26-12-24_15-58-45_abdel_v7_nogroups,9,abdel_v7_nogroups,69.99,92.25,0.7587,5412,1.0,0.2921,0.4792,0.8994,0.2216,0.2245,
+silverbolt_0.25_T037_merged,silverbolt,0.25,0.25,dgap_26-12-24_16-56-37_col_singlecross_bc5_1,0,col_singlecross_bc5_1,10.5,10.84,0.9685,560,1.0,0.2118,0.2095,0.2331,0.2052,0.2058,
+silverbolt_0.25_T037_merged,silverbolt,0.25,0.25,dgap_26-12-24_16-56-37_col_singlecross_bc5_1,4,col_headon_v6_1,7.99,13.2,0.6058,550,1.0,0.3651,0.3543,0.375,0.2212,0.225,
+silverbolt_0.25_T037_merged,silverbolt,0.25,0.25,dgap_26-12-24_16-56-37_col_singlecross_bc5_1,8,col_samedir_v11_1,15.99,27.27,0.5865,1350,1.0,0.3786,0.3688,0.3932,0.2221,0.225,
+silverbolt_0.25_T037_merged,silverbolt,0.25,0.25,dgap_26-12-24_16-56-37_col_singlecross_bc5_1,11,col_stopped_v11_1,16.0,26.49,0.6038,1350,1.0,0.3707,0.3557,0.3818,0.2238,0.2247,
+silverbolt_0.25_T037_merged,silverbolt,0.25,0.25,dgap_26-12-24_16-56-37_col_singlecross_bc5_1,15,col_singlecross_v6_2,15.5,26.64,0.5815,1300,1.0,0.3778,0.3621,0.3899,0.2197,0.2235,
+silverbolt_0.25_T037_merged,silverbolt,0.25,0.25,dgap_26-12-24_16-56-37_col_singlecross_bc5_1,19,dean_clusters_v7_nogroups,26.5,34.37,0.7709,1927,1.0,0.2896,0.495,0.9112,0.2233,0.2249,
+silverbolt_0.25_T037_merged,silverbolt,0.25,0.25,dgap_26-12-24_16-56-37_col_singlecross_bc5_1,23,canon_summer_2500_trapped,31.0,52.48,0.5906,2800,1.0,0.3713,0.3613,0.3861,0.2193,0.2242,
+silverbolt_0.25_T037_merged,silverbolt,0.25,0.25,dgap_26-12-24_16-56-37_col_singlecross_bc5_1,26,canon_summer_2658_dense,30.0,50.88,0.5895,2700,1.0,0.3747,0.3612,0.3861,0.2209,0.2244,
+silverbolt_0.25_T037_merged,silverbolt,0.25,0.25,dgap_26-12-24_16-56-37_col_singlecross_bc5_1,30,il_crowd_v5a_035p_mixed_edge_1,33.0,35.1,0.9401,2100,1.0,0.2254,0.2205,0.2409,0.2119,0.2123,
+silverbolt_0.25_T037_merged,silverbolt,0.25,0.25,dgap_26-12-24_16-56-37_col_singlecross_bc5_1,34,il_crowd_v5b_035p_route_scatter_0,61.0,65.81,0.9268,3990,1.0,0.2289,0.2229,0.2451,0.2122,0.2132,
+silverbolt_0.25_T037_merged,silverbolt,0.25,0.25,dgap_26-12-24_17-30-55_il_crowd_v5b_035p_route_scatter_0,0,il_crowd_v5b_035p_route_scatter_0,103.0,109.11,0.9441,6825,1.0,0.2261,0.2205,0.2451,0.2134,0.2177,
+silverbolt_0.25_T037_merged,silverbolt,0.25,0.25,dgap_26-12-24_17-30-55_il_crowd_v5b_035p_route_scatter_0,1,il_crowd_v5b_035p_route_scatter_1,69.5,75.6,0.9193,4550,1.0,0.2268,0.2229,0.2475,0.2085,0.209,
+silverbolt_0.25_T037_merged,silverbolt,0.25,0.25,dgap_26-12-24_17-30-55_il_crowd_v5b_035p_route_scatter_0,2,il_crowd_v5b_035p_route_scatter_1,52.99,57.87,0.9156,3465,1.0,0.2275,0.2235,0.2499,0.2083,0.2087,
+silverbolt_0.25_T037_merged,silverbolt,0.25,0.25,dgap_26-12-24_17-30-55_il_crowd_v5b_035p_route_scatter_0,3,il_crowd_v5b_035p_route_scatter_1,31.99,33.7,0.9493,2030,1.0,0.2182,0.2153,0.2404,0.2071,0.208,
+silverbolt_0.25_T037_merged,silverbolt,0.25,0.25,dgap_26-12-24_17-30-55_il_crowd_v5b_035p_route_scatter_0,4,il_crowd_v1_050p_mixed_0_lite_fg3,71.49,77.89,0.9178,4690,1.0,0.2212,0.2179,0.2442,0.203,0.2038,
+silverbolt_0.25_T037_merged,silverbolt,0.25,0.25,dgap_26-12-24_17-30-55_il_crowd_v5b_035p_route_scatter_0,5,il_crowd_v1_050p_mixed_0_lite_fg3,37.5,40.66,0.9222,2380,1.0,0.2186,0.2156,0.2429,0.2016,0.203,
+silverbolt_0.25_T037_merged,silverbolt,0.25,0.25,dgap_26-12-24_17-30-55_il_crowd_v5b_035p_route_scatter_0,6,il_crowd_v1_050p_mixed_0_lite_fg3,78.49,85.26,0.9205,5180,1.0,0.2201,0.2176,0.2432,0.2026,0.204,
+silverbolt_0.25_T037_merged,silverbolt,0.25,0.25,dgap_26-12-24_17-30-55_il_crowd_v5b_035p_route_scatter_0,7,il_eval_v11_50ped_bottom_left_fg3,25.0,42.83,0.5836,2250,1.0,0.3754,0.3627,0.39,0.2191,0.2235,
+silverbolt_0.25_T037_merged,silverbolt,0.25,0.25,dgap_26-12-24_17-30-55_il_crowd_v5b_035p_route_scatter_0,8,il_eval_v11_50ped_bottom_left_fg3,42.0,72.48,0.5794,3900,1.0,0.3785,0.3673,0.3932,0.2193,0.2247,
+silverbolt_0.25_T037_merged,silverbolt,0.25,0.25,dgap_26-12-24_17-30-55_il_crowd_v5b_035p_route_scatter_0,9,il_eval_v11_50ped_bottom_left_fg3,44.0,76.1,0.5781,4100,1.0,0.3786,0.3678,0.4005,0.2189,0.2244,
+sunstreaker_0.25_ewan_1222,sunstreaker,0.25,0.25,dgap_26-12-23_10-22-09_ewan_50ped_daniel_v2,0,ewan_50ped_daniel_v2,31.5,77.42,0.4069,2900,1.0,0.539,0.5318,0.5699,0.2193,0.225,
+sunstreaker_0.25_ewan_1222,sunstreaker,0.25,0.25,dgap_26-12-23_10-22-09_ewan_50ped_daniel_v2,5,ewan_50ped_daniel_v3,28.5,71.25,0.3999,2600,1.0,0.5388,0.5277,0.5826,0.2155,0.2216,
+sunstreaker_0.25_ewan_1222,sunstreaker,0.25,0.25,dgap_26-12-23_10-22-09_ewan_50ped_daniel_v2,11,ewan_50ped_daniel_v4,29.0,72.25,0.4013,2650,1.0,0.5396,0.529,0.5791,0.2166,0.2244,
+sunstreaker_0.25_ewan_1222,sunstreaker,0.25,0.25,dgap_26-12-23_10-22-09_ewan_50ped_daniel_v2,16,ewan_50ped_daniel_v5,26.0,62.95,0.4129,2350,1.0,0.5273,0.5178,0.5642,0.2177,0.2248,
+sunstreaker_0.25_ewan_1222,sunstreaker,0.25,0.25,dgap_26-12-23_10-22-09_ewan_50ped_daniel_v2,22,ewan_50ped_daniel_v6,29.5,73.13,0.4033,2700,1.0,0.537,0.5239,0.5699,0.2166,0.2234,
+sunstreaker_0.25_ewan_1222,sunstreaker,0.25,0.25,dgap_26-12-23_10-22-09_ewan_50ped_daniel_v2,27,ewan_50ped_daniel_v7,32.49,82.06,0.3959,3000,1.0,0.5441,0.5358,0.5849,0.2154,0.2242,
+sunstreaker_0.25_ewan_1222,sunstreaker,0.25,0.25,dgap_26-12-23_10-22-09_ewan_50ped_daniel_v2,33,ewan_50ped_daniel_v8,24.49,62.09,0.3945,2200,1.0,0.5447,0.5342,0.585,0.2149,0.2215,
+sunstreaker_0.25_ewan_1222,sunstreaker,0.25,0.25,dgap_26-12-23_10-22-09_ewan_50ped_daniel_v2,38,ewan_50ped_daniel_v9,61.49,157.56,0.3903,5850,1.0,0.5547,0.5382,0.5938,0.2165,0.2242,
+sunstreaker_0.25_ewan_1222,sunstreaker,0.25,0.25,dgap_26-12-23_10-22-09_ewan_50ped_daniel_v2,44,ewan_50ped_daniel_v10,18.49,46.62,0.3966,1600,1.0,0.5492,0.537,0.5849,0.2178,0.2242,
+sunstreaker_0.25_ewan_1222,sunstreaker,0.25,0.25,dgap_26-12-23_10-22-09_ewan_50ped_daniel_v2,49,ewan_50ped_daniel_v11,39.49,101.16,0.3904,3700,1.0,0.5549,0.5427,0.5907,0.2167,0.2247,
+sunstreaker_0.25_ewan_1222,sunstreaker,0.25,0.25,dgap_26-12-22_23-21-46_ewan_50ped_daniel_v2,0,ewan_50ped_daniel_v2,27.5,70.88,0.388,2500,1.0,0.5719,0.5592,0.5997,0.2219,0.225,
+sunstreaker_0.25_ewan_1222,sunstreaker,0.25,0.25,dgap_26-12-22_23-21-46_ewan_50ped_daniel_v2,5,ewan_50ped_daniel_v3,30.0,77.0,0.3895,2750,1.0,0.552,0.5388,0.5889,0.215,0.2201,
+sunstreaker_0.25_ewan_1222,sunstreaker,0.25,0.25,dgap_26-12-22_23-21-46_ewan_50ped_daniel_v2,11,ewan_50ped_daniel_v4,121.0,283.82,0.4263,11700,1.0,0.5098,0.4951,0.5438,0.2173,0.225,
+sunstreaker_0.25_ewan_1222,sunstreaker,0.25,0.25,dgap_26-12-22_23-21-46_ewan_50ped_daniel_v2,16,ewan_50ped_daniel_v5,120.99,278.4,0.4346,11700,1.0,0.4998,0.4845,0.5345,0.2172,0.225,
+sunstreaker_0.25_ewan_1222,sunstreaker,0.25,0.25,dgap_26-12-22_23-21-46_ewan_50ped_daniel_v2,22,ewan_50ped_daniel_v6,121.0,279.65,0.4327,11700,1.0,0.4999,0.4861,0.5399,0.2163,0.225,
+sunstreaker_0.25_ewan_1222,sunstreaker,0.25,0.25,dgap_26-12-22_23-21-46_ewan_50ped_daniel_v2,27,ewan_50ped_daniel_v7,121.0,284.06,0.4259,11700,1.0,0.5065,0.4922,0.541,0.2157,0.225,
+sunstreaker_0.25_ewan_1222,sunstreaker,0.25,0.25,dgap_26-12-22_23-21-46_ewan_50ped_daniel_v2,33,ewan_50ped_daniel_v8,121.0,284.96,0.4246,11750,1.0,0.5073,0.4915,0.5494,0.2154,0.225,
+sunstreaker_0.25_ewan_1222,sunstreaker,0.25,0.25,dgap_26-12-22_23-21-46_ewan_50ped_daniel_v2,38,ewan_50ped_daniel_v9,120.99,290.39,0.4167,11750,1.0,0.5195,0.5053,0.5642,0.2165,0.225,
+sunstreaker_0.25_ewan_1222,sunstreaker,0.25,0.25,dgap_26-12-22_23-21-46_ewan_50ped_daniel_v2,44,ewan_50ped_daniel_v10,120.99,285.09,0.4244,11750,1.0,0.5099,0.4972,0.5495,0.2164,0.225,
+sunstreaker_0.25_ewan_1222,sunstreaker,0.25,0.25,dgap_26-12-22_23-21-46_ewan_50ped_daniel_v2,49,ewan_50ped_daniel_v11,120.99,271.09,0.4463,11700,1.0,0.4853,0.4726,0.5236,0.2166,0.225,
+sunstreaker_0.25_ewan_1222,sunstreaker,0.25,0.25,dgap_26-12-23_08-52-03_ewan_50ped_daniel_v3,0,ewan_50ped_daniel_v3,27.5,67.96,0.4047,2500,1.0,0.5297,0.521,0.57,0.2143,0.2216,
+sunstreaker_0.25_ewan_1222,sunstreaker,0.25,0.25,dgap_26-12-23_08-52-03_ewan_50ped_daniel_v3,5,ewan_50ped_daniel_v4,48.5,119.12,0.4072,4550,1.0,0.5294,0.5179,0.5694,0.2156,0.2243,
+sunstreaker_0.25_ewan_1222,sunstreaker,0.25,0.25,dgap_26-12-23_08-52-03_ewan_50ped_daniel_v3,10,ewan_50ped_daniel_v5,25.5,63.68,0.4005,2300,1.0,0.54,0.5336,0.5849,0.2163,0.2244,
+sunstreaker_0.25_ewan_1222,sunstreaker,0.25,0.25,dgap_26-12-23_08-52-03_ewan_50ped_daniel_v3,15,ewan_50ped_daniel_v6,28.49,71.11,0.4006,2600,1.0,0.5347,0.5284,0.5792,0.2142,0.2229,
+sunstreaker_0.25_ewan_1222,sunstreaker,0.25,0.25,dgap_26-12-23_08-52-03_ewan_50ped_daniel_v3,20,ewan_50ped_daniel_v7,47.0,124.11,0.3787,4400,1.0,0.5681,0.5549,0.6148,0.2151,0.2242,
+sunstreaker_0.25_ewan_1222,sunstreaker,0.25,0.25,dgap_26-12-23_08-52-03_ewan_50ped_daniel_v3,24,ewan_50ped_daniel_v7,37.49,98.23,0.3816,3500,1.0,0.5614,0.5494,0.5999,0.2143,0.2234,
+sunstreaker_0.25_ewan_1222,sunstreaker,0.25,0.25,dgap_26-12-23_08-52-03_ewan_50ped_daniel_v3,29,ewan_50ped_daniel_v8,36.5,95.31,0.3829,3400,1.0,0.5588,0.5491,0.606,0.2139,0.2235,
+sunstreaker_0.25_ewan_1222,sunstreaker,0.25,0.25,dgap_26-12-23_08-52-03_ewan_50ped_daniel_v3,34,ewan_50ped_daniel_v9,44.49,114.33,0.3891,4200,1.0,0.555,0.5444,0.5885,0.216,0.2245,
+sunstreaker_0.25_ewan_1222,sunstreaker,0.25,0.25,dgap_26-12-23_08-52-03_ewan_50ped_daniel_v3,39,ewan_50ped_daniel_v10,18.0,47.56,0.3784,1550,1.0,0.5743,0.5606,0.6084,0.2173,0.2237,
+sunstreaker_0.25_ewan_1222,sunstreaker,0.25,0.25,dgap_26-12-23_08-52-03_ewan_50ped_daniel_v3,44,ewan_50ped_daniel_v11,37.5,97.37,0.3851,3500,1.0,0.5638,0.5494,0.5997,0.2171,0.2238,
+jazz_0.25_ewan_1222,jazz,0.25,0.25,dgap_26-12-22_20-36-14_ewan_50ped_daniel_v2,0,ewan_50ped_daniel_v2,42.0,72.85,0.5765,3900,1.0,0.3823,0.3783,0.4191,0.2204,0.225,
+jazz_0.25_ewan_1222,jazz,0.25,0.25,dgap_26-12-22_20-36-14_ewan_50ped_daniel_v2,5,ewan_50ped_daniel_v3,26.0,45.27,0.5744,2350,1.0,0.3784,0.3681,0.3971,0.2174,0.2222,
+jazz_0.25_ewan_1222,jazz,0.25,0.25,dgap_26-12-22_20-36-14_ewan_50ped_daniel_v2,11,ewan_50ped_daniel_v4,41.5,71.89,0.5773,3850,1.0,0.3823,0.3693,0.3955,0.2207,0.2247,
+jazz_0.25_ewan_1222,jazz,0.25,0.25,dgap_26-12-22_20-36-14_ewan_50ped_daniel_v2,16,ewan_50ped_daniel_v5,20.5,35.49,0.5775,1800,1.0,0.375,0.3689,0.401,0.2165,0.2239,
+jazz_0.25_ewan_1222,jazz,0.25,0.25,dgap_26-12-22_20-36-14_ewan_50ped_daniel_v2,22,ewan_50ped_daniel_v6,55.5,95.96,0.5783,5250,1.0,0.375,0.3645,0.3973,0.2169,0.2243,
+jazz_0.25_ewan_1222,jazz,0.25,0.25,dgap_26-12-22_20-36-14_ewan_50ped_daniel_v2,27,ewan_50ped_daniel_v7,38.5,69.67,0.5525,3550,1.0,0.39,0.3861,0.4266,0.2155,0.2242,
+jazz_0.25_ewan_1222,jazz,0.25,0.25,dgap_26-12-22_20-36-14_ewan_50ped_daniel_v2,33,ewan_50ped_daniel_v8,26.49,46.92,0.5646,2400,1.0,0.3815,0.374,0.4159,0.2154,0.2212,
+jazz_0.25_ewan_1222,jazz,0.25,0.25,dgap_26-12-22_20-36-14_ewan_50ped_daniel_v2,38,ewan_50ped_daniel_v9,59.99,107.49,0.5582,5650,1.0,0.386,0.3791,0.42,0.2155,0.2248,
+jazz_0.25_ewan_1222,jazz,0.25,0.25,dgap_26-12-22_20-36-14_ewan_50ped_daniel_v2,44,ewan_50ped_daniel_v10,19.49,36.36,0.5361,1700,1.0,0.4109,0.3991,0.4307,0.2203,0.2247,
+jazz_0.25_ewan_1222,jazz,0.25,0.25,dgap_26-12-22_20-36-14_ewan_50ped_daniel_v2,49,ewan_50ped_daniel_v11,18.99,32.87,0.5779,1650,1.0,0.375,0.3638,0.397,0.2167,0.2226,
+sunstreaker_summer_2606,sunstreaker,,nan,summer_csv,0,gru_learn_scenario_2,24.07,,,1650,1.0,0.5149,0.5138,0.55,,,no wall clock
+sunstreaker_summer_2606,sunstreaker,,nan,summer_csv,1,gru_learn_scenario_2,23.6,,,1600,1.0,0.5125,0.506,0.5375,,,no wall clock
+sunstreaker_summer_2606,sunstreaker,,nan,summer_csv,2,gru_learn_scenario_2,16.6,,,1100,1.0,0.5062,0.5095,0.5375,,,no wall clock
+sunstreaker_summer_2606,sunstreaker,,nan,summer_csv,3,gru_learn_scenario_2,28.4,,,1950,1.0,0.5062,0.5051,0.5375,,,no wall clock
+sunstreaker_summer_2606,sunstreaker,,nan,summer_csv,4,gru_learn_scenario_2,19.8,46.41,0.4266,1300,1.0,0.5125,0.5126,0.5375,0.2186,,RTF from T035 video resets
+sunstreaker_summer_2606,sunstreaker,,nan,summer_csv,5,gru_learn_scenario_2,23.8,55.79,0.4266,1600,1.0,0.5,0.5015,0.5374,0.2133,,RTF from T035 video resets
+sunstreaker_summer_2606,sunstreaker,,nan,summer_csv,6,gru_learn_scenario_2,37.0,,,2600,1.0,0.5156,0.5145,0.5499,,,no wall clock
+sunstreaker_summer_2606,sunstreaker,,nan,summer_csv,7,gru_learn_scenario_2,35.6,,,2500,1.0,0.5155,0.5155,0.5529,,,no wall clock
+sunstreaker_summer_2606,sunstreaker,,nan,summer_csv,8,gru_learn_scenario_2,23.6,,,1600,1.0,0.5124,0.5135,0.5616,,,no wall clock
+sunstreaker_summer_2606,sunstreaker,,nan,summer_csv,9,gru_learn_scenario_2,23.6,,,1600,1.0,0.5,0.507,0.5622,,,no wall clock
+sunstreaker_summer_2606,sunstreaker,,nan,summer_csv,10,gru_learn_scenario_2,21.6,,,1450,1.0,0.5156,0.5178,0.5531,,,no wall clock
+sunstreaker_summer_2606,sunstreaker,,nan,summer_csv,11,gru_learn_scenario_2,38.6,,,2750,1.0,0.5156,0.517,0.55,,,no wall clock
+sunstreaker_summer_2606,sunstreaker,,nan,summer_csv,12,gru_learn_scenario_2,22.4,,,1500,1.0,0.5125,0.5138,0.5375,,,no wall clock
+sunstreaker_summer_2606,sunstreaker,,nan,summer_csv,13,gru_learn_scenario_2,27.8,,,1900,1.0,0.5065,0.5049,0.525,,,no wall clock
+sunstreaker_summer_2606,sunstreaker,,nan,summer_csv,14,gru_learn_scenario_2,31.0,,,2150,1.0,0.5092,0.5038,0.5344,,,no wall clock
+sunstreaker_summer_2606,sunstreaker,,nan,summer_csv,15,gru_learn_scenario_2,26.4,,,1800,1.0,0.5125,0.508,0.5375,,,no wall clock
+sunstreaker_summer_2606,sunstreaker,,nan,summer_csv,16,gru_learn_scenario_2,24.8,,,1700,1.0,0.5156,0.5178,0.5499,,,no wall clock
+sunstreaker_summer_2606,sunstreaker,,nan,summer_csv,17,gru_learn_scenario_2,25.8,,,1750,1.0,0.5154,0.5174,0.55,,,no wall clock
+sunstreaker_summer_2606,sunstreaker,,nan,summer_csv,18,gru_learn_scenario_2,18.0,,,1200,1.0,0.5156,0.5187,0.5625,,,no wall clock
+sunstreaker_summer_2606,sunstreaker,,nan,summer_csv,19,gru_learn_scenario_2,17.6,,,1150,1.0,0.5124,0.5065,0.5344,,,no wall clock
+sunstreaker_summer_2606,sunstreaker,,nan,summer_csv,20,gru_learn_scenario_2,18.4,,,1200,1.0,0.5125,0.5165,0.55,,,no wall clock
+sunstreaker_summer_2606,sunstreaker,,nan,summer_csv,21,gru_learn_scenario_2,26.0,,,1800,1.0,0.525,0.5257,0.5625,,,no wall clock
+sunstreaker_summer_2606,sunstreaker,,nan,summer_csv,22,gru_learn_scenario_2,17.6,,,1150,1.0,0.5125,0.5098,0.5375,,,no wall clock
+sunstreaker_summer_2606,sunstreaker,,nan,summer_csv,23,gru_learn_scenario_2,28.6,,,2000,1.0,0.5089,0.5084,0.5437,,,no wall clock
+sunstreaker_summer_2606,sunstreaker,,nan,summer_csv,24,gru_learn_scenario_2,18.4,,,1200,1.0,0.5125,0.5136,0.55,,,no wall clock
+sunstreaker_summer_2606,sunstreaker,,nan,summer_csv,25,gru_learn_scenario_2,24.0,,,1650,1.0,0.5156,0.5146,0.5437,,,no wall clock
+sunstreaker_summer_2606,sunstreaker,,nan,summer_csv,26,gru_learn_scenario_2,23.6,,,1600,1.0,0.5249,0.5212,0.5375,,,no wall clock
+sunstreaker_summer_2606,sunstreaker,,nan,summer_csv,27,gru_learn_scenario_2,23.4,,,1600,1.0,0.5156,0.5211,0.5531,,,no wall clock
+sunstreaker_summer_2606,sunstreaker,,nan,summer_csv,28,gru_learn_scenario_2,27.0,,,1850,1.0,0.5249,0.5191,0.5437,,,no wall clock
+sunstreaker_summer_2606,sunstreaker,,nan,summer_csv,29,gru_learn_scenario_2,23.4,,,1600,1.0,0.525,0.5216,0.55,,,no wall clock
+sunstreaker_summer_2606,sunstreaker,,nan,summer_csv,30,gru_learn_scenario_2,21.0,,,1400,1.0,0.5125,0.5121,0.5441,,,no wall clock
+sunstreaker_summer_2606,sunstreaker,,nan,summer_csv,31,gru_learn_scenario_2,37.4,,,2650,1.0,0.5243,0.5218,0.5625,,,no wall clock
+sunstreaker_summer_2606,sunstreaker,,nan,summer_csv,32,gru_learn_scenario_2,23.0,,,1550,1.0,0.5062,0.5099,0.5433,,,no wall clock
+sunstreaker_summer_2606,sunstreaker,,nan,summer_csv,33,gru_learn_scenario_2,18.4,,,1200,1.0,0.5125,0.5202,0.55,,,no wall clock
+sunstreaker_summer_2606,sunstreaker,,nan,summer_csv,34,gru_learn_scenario_2,17.8,,,1150,1.0,0.5125,0.5112,0.5375,,,no wall clock
+sunstreaker_summer_2606,sunstreaker,,nan,summer_csv,35,gru_learn_scenario_2,20.0,,,1350,1.0,0.5123,0.5078,0.5375,,,no wall clock
+sunstreaker_summer_2606,sunstreaker,,nan,summer_csv,36,gru_learn_scenario_2,27.6,,,1900,1.0,0.525,0.5261,0.5531,,,no wall clock
+sunstreaker_summer_2606,sunstreaker,,nan,summer_csv,37,gru_learn_scenario_2,26.6,,,1850,1.0,0.525,0.5267,0.5625,,,no wall clock
+sunstreaker_summer_2606,sunstreaker,,nan,summer_csv,38,gru_learn_scenario_2,26.6,,,1850,1.0,0.525,0.5252,0.5625,,,no wall clock
+sunstreaker_summer_2606,sunstreaker,,nan,summer_csv,39,gru_learn_scenario_2,27.6,,,1900,1.0,0.525,0.5268,0.5625,,,no wall clock
+sunstreaker_summer_2606,sunstreaker,,nan,summer_csv,40,gru_learn_scenario_2,25.4,,,1750,1.0,0.525,0.5191,0.5462,,,no wall clock
+sunstreaker_summer_2606,sunstreaker,,nan,summer_csv,41,gru_learn_scenario_2,12.0,,,750,1.0,0.5,0.5029,0.525,,,no wall clock
+sunstreaker_summer_2606,sunstreaker,,nan,summer_csv,42,gru_learn_scenario_2,16.6,,,1100,1.0,0.5191,0.5177,0.5436,,,no wall clock
+sunstreaker_summer_2606,sunstreaker,,nan,summer_csv,43,gru_learn_scenario_2,13.6,,,850,1.0,0.5226,0.5166,0.55,,,no wall clock
+sunstreaker_summer_2606,sunstreaker,,nan,summer_csv,44,gru_learn_scenario_2,17.4,,,1150,1.0,0.5248,0.5179,0.5531,,,no wall clock
+sunstreaker_summer_2606,sunstreaker,,nan,summer_csv,45,gru_learn_scenario_2,14.0,,,900,1.0,0.525,0.5213,0.5604,,,no wall clock
+sunstreaker_summer_2606,sunstreaker,,nan,summer_csv,46,gru_learn_scenario_2,17.4,,,1150,1.0,0.525,0.5339,0.5749,,,no wall clock
+sunstreaker_summer_2606,sunstreaker,,nan,summer_csv,47,gru_learn_scenario_2,20.8,,,1400,1.0,0.5173,0.5204,0.5625,,,no wall clock
+sunstreaker_summer_2606,sunstreaker,,nan,summer_csv,48,gru_learn_scenario_2,17.8,,,1150,1.0,0.5249,0.5202,0.5747,,,no wall clock
+sunstreaker_summer_2606,sunstreaker,,nan,summer_csv,49,gru_learn_scenario_2,17.8,,,1150,1.0,0.525,0.5284,0.5622,,,no wall clock

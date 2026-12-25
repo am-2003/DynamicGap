@@ -1,0 +1,100 @@
+ep VMAX; python3 -c "import matplot ...
+19:07:49   -> Exit code 1 - VMAX = lp("VMAX", 0.5) + VMAX = lp("VMAX", 0.25) -- - VMAX = lp("VMAX", 0.5) + VMAX = lp("VMAX", 0.25) -- - VMAX = lp("VMAX", 0.5) + VMAX = lp("VMAX", 0.25) -- - VMAX = lp("VMAX", 0.5) episodes.csv notes.txt params.yaml scenarios session_0.bag versions versions.yaml view.rviz pedsim_vm ...
+19:07:54 RUN Bash: docker exec il_aditya bash -ic 'python3 -c "import matplotlib; print(matplotlib.__version__)"' 2>&1 | tail -1; grep -n "def lp\|lp =" -r ~/il_share 2>/dev/null | head -2; docker exec il_aditya bash -ic 'grep -n "def lp\|^lp\|VMAX" $(find /root/arena_ws/src -path "*task_generator/task_generator/constants.py" | head -1) | head' 2>&1 | grep -v "job control\|ioctl\|group ID"
+19:09:22   -> 3.7.5 /home/zaro/il_share/ewan_nodyn_t029/t039b_sessions/jazz/ewan_replicate_1222/il_gap_selection/dgap_26-12-22_20-36-14_ewan_50ped_daniel_v2/versions/arena-rosnav.diff:30:@@ -211,7 +211,7 @@ def lp(parameter: str, fallback: Any) -> Callable[[Optional[Any]], Any]: /home/zaro/il_share/ewan_nodyn_t02 ...
+19:09:52 RUN Write: /home/zaro/ops_dynamicgap/ops/silverbolt/t039/t039_extract.py
+19:09:52   -> File created successfully at: /home/zaro/ops_dynamicgap/ops/silverbolt/t039/t039_extract.py (file state is current in your context — no need to Read it back)
+19:09:59 RUN Bash: cd ~/il_share/evals; ls repeat_sg5_35ped_shelves_base_bc_pedsim_vmax0.5/chunk01/base_bc/sessions/il_gap_selection/*/ | head; ls -la repeat_sg5_35ped_shelves_base_bc_pedsim_vmax0.5/chunk0*/base_bc/sessions/il_gap_selection/dgap*/session_0.bag | head -3; ls campaign_hg_iwr_generalization_pedsim_vmax0.5; head -3 campaign_hg_iwr_generalization_pedsim_vmax0.5/status.csv
+19:09:59   -> repeat_sg5_35ped_shelves_base_bc_pedsim_vmax0.5/chunk01/base_bc/sessions/il_gap_selection/dgap_26-12-09_01-02-25_il_eval_sg5_35ped_shelves/: episodes.csv notes.txt params.yaml scenarios session_0.bag versions versions.yaml view.rviz -rw-r--r-- 1 zaro zaro 367797062 Dec 9 02:37 repeat_sg5_35ped_shelv ...
+19:10:07 RUN Write: /home/zaro/ops_dynamicgap/ops/silverbolt/t039/sources.json
+19:10:07   -> File created successfully at: /home/zaro/ops_dynamicgap/ops/silverbolt/t039/sources.json (file state is current in your context — no need to Read it back)
+19:10:08 AGENT: Script and source list written; doing a quick test on one source before the full run.
+19:10:10 RUN Bash: mkdir -p ~/il_share/t039/scripts ~/il_share/t039/out && cp /home/zaro/ops_dynamicgap/ops/silverbolt/t039/{t039_extract.py,sources.json} ~/il_share/t039/scripts/ && docker exec il_aditya bash -ic 'cd /root/share/t039 && time timeout 900 python3 scripts/t039_extract.py scripts/sources.json out/test_v7.csv silverbolt_0.25_T025_v7' 2>&1 | grep -v "job control\|ioctl\|group ID\|gazebo_ros_2D"
+19:11:00   -> Characters replaced when decoding message pedsim_msgs/PedsimAgentsDataframe (will print only once): 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte silverbolt_0.25_T025_v7 dgap_26-12-24_09-24-05_ewan_50ped_daniel 0 rtf 0.5876 sim 0.375 wall 0.2203 vmax_agent 0.25 silverbolt_0. ...
+19:11:01 AGENT: Works (silverbolt 0.25: 0.37 m/sim-s, 0.22 m/wall-s ≈ 0.88×VMAX). Running all sources in the background.
+19:11:03 RUN Bash: docker exec -d il_aditya bash -ic 'cd /root/share/t039 && python3 scripts/t039_extract.py scripts/sources.json out/ped_speed_vs_rtf.csv > out/extract.log 2>&1'; sleep 5; cat ~/il_share/t039/out/extract.log | grep -v "job control\|ioctl\|group ID"
+19:11:08   -> (Bash completed with no output)
+19:11:10 AGENT: Meanwhile, fetching jazz's 0.5 eval episodes.csv files (RTF only) from OneDrive.
+19:11:14 RUN Bash: mkdir -p ~/il_share/t039/jazz_vmax0.5_episodes && cd ~ && for d in repeat_v3_50ped_bottom_left_base_bc repeat_v3_50ped_bottom_left_hg_iwr_r14 repeat_v10_50ped_bottom_right_base_bc repeat_v10_50ped_bottom_right_hg_iwr_r14 repeat_sg7_35ped_shelves_base_bc repeat_sg7_35ped_shelves_hg_iwr_r14 repeat_v7_50ped_bottom_right_base_bc repeat_sg5_35ped_shelves_base_bc; do rclone --config ~/aditya_rclone.conf copy gtonedrive:il_evals_pedsim_vmax0.5/${d}_pedsim_vmax0.5 ~/il_share/t039/jazz_vmax0.5_episodes/${d}_pedsim_vmax0.5 --include "**/dgap_*/episodes.csv" --include "PEDSIM_VMAX_0.5.txt" --include "**/ ...
+19:11:45   -> 75 Characters replaced when decoding message pedsim_msgs/PedsimAgentsDataframe (will print only once): 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte silverbolt_0.5_v7_eval dgap_26-12-08_14-04-57_il_eval_v7_50ped_ 0 rtf 0.5919 sim 0.7355 wall 0.4353 vmax_agent 0.5 silverbolt_ ...
+19:11:50 RUN Bash: cd ~/il_share/t039/jazz_vmax0.5_episodes; find . -path "*dgap_*" -name episodes.csv | sed 's|/sessions/il_gap_selection/| |' | awk '{print $1, $2}' | sed 's|/episodes.csv||' | sort | head -80 | column -t | head -70; ls ~/il_share/evals/repeat_v7_50ped_bottom_right_base_bc_pedsim_vmax0.5/chunk0*/base_bc/sessions/il_gap_selection/ | grep dgap
+19:11:50   -> ./repeat_sg5_35ped_shelves_base_bc_pedsim_vmax0.5/chunk01/base_bc dgap_26-12-09_01-02-25_il_eval_sg5_35ped_shelves ./repeat_sg5_35ped_shelves_base_bc_pedsim_vmax0.5/chunk02/base_bc dgap_26-12-09_01-39-19_il_eval_sg5_35ped_shelves ./repeat_sg5_35ped_shelves_base_bc_pedsim_vmax0.5/chunk03/base_bc dgap ...
+19:11:56 AGENT: The OneDrive v7/sg5 sessions match silverbolt's own; v3/v10/sg7 are jazz's (they overlap in time with silverbolt's runs). Writing the RTF-only script for those, then checking extraction progress.
+19:12:03 RUN Write: /home/zaro/ops_dynamicgap/ops/silverbolt/t039/t039_rtf_only.py
+19:12:03   -> File created successfully at: /home/zaro/ops_dynamicgap/ops/silverbolt/t039/t039_rtf_only.py (file state is current in your context — no need to Read it back)
+19:12:05 RUN Bash: cd /home/zaro/ops_dynamicgap/ops/silverbolt/t039 && python3 -I t039_rtf_only.py ~/il_share/t039/jazz_vmax0.5_episodes jazz_vmax0.5_rtf.csv && python3 -I -c " import csv,statistics as st from collections import defaultdict d=defaultdict(list) for r in csv.DictReader(open('jazz_vmax0.5_rtf.csv')): d[r['source']].append(float(r['rtf'])) for k,v in d.items(): print(k,len(v),round(st.median(v),3),round(min(v),3),round(max(v),3)) "; grep -h VMAX ~/il_share/t039/jazz_vmax0.5_episodes/*_v3_*/chunk02/*/sessions/*/*/versions/arena-rosnav.diff | head -3; grep -v "job control\|ioctl\|group ID" ~/il_share/ ...
+19:12:06   -> wrote jazz_vmax0.5_rtf.csv 1028 jazz_0.5_sg7_eval 375 0.861 0.828 0.886 jazz_0.5_v10_eval 300 0.589 0.564 0.608 jazz_0.5_v3_eval 353 0.584 0.547 0.596 silverbolt_0.5_v7_eval dgap_26-12-08_14-04-57_il_eval_v7_50ped_ 0 rtf 0.5919 sim 0.7355 wall 0.4353 vmax_agent 0.5 silverbolt_0.5_v7_eval dgap_26-12- ...
+19:12:10 RUN Skill: {"skill": "dataviz"}
+19:12:10   -> Launching skill: dataviz
+19:12:13 RUN Bash: cd /tmp/claude-1000/bundled-skills/2.1.346/917e8c6b34917c2ffa9094dd8fc54675/dataviz; grep -n -i -A12 "categorical" references/palette.md | head -40; grep -v "job control\|ioctl\|group ID" ~/il_share/t039/out/extract.log | tail -3
+19:12:13   -> 21: --series-1: #257de0; /* categorical slot 1 */ 22- /* ...only the roles this chart uses */ 23-} 24-@media (prefers-color-scheme: dark) { 25- :root:where(:not([data-theme="light"])) .viz-root { 26- color-scheme: dark; 27- --surface-1: #191919; 28- --text-primary: #efefef; 29- --text-secondary: #9c ...
+19:12:16 RUN Bash: docker exec il_aditya bash -ic 'ps aux | grep t039_extract | grep -v grep' 2>&1 | grep -v "job control\|ioctl\|group ID"; ls -la ~/il_share/evals/repeat_v7_50ped_bottom_right_*_pedsim_vmax0.5/chunk*/*/sessions/il_gap_selection/dgap_*/session_0.bag | awk '{print $5, $9}'
+19:12:16   -> root 2716925 0.0 0.0 6404 4196 ? Ss 18:11 0:00 bash -ic cd /root/share/t039 && python3 scripts/t039_extract.py scripts/sources.json out/ped_speed_vs_rtf.csv > out/extract.log 2>&1 root 2716995 72.1 0.8 2409192 261892 ? R 18:11 0:52 python3 scripts/t039_extract.py scripts/sources.json out/ped_speed_v ...
+19:12:18 AGENT: Extraction is progressing (bag-index loading dominates). Writing the summary/plot script in the meantime.
+19:12:41 RUN Write: /home/zaro/ops_dynamicgap/ops/silverbolt/t039/t039_plot.py
+19:12:41   -> File created successfully at: /home/zaro/ops_dynamicgap/ops/silverbolt/t039/t039_plot.py (file state is current in your context — no need to Read it back)
+19:12:45 RUN Edit: /home/zaro/ops_dynamicgap/ops/silverbolt/t039/t039_plot.py
+19:12:45   -> The file /home/zaro/ops_dynamicgap/ops/silverbolt/t039/t039_plot.py has been updated successfully. (file state is current in your context — no need to Read it back)
+19:12:46 RUN Edit: /home/zaro/ops_dynamicgap/ops/silverbolt/t039/t039_plot.py
+19:12:46   -> The file /home/zaro/ops_dynamicgap/ops/silverbolt/t039/t039_plot.py has been updated successfully. (file state is current in your context — no need to Read it back)
+19:12:47 RUN Bash: sleep 240; grep -v "job control\|ioctl\|group ID" ~/il_share/t039/out/extract.log | tail -4; grep -c rtf ~/il_share/t039/out/extract.log
+19:16:47   -> silverbolt_0.5_sg5_eval dgap_26-12-09_06-51-08_il_eval_sg5_35ped 0 rtf 0.8923 sim 0.497 wall 0.4435 vmax_agent 0.5 silverbolt_0.5_sg5_eval dgap_26-12-09_07-13-59_il_eval_sg5_35ped 0 rtf 0.888 sim 0.4999 wall 0.4439 vmax_agent 0.5 silverbolt_0.5_sg5_eval dgap_26-12-09_07-50-22_il_eval_sg5_35ped 0 rtf ...
+19:16:50 AGENT: Strong early signal: silverbolt 0.5 peds move 0.44 m per wall-second at both RTF 0.59 (v7) and 0.89 (sg5). Waiting for the remaining sources.
+19:16:51 RUN Bash: sleep 420; grep -v "job control\|ioctl\|group ID" ~/il_share/t039/out/extract.log | tail -3; grep -c rtf ~/il_share/t039/out/extract.log
+19:23:51   -> silverbolt_0.25_T037_merged dgap_26-12-24_16-56-37_col_singlecross_b 26 rtf 0.5895 sim 0.3747 wall 0.2209 vmax_agent 0.25 silverbolt_0.25_T037_merged dgap_26-12-24_16-56-37_col_singlecross_b 30 rtf 0.9401 sim 0.2254 wall 0.2119 vmax_agent 0.25 silverbolt_0.25_T037_merged dgap_26-12-24_16-56-37_col_s ...
+19:23:53 RUN Bash: sleep 480; grep -v "job control\|ioctl\|group ID" ~/il_share/t039/out/extract.log | tail -3; grep -c rtf ~/il_share/t039/out/extract.log
+19:31:53   -> sunstreaker_0.25_ewan_1222 dgap_26-12-23_08-52-03_ewan_50ped_daniel 15 rtf 0.4006 sim 0.5347 wall 0.2142 vmax_agent 0.25 sunstreaker_0.25_ewan_1222 dgap_26-12-23_08-52-03_ewan_50ped_daniel 20 rtf 0.3787 sim 0.5681 wall 0.2151 vmax_agent 0.25 sunstreaker_0.25_ewan_1222 dgap_26-12-23_08-52-03_ewan_50p ...
+19:31:55 RUN Bash: sleep 420; grep -v "job control\|ioctl\|group ID" ~/il_share/t039/out/extract.log | tail -4; grep -c rtf ~/il_share/t039/out/extract.log
+19:38:55   -> jazz_0.25_ewan_1222 dgap_26-12-22_20-36-14_ewan_50ped_daniel 44 rtf 0.5361 sim 0.4109 wall 0.2203 vmax_agent 0.25 jazz_0.25_ewan_1222 dgap_26-12-22_20-36-14_ewan_50ped_daniel 49 rtf 0.5779 sim 0.375 wall 0.2167 vmax_agent 0.25 sunstreaker_summer_2606 summer 197 wrote out/ped_speed_vs_rtf.csv 197 148
+19:38:59 RUN Bash: cp ~/il_share/t039/out/ped_speed_vs_rtf.csv /home/zaro/ops_dynamicgap/ops/silverbolt/t039/ped_speed_vs_rtf_bags.csv; cp /home/zaro/ops_dynamicgap/ops/silverbolt/t039/{t039_plot.py,jazz_vmax0.5_rtf.csv} ~/il_share/t039/scripts/; docker exec il_aditya bash -ic 'cd /root/share/t039 && python3 scripts/t039_plot.py out/ped_speed_vs_rtf.csv scripts/jazz_vmax0.5_rtf.csv out' 2>&1 | grep -v "job control\|ioctl\|group ID"; grep summer ~/il_share/t039/out/ped_speed_vs_rtf.csv | cut -d, -f1-16 | head -60
+19:39:00   -> Traceback (most recent call last): File "scripts/t039_plot.py", line 20, in <module> rows.append({k: j.get(k, "") for k in keys} | {"note": "RTF only: OneDrive has no bag for jazz's 0.5 evals"}) TypeError: unsupported operand type(s) for |: 'dict' and 'dict' silverbolt_0.25_T035_canon,silverbolt,0.2 ...
+19:39:06 RUN Bash: cd /home/zaro/ops_dynamicgap/ops/silverbolt/t039 && python3 - <<'EOF' p='t039_plot.py'; s=open(p).read() s=s.replace(''' rows.append({k: j.get(k, "") for k in keys} | {"note": "RTF only: OneDrive has no bag for jazz's 0.5 evals"})''',''' r = {k: j.get(k, "") for k in keys} r["note"] = "RTF only: OneDrive has no bag for jazz's 0.5 evals" rows.append(r)''') open(p,'w').write(s) EOF cp t039_plot.py ~/il_share/t039/scripts/; docker exec il_aditya bash -ic 'cd /root/share/t039 && python3 scripts/t039_plot.py out/ped_speed_vs_rtf.csv scripts/jazz_vmax0.5_rtf.csv out' 2>&1 | grep -v "job control\|ioc ...
+19:39:07   -> {'source': 'silverbolt_0.5_v7_eval', 'pc': 'silverbolt', 'vmax': '0.5', 'n_episodes': 12, 'rtf_median': 0.587, 'rtf_range': '0.580-0.595', 'sim_speed_median': 0.741, 'sim_speed_range': '0.734-0.748', 'wall_speed_median': 0.436, 'wall_over_vmax': 0.872, 'twist_median': 0.445, 'vmax_agent': 0.5} {'sou ...
+19:39:18 RUN Bash: cd ~/il_share/t039/out && python3 -I -c " import csv,statistics as st rs=[r for r in csv.DictReader(open('ped_speed_vs_rtf.csv')) if r['ped_speed_wall_median'] and r['vmax_setting']] q=[float(r['ped_speed_wall_median'])/float(r['vmax_setting']) for r in rs] print(len(rs), 'wall/VMAX min %.3f med %.3f max %.3f'%(min(q),st.median(q),max(q))) t=[r for r in rs if r['source']=='silverbolt_0.25_T037_merged'] for r in sorted(t,key=lambda r:float(r['rtf'])): print(r['rtf'],r['ped_speed_sim_median'],r['ped_speed_wall_median'],r['stage'][:30]) tw=[float(r['twist_speed_median'])/float(r['vmax_setting'])  ...
+19:39:18   -> 147 wall/VMAX min 0.806 med 0.879 max 0.898 0.5781 0.3786 0.2189 il_eval_v11_50ped_bottom_left_ 0.5794 0.3785 0.2193 il_eval_v11_50ped_bottom_left_ 0.5815 0.3778 0.2197 col_singlecross_v6_2 0.5836 0.3754 0.2191 il_eval_v11_50ped_bottom_left_ 0.5865 0.3786 0.2221 col_samedir_v11_1 0.5895 0.3747 0.220 ...
+19:39:22 AGENT: All extraction done (147 bag episodes + 50 summer + 1028 jazz RTF-only). Checking the plot now.
+19:39:22 RUN Read: /home/zaro/il_share/t039/out/ped_speed_vs_rtf.png
+19:39:22   -> 
+19:39:26 AGENT: Two labels collide on the left panel; fixing that and rerunning from the saved bag-only CSV.
+19:39:27 RUN Read: /home/zaro/ops_dynamicgap/ops/silverbolt/t039/t039_plot.py
+19:39:27   -> 108 fontsize=8, color=INK2) 109 axs[0].annotate("dashed: k·VMAX/RTF, k=%.2f" % k, (0.62, k * 0.5 / 0.62), xytext=(10, 18), textcoords="offset points", 110 fontsize=8, color=INK2) 111 axs[1].annotate("dashed: k·VMAX, k=%.2f" % k, (0.75, k * 0.5), xytext=(0, 8), textcoords="offset points", 112 fontsiz ...
+19:39:34 RUN Bash: cd /home/zaro/ops_dynamicgap/ops/silverbolt/t039 && python3 - <<'EOF' p='t039_plot.py'; s=open(p).read() old_start=s.index('# jazz 0.5 evals: RTF known') old_end=s.index('axs[1].annotate(') new='''# jazz 0.5 evals: RTF known, ped speed not recorded -> mark their RTF range (5-95 %) on the sim panel, at k*0.5/RTF for src, lab, off in (("jazz_0.5_v3_eval", None, None), ("jazz_0.5_v10_eval", "jazz v3 + v10, 0.5\\n(RTF only, predicted)", (8, 12)), ("jazz_0.5_sg7_eval", "jazz sg7, 0.5\\n(RTF only, predicted)", (-10, 14))): r = np.array([num(j, "rtf") for j in jazz if j["source"] == src]) if len(r):  ...
+19:39:35   -> k = 0.879 plot written
+19:39:36 RUN Read: /home/zaro/il_share/t039/out/ped_speed_vs_rtf.png
+19:39:36   -> 
+19:39:38 AGENT: Plot is clean. Copying outputs into the ops folder and writing the report.
+19:39:39 RUN Bash: cp ~/il_share/t039/out/{ped_speed_vs_rtf.csv,summary_by_source.csv,ped_speed_vs_rtf.png} . && grep -v "job control\|ioctl\|group ID" ~/il_share/t039/out/extract.log > log_extract.txt && wc -l ped_speed_vs_rtf.csv && ls -la && date
+19:39:40   -> 1226 ped_speed_vs_rtf.csv total 580 drwxrwxr-x 2 zaro zaro 4096 Dec 24 19:39 . drwxrwxr-x 30 zaro zaro 4096 Dec 24 19:09 .. -rw-rw-r-- 1 zaro zaro 141607 Dec 24 19:12 jazz_vmax0.5_rtf.csv -rw-rw-r-- 1 zaro zaro 17621 Dec 24 19:39 log_extract.txt -rw-r--r-- 1 zaro zaro 33553 Dec 24 19:38 ped_speed_vs ...
+19:39:47 RUN Bash: grep -n "2.3×\|2\.3x\|faster" /home/zaro/ops_dynamicgap/ops/silverbolt/done/T035_*.md | head
+19:39:47   -> 4:- The main reason is that the summer peds walked about 2.3× faster than ours. 80:- **The peds are about 2.3× slower than in the summer.** Summer peds walked at a median 0.51 m/s (max 0.64); here VMAX 0.25 gives a cruise of about 0.225 m/s. That likely explains why the fast closing-in that produced ...
+19:40:16 RUN Write: /home/zaro/ops_dynamicgap/ops/silverbolt/done/T039_measure_ped_speed_vs_rtf.md
+19:40:16   -> File created successfully at: /home/zaro/ops_dynamicgap/ops/silverbolt/done/T039_measure_ped_speed_vs_rtf.md (file state is current in your context — no need to Read it back)
+19:40:18 RUN Edit: /home/zaro/ops_dynamicgap/ops/silverbolt/done/T039_measure_ped_speed_vs_rtf.md
+19:40:18   -> The file /home/zaro/ops_dynamicgap/ops/silverbolt/done/T039_measure_ped_speed_vs_rtf.md has been updated successfully. (file state is current in your context — no need to Read it back)
+19:40:27 AGENT: I finished T039 (status: done), and the result supports the hypothesis. Pedsim moves pedestrians at a roughly fixed wall-clock speed of about 0.88 × VMAX, so per simulated second they move faster on slower PCs. Speed per sim second works out to about 0.88 × VMAX / RTF. **Direct answer for Abdel** (speed per sim second): - **50-ped maps (v3, v7, v10, RTF ≈ 0.58):** 0.5 pedestrians on jazz/silverbolt move at 0.74–0.75 m/s. Sunstreaker's 0.25 pedestrians move at 0.54 m/s (RTF 0.40). That makes the 0.5 pedestrians about 1.4× faster, not 2×. - **35-ped shelves maps (sg5, sg7, RTF ≈ 0.86–0.90):** 0.49–0.51 m/s, about the same as sunstreaker 0.25. - **Our own 0.25 runs on silverbolt (RTF 0.59):** 0.37 m/s, which is slower than sunstreaker's 0.25 pedestrians (0.69×). - **To match sunstreaker in si ...
+19:40:27 DONE (success, 55 turns, 2099 s)
+I finished T039 (status: done), and the result supports the hypothesis. Pedsim moves pedestrians at a roughly fixed wall-clock speed of about 0.88 × VMAX, so per simulated second they move faster on slower PCs. Speed per sim second works out to about 0.88 × VMAX / RTF.
+
+**Direct answer for Abdel** (speed per sim second):
+- **50-ped maps (v3, v7, v10, RTF ≈ 0.58):** 0.5 pedestrians on jazz/silverbolt move at 0.74–0.75 m/s. Sunstreaker's 0.25 pedestrians move at 0.54 m/s (RTF 0.40). That makes the 0.5 pedestrians about 1.4× faster, not 2×.
+- **35-ped shelves maps (sg5, sg7, RTF ≈ 0.86–0.90):** 0.49–0.51 m/s, about the same as sunstreaker 0.25.
+- **Our own 0.25 runs on silverbolt (RTF 0.59):** 0.37 m/s, which is slower than sunstreaker's 0.25 pedestrians (0.69×).
+- **To match sunstreaker in sim time:** set VMAX ≈ 0.61 × RTF, which is about 0.36 on the 50-ped maps here.
+
+**Is wall-clock speed about constant?** Yes. Across 147 episodes it was 0.86–0.89 × VMAX per source (0.81–0.90 per episode), over RTF 0.38–0.97, on all three PCs, at both VMAX values. One exception: episodes above RTF 0.9 come out about 6% lower. Pedsim's own reported velocity is also 0.90 × VMAX at every RTF.
+
+**Caveats:**
+- **Jazz's 0.5 evals (v3, v10, sg7):** OneDrive has only their episode CSVs and videos, no bags. I have their RTF (1028 episodes), but their per-sim speed is predicted from the formula, not measured. Jazz's own 0.25 session does fit the same line.
+- **Wall-clock speed is approximate:** the bags carry only sim time, so it uses each episode's average RTF.
+- **Summer session:** it behaves exactly like VMAX 0.25 at RTF 0.43. That corrects T035's "summer peds were 2.3× faster": it compared summer per-sim speed with our per-wall speed. Like for like, the summer peds are 1.39× faster.
+- **Overwritten file:** I overwrote one of my own intermediate files (`~/il_share/t039/out/ped_speed_vs_rtf.csv`). Its contents are saved as `ped_speed_vs_rtf_bags.csv`, and no other results were touched.
+
+No simulation was started and nothing was deleted. The report is in `ops/silverbolt/done/` for `poll.sh` to commit.
+
+Files are in `ops/silverbolt/t039/`:
+- `ped_speed_vs_rtf.csv`
+- `ped_speed_vs_rtf.png`
+- `summary_by_source.csv`
+- `t039_extract.py`, `t039_rtf_only.py`, `t039_plot.py`
+
+The report is `ops/silverbolt/done/T039_measure_ped_speed_vs_rtf.md`.

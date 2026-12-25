@@ -1,0 +1,23 @@
+[
+  {"name": "silverbolt_0.5_v7_eval", "pc": "silverbolt", "vmax": 0.5, "per_session": 1,
+   "globs": ["/root/share/evals/repeat_v7_50ped_bottom_right_*_pedsim_vmax0.5/chunk*/*/sessions/il_gap_selection/dgap_*"]},
+  {"name": "silverbolt_0.5_sg5_eval", "pc": "silverbolt", "vmax": 0.5, "per_session": 1,
+   "globs": ["/root/share/evals/repeat_sg5_35ped_shelves_*_pedsim_vmax0.5/chunk*/*/sessions/il_gap_selection/dgap_*"]},
+  {"name": "silverbolt_0.25_T025_v7", "pc": "silverbolt", "per_session": 10,
+   "globs": ["/root/il_data/ewan_nodyn_rec/il_gap_selection/dgap_*"]},
+  {"name": "silverbolt_0.25_T027_v2v6", "pc": "silverbolt", "per_session": 10,
+   "globs": ["/root/il_data/ewan_nodyn_rec_v2v6/il_gap_selection/dgap_*"]},
+  {"name": "silverbolt_0.25_T035_canon", "pc": "silverbolt", "per_session": 10,
+   "globs": ["/root/il_data/t035_canon_summer/il_gap_selection/dgap_*"]},
+  {"name": "silverbolt_0.25_T036_abdel_v7", "pc": "silverbolt", "per_session": 10,
+   "globs": ["/root/il_data/abdel_v7_nogroups_rec/il_gap_selection/dgap_*"]},
+  {"name": "silverbolt_0.25_T037_merged", "pc": "silverbolt", "per_session": 10,
+   "globs": ["/root/il_data/t037_merged_silverbolt_rec/il_gap_selection/dgap_*",
+             "/root/il_data/t037_merged_silverbolt_rec_rest/il_gap_selection/dgap_*"]},
+  {"name": "sunstreaker_0.25_ewan_1222", "pc": "sunstreaker", "per_session": 10,
+   "globs": ["/root/share/ewan_nodyn_t029/t039b_sessions/sunstreaker/*/il_gap_selection/dgap_*"]},
+  {"name": "jazz_0.25_ewan_1222", "pc": "jazz", "per_session": 10,
+   "globs": ["/root/share/ewan_nodyn_t029/t039b_sessions/jazz/*/il_gap_selection/dgap_*"]},
+  {"name": "sunstreaker_summer_2606", "pc": "sunstreaker", "kind": "summer_csv", "vmax": "",
+   "path": "/root/share/t035/session/dgap/gru_learn_scenario_2/rto", "rtf_known": {"4": 0.4266, "5": 0.4266}}
+]
