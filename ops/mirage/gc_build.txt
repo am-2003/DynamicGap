@@ -1,0 +1,13 @@
+cp: -r not specified; omitting directory 'ops/final10/__pycache__'
+cp: cannot stat 'final10v3_mirage.yaml': No such file or directory
+bash: cannot set terminal process group (-1): Inappropriate ioctl for device
+dean_clusters_6x4_tight_sp0.65_v7_nogroups_w062_g1 before {'spawns_lt3m': 0, 'peds_path_lt3m': 9, 'closest_path_m': 0.2}  after {'spawns_lt3m': 0, 'peds_path_lt3m': 0, 'closest_path_m': 3.05}
+dean_clusters_6x4_tight_sp0.65_v7_nogroups_m1_w062_g1 before {'spawns_lt3m': 0, 'peds_path_lt3m': 9, 'closest_path_m': 0.2}  after {'spawns_lt3m': 0, 'peds_path_lt3m': 0, 'closest_path_m': 3.05}
+amended_1224_10_boxedin_bc4v3bc8_s3 before {'spawns_lt3m': 0, 'peds_path_lt3m': 20, 'closest_path_m': 0.01}  after {'spawns_lt3m': 0, 'peds_path_lt3m': 0, 'closest_path_m': 3.01}
+amended_1224_9_pinned_v4bc7_s3 before {'spawns_lt3m': 0, 'peds_path_lt3m': 16, 'closest_path_m': 0.26}  after {'spawns_lt3m': 0, 'peds_path_lt3m': 0, 'closest_path_m': 3.03}
+amended_1224_5_nwstream_v11_f1 before {'spawns_lt3m': 0, 'peds_path_lt3m': 1, 'closest_path_m': 2.96}  after {'spawns_lt3m': 0, 'peds_path_lt3m': 0, 'closest_path_m': 3.54}
+amended_1224_8_crossstream_v4bc7_s3 before {'spawns_lt3m': 0, 'peds_path_lt3m': 14, 'closest_path_m': 0.38}  after {'spawns_lt3m': 0, 'peds_path_lt3m': 0, 'closest_path_m': 3.06}
+amended_1224_2_midcross_v6_s3 before {'spawns_lt3m': 0, 'peds_path_lt3m': 2, 'closest_path_m': 1.92}  after {'spawns_lt3m': 0, 'peds_path_lt3m': 0, 'closest_path_m': 3.74}
+amended_1224_10_boxedin_bc4v3bc8_m1_s3 before {'spawns_lt3m': 0, 'peds_path_lt3m': 20, 'closest_path_m': 0.01}  after {'spawns_lt3m': 0, 'peds_path_lt3m': 0, 'closest_path_m': 3.01}
+amended_1224_9_pinned_v4bc7_m1_s5 before {'spawns_lt3m': 0, 'peds_path_lt3m': 5, 'closest_path_m': 2.18}  after {'spawns_lt3m': 0, 'peds_path_lt3m': 0, 'closest_path_m': 3.02}
+GC INSTALLED
