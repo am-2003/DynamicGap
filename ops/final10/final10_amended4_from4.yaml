@@ -1,0 +1,72 @@
+# MGS: amended4 stages 4-10 (s3 + nwstream_f1, midcross_s3 replaces samedir, pinned_m1_s4), 3 episodes each
+stages:
+- name: amended_1224_10_boxedin_bc4v3bc8_s3
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: amended_1224_10_boxedin_bc4v3bc8_s3.json
+- name: amended_1224_9_pinned_v4bc7_s3
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: amended_1224_9_pinned_v4bc7_s3.json
+- name: amended_1224_5_nwstream_v11_f1
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: amended_1224_5_nwstream_v11_f1.json
+- name: amended_1224_8_crossstream_v4bc7_s3
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: amended_1224_8_crossstream_v4bc7_s3.json
+- name: amended_1224_2_midcross_v6_s3
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: amended_1224_2_midcross_v6_s3.json
+- name: amended_1224_10_boxedin_bc4v3bc8_m1_s3
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: amended_1224_10_boxedin_bc4v3bc8_m1_s3.json
+- name: amended_1224_9_pinned_v4bc7_m1_s4
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: amended_1224_9_pinned_v4bc7_m1_s4.json
