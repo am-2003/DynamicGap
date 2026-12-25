@@ -1,7 +1,7 @@
-# final10 v2 (Aditya-approved 12/24 22:30): Dean g1 x2, head-on, amended4 7 stages; silverbolt: stages 1-5 x2, 6-10 x3 = 25 (50 total, 5 per stage)
+# final10 v2 (Aditya-approved 12/24 22:30): Dean g1 x2, head-on, amended4 7 stages; 5 episodes each = 50 on this PC (100 total)
 stages:
 - name: dean_clusters_6x4_tight_sp0.65_v7_nogroups_w062_g1
-  episodes: 2
+  episodes: 5
   robot: rto
   map: gru_learn
   tm_robots: scenario
@@ -11,7 +11,7 @@ stages:
     SCENARIO:
       file: dean_clusters_6x4_tight_sp0.65_v7_nogroups_w062_g1.json
 - name: dean_clusters_6x4_tight_sp0.65_v7_nogroups_m1_w062_g1
-  episodes: 2
+  episodes: 5
   robot: rto
   map: gru_learn
   tm_robots: scenario
@@ -21,7 +21,7 @@ stages:
     SCENARIO:
       file: dean_clusters_6x4_tight_sp0.65_v7_nogroups_m1_w062_g1.json
 - name: col_headon_v6_1
-  episodes: 2
+  episodes: 5
   robot: rto
   map: gru_learn
   tm_robots: scenario
@@ -31,7 +31,7 @@ stages:
     SCENARIO:
       file: col_headon_v6_1.json
 - name: amended_1224_10_boxedin_bc4v3bc8_s3
-  episodes: 2
+  episodes: 5
   robot: rto
   map: gru_learn
   tm_robots: scenario
@@ -41,7 +41,7 @@ stages:
     SCENARIO:
       file: amended_1224_10_boxedin_bc4v3bc8_s3.json
 - name: amended_1224_9_pinned_v4bc7_s3
-  episodes: 2
+  episodes: 5
   robot: rto
   map: gru_learn
   tm_robots: scenario
@@ -51,7 +51,7 @@ stages:
     SCENARIO:
       file: amended_1224_9_pinned_v4bc7_s3.json
 - name: amended_1224_5_nwstream_v11_f1
-  episodes: 3
+  episodes: 5
   robot: rto
   map: gru_learn
   tm_robots: scenario
@@ -61,7 +61,7 @@ stages:
     SCENARIO:
       file: amended_1224_5_nwstream_v11_f1.json
 - name: amended_1224_8_crossstream_v4bc7_s3
-  episodes: 3
+  episodes: 5
   robot: rto
   map: gru_learn
   tm_robots: scenario
@@ -71,7 +71,7 @@ stages:
     SCENARIO:
       file: amended_1224_8_crossstream_v4bc7_s3.json
 - name: amended_1224_2_midcross_v6_s3
-  episodes: 3
+  episodes: 5
   robot: rto
   map: gru_learn
   tm_robots: scenario
@@ -81,7 +81,7 @@ stages:
     SCENARIO:
       file: amended_1224_2_midcross_v6_s3.json
 - name: amended_1224_10_boxedin_bc4v3bc8_m1_s3
-  episodes: 3
+  episodes: 5
   robot: rto
   map: gru_learn
   tm_robots: scenario
@@ -91,7 +91,7 @@ stages:
     SCENARIO:
       file: amended_1224_10_boxedin_bc4v3bc8_m1_s3.json
 - name: amended_1224_9_pinned_v4bc7_m1_s4
-  episodes: 3
+  episodes: 5
   robot: rto
   map: gru_learn
   tm_robots: scenario

@@ -20,4 +20,4 @@ DISPLAY=:1 xhost +local:root >/dev/null 2>&1 || echo "xhost failed: run 'DISPLAY
 echo "== start (detached)"
 docker exec -d il_aditya bash /root/share/final10/final10v2_run.sh $PC
 setsid nohup bash $K/final10v2_watchdog.sh $PC > $K/watchdog_v2_$PC.log 2>&1 < /dev/null &
-echo "started (~35-45 min). progress:  bash ops/final10/final10v2_status.sh"
+echo "started (~1-1.5 h). progress:  bash ops/final10/final10v2_status.sh"
