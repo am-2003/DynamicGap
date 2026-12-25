@@ -1,0 +1,92 @@
+# final9 ps (Aditya 12/25 14:58): the 9 final stages with every ped whose path came within 5 m of the goal shifted away as a whole
+stages:
+- name: dean_clusters_6x4_tight_sp0.65_v7_nogroups_w062_g1_ps
+  episodes: 13
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: dean_clusters_6x4_tight_sp0.65_v7_nogroups_w062_g1_ps.json
+- name: dean_clusters_6x4_tight_sp0.65_v7_nogroups_m1_w062_g1_ps
+  episodes: 13
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: dean_clusters_6x4_tight_sp0.65_v7_nogroups_m1_w062_g1_ps.json
+- name: amended_1224_10_boxedin_bc4v3bc8_s3_ps
+  episodes: 13
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: amended_1224_10_boxedin_bc4v3bc8_s3_ps.json
+- name: amended_1224_9_pinned_v4bc7_s3_ps
+  episodes: 13
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: amended_1224_9_pinned_v4bc7_s3_ps.json
+- name: amended_1224_5_nwstream_v11_f1_ps
+  episodes: 13
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: amended_1224_5_nwstream_v11_f1_ps.json
+- name: amended_1224_8_crossstream_v4bc7_s3_ps
+  episodes: 12
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: amended_1224_8_crossstream_v4bc7_s3_ps.json
+- name: amended_1224_2_midcross_v6_s3_ps
+  episodes: 12
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: amended_1224_2_midcross_v6_s3_ps.json
+- name: amended_1224_10_boxedin_bc4v3bc8_m1_s3_ps
+  episodes: 12
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: amended_1224_10_boxedin_bc4v3bc8_m1_s3_ps.json
+- name: amended_1224_9_pinned_v4bc7_m1_s5_ps
+  episodes: 12
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: amended_1224_9_pinned_v4bc7_m1_s5_ps.json
