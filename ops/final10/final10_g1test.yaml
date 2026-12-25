@@ -1,0 +1,22 @@
+# g1 test: Dean v7 stages, wall 0.62, wider gaps (clusters + peds 0.9 m apart), 5 episodes each
+stages:
+- name: dean_clusters_6x4_tight_sp0.65_v7_nogroups_w062_g1
+  episodes: 5
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: dean_clusters_6x4_tight_sp0.65_v7_nogroups_w062_g1.json
+- name: dean_clusters_6x4_tight_sp0.65_v7_nogroups_m1_w062_g1
+  episodes: 5
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: dean_clusters_6x4_tight_sp0.65_v7_nogroups_m1_w062_g1.json
