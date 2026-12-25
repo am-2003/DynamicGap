@@ -1,0 +1,82 @@
+# MGS drive: the 8 non-Dean final10 stages, 2 episodes each
+stages:
+- name: col_headon_v6_1
+  episodes: 2
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 15.0
+  config:
+    SCENARIO:
+      file: col_headon_v6_1.json
+- name: amended_1224_10_boxedin_bc4v3bc8
+  episodes: 2
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: amended_1224_10_boxedin_bc4v3bc8.json
+- name: amended_1224_9_pinned_v4bc7
+  episodes: 2
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: amended_1224_9_pinned_v4bc7.json
+- name: amended_1224_5_nwstream_v11
+  episodes: 2
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: amended_1224_5_nwstream_v11.json
+- name: amended_1224_8_crossstream_v4bc7
+  episodes: 2
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: amended_1224_8_crossstream_v4bc7.json
+- name: col_samedir_v11_1
+  episodes: 2
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 15.0
+  config:
+    SCENARIO:
+      file: col_samedir_v11_1.json
+- name: amended_1224_10_boxedin_bc4v3bc8_m1
+  episodes: 2
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: amended_1224_10_boxedin_bc4v3bc8_m1.json
+- name: amended_1224_9_pinned_v4bc7_m1
+  episodes: 2
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: amended_1224_9_pinned_v4bc7_m1.json
