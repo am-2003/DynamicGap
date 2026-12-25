@@ -1,0 +1,11 @@
+n,stage,pc,episode,session_episode,result,contact,contacts,first_contact_s,min_ped_m,sim_s,video_from_s,video_len_s,speed,shown_s,stage_contact_eps
+1,dean_clusters_6x4_tight_sp0.65_v7_nogroups,jazz,0,0,GOAL,1,2,10.36,0.234,22.0,4.43,28.2,1.0,28.2,3/3
+2,dean_clusters_6x4_tight_sp0.65_v7_nogroups_m1,silverbolt,0,0,GOAL,1,3,12.1,0.272,40.0,4.41,53.86,2.0,26.93,3/3
+3,col_headon_v6_1,jazz,0,3,GOAL,1,1,6.16,0.468,8.0,204.05,13.34,1.0,13.34,2/3
+4,amended_1224_10_boxedin_bc4v3bc8,jazz,1,7,GOAL,1,1,28.62,0.039,65.0,474.79,113.87,2.0,56.93,3/3
+5,amended_1224_9_pinned_v4bc7,jazz,2,11,GOAL,0,0,,0.576,46.5,941.21,80.73,2.0,40.36,0/3
+6,amended_1224_5_nwstream_v11,silverbolt,2,5,GOAL,1,1,4.52,0.038,36.0,392.97,61.53,2.0,30.76,3/3
+7,amended_1224_8_crossstream_v4bc7,jazz,1,13,GOAL,1,1,33.41,0.535,39.5,1090.19,68.18,2.0,34.09,1/3
+8,col_samedir_v11_1,silverbolt,0,6,GOAL,1,1,4.92,0.396,8.5,455.69,14.52,1.0,14.52,2/3
+9,amended_1224_10_boxedin_bc4v3bc8_m1,silverbolt,2,17,GOAL,1,5,4.8,0.461,61.5,1144.85,110.2,2.0,55.1,2/3
+10,amended_1224_9_pinned_v4bc7_m1,silverbolt,0,18,GOAL,1,2,31.38,0.478,37.5,1256.37,65.78,2.0,32.89,2/3
