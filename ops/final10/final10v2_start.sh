@@ -10,7 +10,7 @@ docker exec il_aditya test -e $R && { echo "$R already exists (run already start
 echo "== build + install"; bash ops/final10/final10_s4_build.sh | tail -3
 docker exec il_aditya bash -c "SC=/root/arena_ws/src/arena/simulation-setup/worlds/gru_learn/scenarios; SU=/root/arena_ws/src/arena/arena-rosnav/arena_bringup/configs/benchmark/suites; Y=/root/share/final10/final10v2_${PC}.yaml
 for f in \$(grep -o 'file: .*' \$Y | cut -d' ' -f2); do cp /root/share/final10/\$f \$SC/ 2>/dev/null; cmp -s /root/share/final10/\$f \$SC/\$f || { echo \"PROBLEM \$f\"; exit 1; }; done
-cp \$Y \$SU/ && echo \"suite ok: \$(grep -c 'episodes: 5' \$Y) stages x 5\"" || { echo "install failed: paste this output"; exit 1; }
+cp \$Y \$SU/ && echo \"suite ok: \$(grep -c 'name:' \$Y) stages, \$(grep -o 'episodes: [0-9]*' \$Y | awk '{s+=\$2} END {print s}') episodes\"" || { echo "install failed: paste this output"; exit 1; }
 echo "== setup check"
 docker exec il_aditya bash -c 'S=/root/arena_ws/src; grep -n "lp(\"VMAX\"" $S/arena/arena-rosnav/task_generator/task_generator/constants.py | head -1
 md5sum $(find $S -name ped_agent.cpp | head -1) $S/arena/simulation-setup/entities/robots/rto/configs/costmaps/global_costmap_params.yaml | cut -c1-12
@@ -20,4 +20,4 @@ DISPLAY=:1 xhost +local:root >/dev/null 2>&1 || echo "xhost failed: run 'DISPLAY
 echo "== start (detached)"
 docker exec -d il_aditya bash /root/share/final10/final10v2_run.sh $PC
 setsid nohup bash $K/final10v2_watchdog.sh $PC > $K/watchdog_v2_$PC.log 2>&1 < /dev/null &
-echo "started (~1-1.5 h). progress:  bash ops/final10/final10v2_status.sh"
+echo "started (~35-45 min). progress:  bash ops/final10/final10v2_status.sh"
