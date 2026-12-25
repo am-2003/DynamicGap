@@ -1,0 +1,12 @@
+# final10 v4 (Aditya 12/25 13:31): pinned_s5 (no peds within 5 m of the goal) replaces pinned_s3; jazz x13 (25 total)
+stages:
+- name: amended_1224_9_pinned_v4bc7_s5
+  episodes: 13
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: amended_1224_9_pinned_v4bc7_s5.json
