@@ -1,5 +1,5 @@
 #!/bin/bash
-PC=$(hostname -s); case $PC in jazz) SH=$HOME/aditya_il_share;; silverbolt) SH=$HOME/il_share;; esac
+PC=$(hostname -s); case $PC in jazz|mirage) SH=$HOME/aditya_il_share;; silverbolt) SH=$HOME/il_share;; esac
 cp ops/jazz/ewan_analysis/score_t038.py $SH/final10/
 docker exec il_aditya bash -c "ls /root/il_data/final10_g1test_${PC}_rec/video/video_done >/dev/null 2>&1 || echo 'NOT FINISHED YET'"
 docker exec il_aditya bash -ic "cd /root/share/final10; d=\$(ls -d /root/il_data/final10_g1test_${PC}_rec/il_gap_selection/dgap_* | head -1); python3 score_t038.py g1test \$d g1_out >/dev/null 2>&1; python3 -c \"

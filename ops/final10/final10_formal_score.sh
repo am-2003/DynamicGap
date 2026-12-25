@@ -2,7 +2,7 @@
 # Formal final10 score on this PC (host): v2 + v2b + v3 runs, WITHOUT stage 3 (col_headon_v6_1, removed per Abdel 12/25)
 # and without the superseded pinned_m1_s4 / pinned_s3 (replaced by the goal-clear _s5 versions in v3 / v4). Excluded stages are listed separately.
 # Data are not touched: exclusion happens only in this table.
-PC=$(hostname -s); case $PC in jazz) SH=$HOME/aditya_il_share;; silverbolt) SH=$HOME/il_share;; esac
+PC=$(hostname -s); case $PC in jazz|mirage) SH=$HOME/aditya_il_share;; silverbolt) SH=$HOME/il_share;; esac
 cp ops/jazz/ewan_analysis/score_t038.py $SH/final10/
 docker exec il_aditya bash -ic "cd /root/share/final10; O=formal_${PC}_\$(date +%H%M%S)
 for run in final10v2 final10v2b final10v3 final10v4; do R=/root/il_data/\${run}_${PC}_rec; [ -d \$R ] || { echo \"(no \$run run here)\"; continue; }

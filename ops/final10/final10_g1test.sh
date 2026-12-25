@@ -1,6 +1,6 @@
 #!/bin/bash
 # DynamicGap on the g1 Dean stages (wider gaps), 2 stages x 5 episodes. Host, from ~/ops_dynamicgap.
-PC=$(hostname -s); case $PC in jazz) SH=$HOME/aditya_il_share;; silverbolt) SH=$HOME/il_share;; esac
+PC=$(hostname -s); case $PC in jazz|mirage) SH=$HOME/aditya_il_share;; silverbolt) SH=$HOME/il_share;; esac
 K=$SH/final10; R=/root/il_data/final10_g1test_${PC}_rec; cp ops/final10/* $K/
 docker exec il_aditya pgrep -f bin/roslaunch >/dev/null && { echo "a roslaunch is running: run final10_stop.sh first"; exit 1; }
 docker exec il_aditya bash -c "SC=/root/arena_ws/src/arena/simulation-setup/worlds/gru_learn/scenarios; SU=/root/arena_ws/src/arena/arena-rosnav/arena_bringup/configs/benchmark/suites

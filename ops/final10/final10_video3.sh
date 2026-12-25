@@ -1,7 +1,7 @@
 #!/bin/bash
 # 1x stitched DynamicGap video of the 9-stage final10 suite (head-on dropped, pinned_m1_s5) from this PC's v2 + v2b + v3
 # runs (host). Niced. Output -> share/final10/video3_<PC>/ and OneDrive (from a copy in ~, for snap rclone).
-PC=$(hostname -s); case $PC in jazz) SH=$HOME/aditya_il_share;; silverbolt) SH=$HOME/il_share;; esac
+PC=$(hostname -s); case $PC in jazz|mirage) SH=$HOME/aditya_il_share;; silverbolt) SH=$HOME/il_share;; esac
 cp ops/final10/make_v3video.py ops/jazz/ewan_analysis/score_t038.py $SH/final10/
 docker exec il_aditya bash -c "ls /root/il_data/final10v3_${PC}_rec/video/video_done >/dev/null 2>&1 || echo 'v3 run not finished: pinned_m1_s5 will be missing or partial'"
 docker exec il_aditya bash -ic "cd /root/share/final10; O=video3_${PC}; A=''

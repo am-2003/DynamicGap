@@ -3,7 +3,7 @@
 # Builds the s3/s4/f1 stages (final10_s4_build.sh), installs Dean g1 + head-on, checks setup, starts detached + watchdog.
 # Setup as the formal final10 run: static-map global planner, ff 0, VMAX 0.25, projop off, shadow labels, recorded.
 set -u
-PC=$(hostname -s); case $PC in jazz) SH=$HOME/aditya_il_share;; silverbolt) SH=$HOME/il_share;; *) echo "run on jazz or silverbolt"; exit 1;; esac
+PC=$(hostname -s); case $PC in jazz|mirage) SH=$HOME/aditya_il_share;; silverbolt) SH=$HOME/il_share;; *) echo "run on jazz or silverbolt"; exit 1;; esac
 OPS=$(cd "$(dirname "$0")/../.." && pwd); cd $OPS; K=$SH/final10; R=/root/il_data/final10v2b_${PC}_rec
 echo "== nothing running?"; if docker exec il_aditya pgrep -f "bin/roslaunch" >/dev/null; then echo "a roslaunch is running in il_aditya: stop it first"; exit 1; fi
 docker exec il_aditya test -e $R && { echo "$R already exists (run already started?)"; exit 1; }

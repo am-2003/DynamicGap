@@ -1,6 +1,6 @@
 #!/bin/bash
 # Score this PC's final9gc run (the 9 stages with goal clearance). Host. Writes share/final10/final9gc_<PC>_<time>/.
-PC=$(hostname -s); case $PC in jazz) SH=$HOME/aditya_il_share;; silverbolt) SH=$HOME/il_share;; esac
+PC=$(hostname -s); case $PC in jazz|mirage) SH=$HOME/aditya_il_share;; silverbolt) SH=$HOME/il_share;; esac
 cp ops/jazz/ewan_analysis/score_t038.py $SH/final10/
 docker exec il_aditya bash -ic "cd /root/share/final10; O=final9gc_${PC}_\$(date +%H%M%S)
 for run in final9gc; do R=/root/il_data/\${run}_${PC}_rec; [ -d \$R ] || { echo \"(no \$run run here)\"; continue; }
