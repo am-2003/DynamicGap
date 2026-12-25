@@ -1,0 +1,13 @@
+clip,stage,episode,result,contacts,first_contact_t,contact_len_s,min_m,video_from_s,length_s,rtf,rtf_estimated,bytes
+t040_silverbolt_hard_dean_clusters_6x4_tight_sp0.65_v7_nogroups_m1_ep00_contact_t12.1.mp4,dean_clusters_6x4_tight_sp0.65_v7_nogroups_m1,0,GOAL,3,12.1,2.92,0.272,14.7,12.0,0.743,0,1430376
+t040_silverbolt_hard_dean_clusters_6x4_tight_sp0.65_v7_nogroups_m1_ep01_contact_t12.2.mp4,dean_clusters_6x4_tight_sp0.65_v7_nogroups_m1,1,GOAL,5,12.25,2.52,0.485,69.43,12.0,0.753,0,1210024
+t040_silverbolt_hard_dean_clusters_6x4_tight_sp0.65_v7_nogroups_m1_ep02_contact_t14.5.mp4,dean_clusters_6x4_tight_sp0.65_v7_nogroups_m1,2,GOAL,4,14.47,1.79,0.047,184.43,12.0,0.764,0,1213419
+t040_silverbolt_hard_v11_ep00_contact_t2.4.mp4,v11,0,GOAL,1,2.4,0.25,0.527,264.3,12.0,0.577,0,1239831
+t040_silverbolt_hard_v11_ep01_contact_t19.4.mp4,v11,1,GOAL,1,19.36,0.3,0.517,360.15,12.0,0.566,0,1187316
+t040_silverbolt_hard_v11_ep02_contact_t4.5.mp4,v11,2,GOAL,1,4.52,3.69,0.038,394.7,13.31,0.585,0,1204976
+t040_silverbolt_hard_col_samedir_v11_1_ep00_contact_t4.9.mp4,col_samedir_v11_1,0,GOAL,1,4.92,0.62,0.396,458.1,12.0,0.585,0,1335466
+t040_silverbolt_hard_col_samedir_v11_1_ep01_contact_t5.1.mp4,col_samedir_v11_1,1,GOAL,1,5.1,0.42,0.454,473.66,12.0,0.602,0,1266397
+t040_silverbolt_hard_amended_1224_10_boxedin_bc4v3bc8_m1_ep00_contact_t78.8.mp4,amended_1224_10_boxedin_bc4v3bc8_m1,0,GOAL,1,78.83,0.35,0.512,904.24,12.0,0.553,0,1198263
+t040_silverbolt_hard_amended_1224_10_boxedin_bc4v3bc8_m1_ep02_contact_t4.8.mp4,amended_1224_10_boxedin_bc4v3bc8_m1,2,GOAL,5,4.8,0.47,0.492,1147.45,12.0,0.558,0,929222
+t040_silverbolt_hard_amended_1224_9_pinned_v4bc7_m1_ep00_contact_t31.4.mp4,amended_1224_9_pinned_v4bc7_m1,0,GOAL,2,31.38,0.4,0.478,1305.42,12.0,0.57,0,1172203
+t040_silverbolt_hard_amended_1224_9_pinned_v4bc7_m1_ep01_contact_t32.4.mp4,amended_1224_9_pinned_v4bc7_m1,1,GOAL,2,32.39,1.0,0.361,1374.77,12.0,0.561,0,1253468

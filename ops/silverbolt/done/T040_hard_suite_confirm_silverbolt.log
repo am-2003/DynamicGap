@@ -1,0 +1,101 @@
+ringup -name start_trials_t041_shadow.launch) | cut -c1-8; pgrep -af "roslaunch|rosmaster|Xvfb|rviz|ffmpeg|mbf|labels_keeper" | cut -c1-100; ls -d /root/il_data/t040* 2>&1'
+19:51:19   -> Exit code 2 non-network local connections being added to access control list shadow_labels_local 79e2f2c dc023a0e 1663454 /usr/bin/python3 /root/arena_ws/devel/.private/mbf_costmap_nav/lib/mbf_costmap_nav/move_base 2717850 bash -c cd /root/arena_ws/src/planners/dynamic_gap && git rev-parse --abbrev- ...
+19:51:21 AGENT: Everything matches T037 (branch `shadow_labels_local` at 79e2f2c, launch `dc023a0e`), and only the known old stray relay is running. Starting the run.
+19:51:23 RUN Bash: docker exec -d il_aditya bash -c 'bash /root/share/t040/t040_run.sh > /root/il_data/t040_run.out 2>&1'; setsid nohup bash ~/il_share/t040/t040_watchdog.sh > ~/il_share/t040/t040_watchdog.log 2>&1 < /dev/null & sleep 5; date; docker exec il_aditya pgrep -af "roslaunch|Xvfb" | cut -c1-120
+19:51:28   -> [1]+ Done setsid nohup bash ~/il_share/t040/t040_watchdog.sh > ~/il_share/t040/t040_watchdog.log 2>&1 < /dev/null Thu Dec 24 07:51:28 PM EST 2026 2717932 Xvfb :95 -screen 0 1400x1050x24 2718090 /usr/bin/python3 /opt/ros/noetic/bin/roslaunch arena_bringup start_trials_t041_shadow.launch benchmark_lau ...
+19:51:30 RUN Bash: pgrep -af t040_watchdog | grep -v pgrep; cat ~/il_share/t040/t040_watchdog.log
+19:51:30   -> 1493991 bash /home/zaro/il_share/t040/t040_watchdog.sh
+19:51:31 AGENT: The run started at 19:51 and the watchdog is up. In about 90 s I'll check the live params, the labels rate and the costmap.
+19:51:34 RUN Bash: sleep 90; docker exec il_aditya bash -ic 'source /root/arena_ws/devel/setup.bash; for p in /force_factor /ped_vmax /learned_gap_scorer_shadow /learned_gap_scorer /benchmark_resume /rto/move_base_flex/DynamicGapPlannerROS/projection_operator /rto/move_base_flex/global_costmap/obstacle_layer/enabled /rto/move_base_flex/global_costmap/static_map; do echo "$p=$(timeout 3 rosparam get $p)"; done; timeout 8 rostopic hz /rto/model_score_labels 2>&1 | grep average | tail -1; timeout 25 python3 /root/share/t040/costmap_ped_check.py 2>&1 | tail -2; grep -c "has died" /root/il_data/t040_hard_silverbolt_r ...
+19:53:15   -> /force_factor=0.0 /ped_vmax=0.25 /learned_gap_scorer_shadow=true /learned_gap_scorer=false /benchmark_resume=true /rto/move_base_flex/DynamicGapPlannerROS/projection_operator=false /rto/move_base_flex/global_costmap/obstacle_layer/enabled=false /rto/move_base_flex/global_costmap/static_map=true aver ...
+19:53:16 AGENT: The params all match the setup. Labels are at 10 Hz and 0/41 peds sit on lethal cells. The launch log already has 2 "has died" lines, so I'm checking what they are.
+19:53:18 RUN Bash: docker exec il_aditya bash -c 'grep -n "has died" /root/il_data/t040_hard_silverbolt_rec_launch.log | cut -c1-250; pgrep -f lib/mbf_costmap_nav/mbf_costmap_nav'; cat ~/il_share/t040/t040_watchdog.log; pgrep -af t040_watchdog | grep -v pgrep
+19:53:18   -> 556:[31m================================================================================REQUIRED process [master] has died! 557:process has died [pid 2718171, exit code -15, cmd rosmaster --core -p 11311 -w 3 __log:=/root/.ros/log/50956cbc-fffd-11f1-8f56-1ac34e9477a6/master.log]. 2721931 2725101 14 ...
+19:53:20 AGENT: Those are the normal master SIGTERM from the benchmark relaunch, and mbf is alive. Now grabbing a recording still to check the labels and plan overlay.
+19:53:22 RUN Bash: docker exec il_aditya bash -c 'cd /root/il_data/t040_hard_silverbolt_rec/video; ffmpeg -loglevel error -y -sseof -3 -i screen.mkv -frames:v 1 /root/share/t040/recording_check.jpg 2>&1 | tail -2; ls -la /root/share/t040/recording_check.jpg'
+19:53:22   -> -rw-r--r-- 1 root root 22890 Dec 24 18:53 /root/share/t040/recording_check.jpg
+19:53:23 RUN Read: /home/zaro/il_share/t040/recording_check.jpg
+19:53:23   -> 
+19:53:24 AGENT: The still shows only the RViz splash screen. That may be because the recording hasn't flushed to disk yet. I'll check the recorder logs and the file growth.
+19:53:26 RUN Bash: docker exec il_aditya bash -c 'cd /root/il_data/t040_hard_silverbolt_rec/video; ls -la; tail -5 record_view.log; tail -5 rviz_recording.log; pgrep -af "rviz|ffmpeg" | cut -c1-150; sleep 20; ls -la screen.mkv'
+19:53:46   -> total 26380 drwxr-xr-x 2 root root 4096 Dec 24 18:51 . drwxr-xr-x 4 root root 4096 Dec 24 18:51 .. -rw-r--r-- 1 root root 0 Dec 24 18:51 ffmpeg.log -rw-r--r-- 1 root root 0 Dec 24 18:51 record_view.log -rw-r--r-- 1 root root 1040 Dec 24 18:51 record_view.sh -rw-r--r-- 1 root root 148 Dec 24 18:51 rv ...
+19:53:47 AGENT: The file is growing and RViz is running. I'll grab a frame straight from display :95.
+19:53:49 RUN Bash: docker exec il_aditya bash -c 'ffmpeg -loglevel error -y -f x11grab -video_size 1400x1050 -i :95 -frames:v 1 /root/share/t040/recording_check.jpg'; echo rc=$?
+19:53:49   -> rc=0
+19:53:50 RUN Read: /home/zaro/il_share/t040/recording_check.jpg
+19:53:50   -> 
+19:53:54 AGENT: The recording is good: the labels, the purple plan and the peds all show, and it's the mirrored Dean scene. While the run goes, I'm preparing the clip script and the per-episode RTF.
+19:53:55 RUN Bash: cd /home/zaro/ops_dynamicgap/ops/silverbolt/t037 && cat make_clips_t037.py; head -40 ~/il_share/t040/score_t038.py; ls results clips
+19:53:55   -> # T037 (silverbolt): make_clips_t036.py with only the banner (merged-suite part name) and output names changed. # T036 (silverbolt): make_clips_t032.py with only the banner (env name) and output names changed (Dean's v7 without group code). # T032 (silverbolt): jazz make_clips_t043.py with only the  ...
+19:54:04 RUN Bash: cd ~/il_share/t040 && sed -e '1i # T040 (silverbolt): make_clips_t037.py with the banner and output names changed, plus a per-episode RTF CSV (rtf_per_episode.csv in <full_out_dir>).' \ -e 's/merged canon part/hard_1224 part (silverbolt)/' -e 's/t037_silverbolt_merged_{/t040_silverbolt_hard_{/' -e 's/t037_silverbolt_merged_canon_part_full_labelled.mp4/t040_silverbolt_hard_1224_part_full_labelled.mp4/' /home/zaro/ops_dynamicgap/ops/silverbolt/t037/make_clips_t037.py > make_clips_t040.py && cat >> make_clips_t040.py <<'EOF' with open(FULL + "/rtf_per_episode.csv", "w") as fh: w = csv.writer(fh); ...
+19:54:04   -> 0a1 > # T040 (silverbolt): make_clips_t037.py with the banner and output names changed, plus a per-episode RTF CSV (rtf_per_episode.csv in <full_out_dir>). 37c38 < def base(e): return f"silverbolt | DynamicGap | pedsim ff 0 | merged canon part | {e['stage']} ({e['scenario']}) | episode {e['episode'] ...
+19:54:07 AGENT: Episode 0 ran at RTF 0.73. Now I'll wait for the run to finish, checking every 10 min.
+19:54:08 RUN Bash: for i in $(seq 1 19); do docker exec il_aditya test -e /root/il_data/t040_hard_silverbolt_rec/video/video_done && break; pgrep -f t040_watchdog.sh >/dev/null || break; sleep 30; done; date; cat ~/il_share/t040/t040_watchdog.log; docker exec il_aditya bash -c 'grep -h "^reset" /root/il_data/t040_hard_silverbolt_rec/il_gap_selection/dgap_*/episodes.csv | cut -d, -f2,4,8 | tail -4'
+20:03:41   -> Thu Dec 24 08:03:41 PM EST 2026 10,376.940,"[3.504 11,402.440,"[3.504 12,434.445,"[7.7 13,450.440,"[7.7
+20:03:43 AGENT: The run is at episode 13 of 21 after 12 minutes. Still waiting.
+20:03:45 RUN Bash: for i in $(seq 1 19); do docker exec il_aditya test -e /root/il_data/t040_hard_silverbolt_rec/video/video_done && break; pgrep -f t040_watchdog.sh >/dev/null || break; sleep 30; done; date; cat ~/il_share/t040/t040_watchdog.log; docker exec il_aditya bash -c 'grep -h "^reset" /root/il_data/t040_hard_silverbolt_rec/il_gap_selection/dgap_*/episodes.csv | cut -d, -f2,4 | tail -3; ls /root/il_data/t040_hard_silverbolt_rec/il_gap_selection/'
+20:13:18   -> Thu Dec 24 08:13:18 PM EST 2026 16,569.940 17,690.445 18,751.940 2026-12-24_18-51-28 dgap_26-12-24_18-51-30_dean_clusters_6x4_tight_sp0.65_v7_nogroups_m1
+20:13:19 AGENT: Episode 18 of 21 is running (the last stage, pinned_m1). Waiting for it to finish.
+20:13:21 RUN Bash: for i in $(seq 1 19); do docker exec il_aditya test -e /root/il_data/t040_hard_silverbolt_rec/video/video_done && break; pgrep -f t040_watchdog.sh >/dev/null || break; sleep 30; done; date; cat ~/il_share/t040/t040_watchdog.log; docker exec il_aditya bash -c 'grep -h "^reset" /root/il_data/t040_hard_silverbolt_rec/il_gap_selection/dgap_*/episodes.csv | cut -d, -f2,4 | tail -2; grep "has died" /root/il_data/t040_hard_silverbolt_rec_launch.log | cut -c1-140; pgrep -af "roslaunch|rosmaster|Xvfb|rviz|ffmpeg|labels_keeper|il_score" | cut -c1-100; ls /root/il_data/t040_hard_silverbolt_rec/video'
+20:17:53   -> Thu Dec 24 08:17:53 PM EST 2026 Thu Dec 24 08:17:51 PM EST 2026 run ended normally 19,789.440 20,861.940 [31m================================================================================REQUIRED process [master] has died! process has died [pid 2718171, exit code -15, cmd rosmaster --core -p 1131 ...
+20:17:55 AGENT: The run ended normally at 20:17. All 21 episodes ran with no mbf crash, and the only "has died" lines are the normal master SIGTERMs. Stopping my Xvfb and scoring now.
+20:17:56 RUN Bash: docker exec il_aditya pkill -f "Xvfb :95"; docker exec il_aditya bash -ic 'R=/root/il_data/t040_hard_silverbolt_rec; D=$(ls -d $R/il_gap_selection/dgap_*); mkdir -p $R/scored && cd $R/scored && python3 /root/share/t040/score_t038.py silverbolt_hard_1224 $D $R/scored 2>&1 | tail -40; ls $R/scored' 2>&1 | grep -v "job control\|ioctl\|group ID"
+20:19:19   -> Characters replaced when decoding message pedsim_msgs/PedsimAgentsDataframe (will print only once): 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte silverbolt_hard_1224 dean_clusters_6x4_tight_sp0.65_v7_nogroups_m1 0 dgap_26-12-24_18-51-30_dean_clusters_6x4_tight_sp0.65_v7_nog ...
+20:19:22 AGENT: Scored. Now I'll read the CSV header to map the columns, then make the clips, the full video and the per-episode RTF.
+20:19:23 RUN Bash: docker exec il_aditya bash -c 'cd /root/il_data/t040_hard_silverbolt_rec/scored; head -2 episodes_silverbolt_hard_1224.csv; head -3 contacts_silverbolt_hard_1224.csv'
+20:19:23   -> run,stage,episode,session,session_episode,scenario,result,duration_s,goal_dist_m,contacts,contact_s,first_contact_s,speed_at_contact,min_ped_m,reset_sim_time,end_sim_time silverbolt_hard_1224,dean_clusters_6x4_tight_sp0.65_v7_nogroups_m1,0,dgap_26-12-24_18-51-30_dean_clusters_6x4_tight_sp0.65_v7_nog ...
+20:19:25 RUN Bash: docker exec il_aditya bash -c 'R=/root/il_data/t040_hard_silverbolt_rec; O=/root/share/t040/out; [ -e $O ] && { echo "$O exists"; exit 1; }; cd /tmp; python3 /root/share/t040/make_clips_t040.py $R $R/scored silverbolt_hard_1224 $O/clips $O/full 2>&1 | tail -40; cp -n $R/scored/*.csv $O/; ls -la $O $O/clips $O/full'
+20:22:11   -> t040_silverbolt_hard_dean_clusters_6x4_tight_sp0.65_v7_nogroups_m1_ep00_contact_t12.1.mp4 video 14.7+12.0s 1430376 t040_silverbolt_hard_dean_clusters_6x4_tight_sp0.65_v7_nogroups_m1_ep01_contact_t12.2.mp4 video 69.4+12.0s 1210024 t040_silverbolt_hard_dean_clusters_6x4_tight_sp0.65_v7_nogroups_m1_ep0 ...
+20:22:19 AGENT: I'm writing the summary, checking one clip frame, and checking whether jazz has reported its part.
+20:22:27 RUN Bash: D=/home/zaro/ops_dynamicgap/ops/silverbolt/t040; mkdir -p $D/results $D/clips; cp -n ~/il_share/t040/out/*.csv ~/il_share/t040/out/full/rtf_per_episode.csv $D/results/; cp -n ~/il_share/t040/out/clips/clips.csv $D/clips/; cp -n ~/il_share/t040/{t040_run.sh,t040_watchdog.sh,t040_labels_keeper.sh,make_clips_t040.py,t040_watchdog.log,recording_check.jpg} ~/il_share/t040/install/hard_1224_part_silverbolt.yaml $D/; python3 -I - $D/results <<'EOF' import csv,sys,collections d=sys.argv[1]; E=list(csv.DictReader(open(d+"/episodes_silverbolt_hard_1224.csv"))); R={r["session_episode"]:r for r in csv.Dic ...
+20:22:28   -> cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead | # | stage  ...
+20:22:30 AGENT: Jazz's T049 report for its part is in. Reading it for the combined rate, and checking whether the last episode's RTF was estimated.
+20:22:32 RUN Bash: cat ops/jazz/done/T049_hard_suite_confirm_jazz.md; tail -2 ops/silverbolt/t040/results/rtf_per_episode.csv; docker exec il_aditya bash -c 'tail -2 /root/il_data/t040_hard_silverbolt_rec/il_gap_selection/dgap_*/episodes.csv | cut -c1-80'
+20:22:32   -> # T049: confirmation pass of hard_1224 (jazz's part), DynamicGap, 3 episodes per stage Status: done When: 2026-12-24 19:44–20:18 EST on jazz ## Done - **T048 report** was already in the clone, so there was no wait. - **Installed with `cp -n`** from `ops/jazz/t048/` (staged in `~/aditya_il_share/t049 ...
+20:22:36 AGENT: Jazz's part was 9/21, so the combined rate is 21/42 = 50%. Last, a clip frame check before the upload.
+20:22:37 RUN Bash: docker exec il_aditya bash -c 'ffmpeg -loglevel error -y -ss 6 -i "/root/share/t040/out/clips/t040_silverbolt_hard_v11_ep02_contact_t4.5.mp4" -frames:v 1 /root/share/t040/clip_frame_check.jpg'; echo rc=$?
+20:22:37   -> rc=0
+20:22:38 RUN Read: /home/zaro/il_share/t040/clip_frame_check.jpg
+20:22:38   -> 
+20:22:39 AGENT: The clip looks right: the banner, the red contact badge and the scene are all there. Staging the upload now.
+20:22:43 RUN Bash: U=~/t040_upload; [ -e $U ] && { echo exists; exit 1; }; mkdir -p $U/{suite,results,clips,full,scripts_and_checks}; D=/home/zaro/ops_dynamicgap/ops/silverbolt/t040; cp -n ~/il_share/t040/clip_frame_check.jpg $D/ 2>/dev/null; cp -n $D/hard_1224_part_silverbolt.yaml $U/suite/; cp -n $D/results/* $U/results/; cp -n ~/il_share/t040/out/clips/* $U/clips/; cp -n ~/il_share/t040/out/full/*.mp4 ~/il_share/t040/out/full/rtf_per_episode.csv $U/full/; cp -n $D/{t040_run.sh,t040_watchdog.sh,t040_labels_keeper.sh,make_clips_t040.py,t040_watchdog.log,recording_check.jpg,clip_frame_check.jpg} ~/il_share/t040/ ...
+20:22:44   -> cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead cp: warning: ...
+20:22:47 RUN Bash: cd ~; snap run rclone --config ~/aditya_rclone.conf copy ~/t040_upload gtonedrive:amended_v6v11_1224/hard_1224/silverbolt/ 2>&1 | tail -3; snap run rclone --config ~/aditya_rclone.conf check ~/t040_upload gtonedrive:amended_v6v11_1224/hard_1224/silverbolt/ --size-only --one-way 2>&1 | tail -3
+20:23:21   -> 2026/12/24 20:23:20 NOTICE: OneDrive root 'amended_v6v11_1224/hard_1224/silverbolt': 0 differences found 2026/12/24 20:23:20 NOTICE: OneDrive root 'amended_v6v11_1224/hard_1224/silverbolt': 29 matching files Shell cwd was reset to /home/zaro/ops_dynamicgap
+20:23:22 AGENT: Upload done and verified (29 files, 0 differences). Running a final idle check, then writing the report.
+20:23:24 RUN Bash: docker exec il_aditya bash -c 'pgrep -af "roslaunch|rosmaster|Xvfb|rviz|ffmpeg|labels_keeper|il_score" | cut -c1-100; sed -n 214p /root/arena_ws/src/arena/arena-rosnav/task_generator/task_generator/constants.py; du -sh /root/il_data/t040_hard_silverbolt_rec'; pgrep -af t040_ | grep -v pgrep; ls /home/zaro/ops_dynamicgap/ops/silverbolt/t040 /home/zaro/ops_dynamicgap/ops/silverbolt/t040/*
+20:23:24   -> 2760811 bash -c pgrep -af "roslaunch|rosmaster|Xvfb|rviz|ffmpeg|labels_keeper|il_score" | cut -c1-10 VMAX = lp("VMAX", 0.25) 958M /root/il_data/t040_hard_silverbolt_rec /home/zaro/ops_dynamicgap/ops/silverbolt/t040/clip_frame_check.jpg /home/zaro/ops_dynamicgap/ops/silverbolt/t040/hard_1224_part_sil ...
+20:23:46 RUN Write: /home/zaro/ops_dynamicgap/ops/silverbolt/done/T040_hard_suite_confirm_silverbolt.md
+20:23:46   -> File created successfully at: /home/zaro/ops_dynamicgap/ops/silverbolt/done/T040_hard_suite_confirm_silverbolt.md (file state is current in your context — no need to Read it back)
+20:23:48 AGENT: I put a rough overall-RTF figure in the report, so I'm working out the exact value from the episode log.
+20:23:49 RUN Bash: python3 -c "print((915.935-5.42),(1798161445.074-1798159899.845),(915.935-5.42)/(1798161445.074-1798159899.845))"
+20:23:49   -> 910.515 1545.2289998531342 0.5892427595434331
+20:23:50 RUN Edit: /home/zaro/ops_dynamicgap/ops/silverbolt/done/T040_hard_suite_confirm_silverbolt.md
+20:23:50   -> The file /home/zaro/ops_dynamicgap/ops/silverbolt/done/T040_hard_suite_confirm_silverbolt.md has been updated successfully. (file state is current in your context — no need to Read it back)
+20:24:00 AGENT: T040 is done. Silverbolt's part of hard_1224 had a contact in **12 of 21 episodes (57%)**. Adding jazz's part from T049 (9/21), the whole suite had a contact in **21 of 42 episodes (50%)**, below T048's estimate of about 62%. The run went from 19:51 to 20:17 with the same setup as T037, and the watchdog reported a normal end with no mbf crash. A contact means a ped centre within 0.55 m of the robot. | stage | contact eps /3 | contacts | min dist m | GOAL / TIMEOUT | RTF per episode | |---|---|---|---|---|---| | dean v7 nogroups_m1 (mirrored) | 3/3 | 12 | 0.02 | 3 / 0 | 0.74–0.76 | | amended 5 nwstream | 3/3 | 3 | 0.04 | 3 / 0 | 0.57–0.58 | | col_samedir_v11_1 | 2/3 | 2 | 0.40 | 2 / 1 | 0.58–0.60 | | amended 1 startcrowd_h1 | 0/3 | 0 | 0.64 | 3 / 0 | 0.56–0.57 | | col_stopped_v11_1_h1 | 0/3 ...
+20:24:00 DONE (success, 40 turns, 2007 s)
+T040 is done. Silverbolt's part of hard_1224 had a contact in **12 of 21 episodes (57%)**. Adding jazz's part from T049 (9/21), the whole suite had a contact in **21 of 42 episodes (50%)**, below T048's estimate of about 62%.
+
+The run went from 19:51 to 20:17 with the same setup as T037, and the watchdog reported a normal end with no mbf crash. A contact means a ped centre within 0.55 m of the robot.
+
+| stage | contact eps /3 | contacts | min dist m | GOAL / TIMEOUT | RTF per episode |
+|---|---|---|---|---|---|
+| dean v7 nogroups_m1 (mirrored) | 3/3 | 12 | 0.02 | 3 / 0 | 0.74–0.76 |
+| amended 5 nwstream | 3/3 | 3 | 0.04 | 3 / 0 | 0.57–0.58 |
+| col_samedir_v11_1 | 2/3 | 2 | 0.40 | 2 / 1 | 0.58–0.60 |
+| amended 1 startcrowd_h1 | 0/3 | 0 | 0.64 | 3 / 0 | 0.56–0.57 |
+| col_stopped_v11_1_h1 | 0/3 | 0 | 0.63 | 0 / 3 | 0.57 |
+| amended 10 boxedin_m1 (mirrored) | 2/3 | 6 | 0.46 | 2 / 1 | 0.55–0.56 |
+| amended 9 pinned_m1 (mirrored) | 2/3 | 4 | 0.36 | 3 / 0 | 0.56–0.57 |
+| **total** | **12/21** | **27** | | 16 / 5 | 0.59 overall |
+
+- **Mirrored stages:** all three (`_m1`) produced contacts here, in 2 or 3 of 3 episodes.
+- **Hardened stages:** across both PCs, the four `_h1` stages had no contacts at all (0 of 12 episodes). `col_stopped_v11_1_h1` timed out in every episode, with the robot about 7 m from the goal, before the crossing happens. Jazz saw the same with its `col_singlecross_v6_2_h1`, so the 15 s col_* `_h1` stages probably need 25–30 s timeouts.
+- **Missing scenario file:** T048 said the kept scenario files were already installed on both PCs, but `amended_1224_5_nwstream_v11.json` was missing here. I installed it with `cp -n` from `ops/jazz/t046/scenarios/`, which has the md5 in T048's list. All installed md5s match T048.
+- **Stage name in the outputs:** the scoring script shortens that stage's name to `v11`, so it appears that way in the CSVs and its clip file names. The clip banners and the scenario column give the full name.
+
+The results, 12 contact clips, the full labelled video and the per-episode RTF CSV are uploaded to `gtonedrive:amended_v6v11_1224/hard_1224/silverbolt/` (29 files, 0 differences on check). Nothing is left running and VMAX is still 0.25. Nothing needs a human.
+
+Files are in `ops/silverbolt/`:
+- `done/T040_hard_suite_confirm_silverbolt.md`
+- `t040/results/summary_t040.md`
