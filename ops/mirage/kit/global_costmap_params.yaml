@@ -1,0 +1,11 @@
+global_frame: map
+static_map: true
+
+# T025 silverbolt LOCAL: the two lines above (ac375646) alone leave the laser obstacle_layer on, so peds
+# still showed in the global costmap (attempt 1). Abdel s follow-up commit 41b5849 ("last commit was wrong ...
+# Now dynamic agents have been removed"):
+obstacle_layer:
+  enabled: false
+
+semantic_layer:
+  observation_sources: ""
