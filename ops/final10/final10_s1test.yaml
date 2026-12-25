@@ -1,0 +1,62 @@
+# DynamicGap test: the 6 scattered (_s1) stages, 3 episodes each (samedir timeout 15 -> 40 s)
+stages:
+- name: amended_1224_10_boxedin_bc4v3bc8_s1
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: amended_1224_10_boxedin_bc4v3bc8_s1.json
+- name: amended_1224_9_pinned_v4bc7_s1
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: amended_1224_9_pinned_v4bc7_s1.json
+- name: amended_1224_8_crossstream_v4bc7_s1
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: amended_1224_8_crossstream_v4bc7_s1.json
+- name: col_samedir_v11_1_s1
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 40.0
+  config:
+    SCENARIO:
+      file: col_samedir_v11_1_s1.json
+- name: amended_1224_10_boxedin_bc4v3bc8_m1_s1
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: amended_1224_10_boxedin_bc4v3bc8_m1_s1.json
+- name: amended_1224_9_pinned_v4bc7_m1_s1
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: amended_1224_9_pinned_v4bc7_m1_s1.json
