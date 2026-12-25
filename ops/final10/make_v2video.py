@@ -44,7 +44,7 @@ for i, st in enumerate(ORDER):
     con = [e for e in E if int(e["contacts"]) > 0]
     e = min(con or E, key=lambda e: float(e["min_ped_m"]))
     C = [c for c in cons if c["session_episode"] == e["session_episode"]]
-    a, b = max(0.0, e["w0"] - 0.3), min(dur, e["w1"] + 0.3); L = b - a; sp = 2 if L > 45 else 1
+    a, b = max(0.0, e["w0"] - 0.3), min(dur, e["w1"] + 0.3); L = b - a; sp = 1  # Abdel 12/25: always 1x
     res = f"{e['result']}, " + (f"{len(C)} contact(s), closest {float(e['min_ped_m']):.2f} m" if C else f"no contact, closest pass {float(e['min_ped_m']):.2f} m")
     card = os.path.join(OUT, f"c{i:02d}.mp4"); clip = os.path.join(OUT, f"e{i:02d}.mp4")
     cf = ",".join([dt(f"Stage {i+1}/10", 60, 230, 40, "white", box=False), dt(st, 60, 300, 26, "yellow", box=False),
