@@ -1,0 +1,11 @@
+clip,stage,episode,result,contacts,first_contact_t,contact_len_s,min_m,video_from_s,length_s,rtf,rtf_estimated,bytes
+t047_jazz_amended_1224_1_startcrowd_v6_ep00_contact_t16.5.mp4,amended_1224_1_startcrowd_v6,0,GOAL,1,16.52,0.04,0.549,27.28,12.0,0.574,0,1569459
+t047_jazz_amended_1224_2_midcross_v6_ep02_contact_t1.3.mp4,amended_1224_2_midcross_v6,2,GOAL,1,1.33,0.24,0.536,379.67,8.75,0.59,0,1157252
+t047_jazz_amended_1224_5_nwstream_v11_ep01_contact_t4.7.mp4,amended_1224_5_nwstream_v11,1,GOAL,1,4.7,0.65,0.49,755.74,12.0,0.576,0,1142421
+t047_jazz_amended_1224_5_nwstream_v11_ep02_contact_t4.5.mp4,amended_1224_5_nwstream_v11,2,GOAL,1,4.49,0.62,0.49,835.2,12.0,0.585,0,1187785
+t047_jazz_amended_1224_8_crossstream_v4bc7_ep00_contact_t26.0.mp4,amended_1224_8_crossstream_v4bc7,0,GOAL,2,26.01,0.48,0.465,1267.45,12.0,0.564,0,1457370
+t047_jazz_amended_1224_8_crossstream_v4bc7_ep02_contact_t55.0.mp4,amended_1224_8_crossstream_v4bc7,2,GOAL,3,54.95,0.51,0.434,1451.9,12.0,0.574,0,1487189
+t047_jazz_amended_1224_9_pinned_v4bc7_ep01_contact_t40.0.mp4,amended_1224_9_pinned_v4bc7,1,GOAL,1,40.01,0.34,0.508,1625.97,12.0,0.575,0,1281340
+t047_jazz_amended_1224_9_pinned_v4bc7_ep02_contact_t26.3.mp4,amended_1224_9_pinned_v4bc7,2,GOAL,2,26.31,0.52,0.468,1712.65,12.0,0.576,0,1388239
+t047_jazz_amended_1224_10_boxedin_bc4v3bc8_ep00_contact_t48.8.mp4,amended_1224_10_boxedin_bc4v3bc8,0,GOAL,2,48.81,2.98,0.295,1822.25,12.33,0.559,0,1273979
+t047_jazz_amended_1224_10_boxedin_bc4v3bc8_ep01_contact_t8.7.mp4,amended_1224_10_boxedin_bc4v3bc8,1,TIMEOUT,1,8.73,0.35,0.525,1886.54,12.0,0.559,0,1050948

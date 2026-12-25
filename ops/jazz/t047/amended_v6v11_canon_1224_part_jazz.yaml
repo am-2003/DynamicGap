@@ -1,0 +1,116 @@
+# amended_v6v11_canon_1224_part_jazz (T047 jazz, 2026-12-24): part run on jazz = group 1 of amended_v6v11_canon_1224 (T046's 10 stages)
+# Built by ops/jazz/t047/make_merged_t047.py. gru_learn, 3 episodes per stage, peds ascending within each group
+# (RViz stale circles); ties keep the task order. Run setup (T044/T046/T037): DynamicGap, static-map global planner,
+# ff 0, VMAX 0.25, projop off, shadow labels. Stages (peds, timeout, scenario md5, source):
+# group 1: T046 amended v6/v11 stages
+#   1. amended_1224_1_startcrowd_v6 (50 peds, 120 s, amended_1224_1_startcrowd_v6.json, md5 076fc265): T046 amended_v6v11_1224.yaml (jazz, ops/jazz/t046)
+#   2. amended_1224_2_midcross_v6 (50 peds, 120 s, amended_1224_2_midcross_v6.json, md5 aa167a6b): T046 amended_v6v11_1224.yaml (jazz, ops/jazz/t046)
+#   3. amended_1224_3_latecross_v6 (50 peds, 120 s, amended_1224_3_latecross_v6.json, md5 4441d3b4): T046 amended_v6v11_1224.yaml (jazz, ops/jazz/t046)
+#   4. amended_1224_4_turncross_v6 (50 peds, 120 s, amended_1224_4_turncross_v6.json, md5 45fa593c): T046 amended_v6v11_1224.yaml (jazz, ops/jazz/t046)
+#   5. amended_1224_5_nwstream_v11 (50 peds, 120 s, amended_1224_5_nwstream_v11.json, md5 3817ea49): T046 amended_v6v11_1224.yaml (jazz, ops/jazz/t046)
+#   6. amended_1224_6_cornerstop_v11 (50 peds, 120 s, amended_1224_6_cornerstop_v11.json, md5 446fbff8): T046 amended_v6v11_1224.yaml (jazz, ops/jazz/t046)
+#   7. amended_1224_7_swcross_v11 (50 peds, 120 s, amended_1224_7_swcross_v11.json, md5 c3f0bf16): T046 amended_v6v11_1224.yaml (jazz, ops/jazz/t046)
+#   8. amended_1224_8_crossstream_v4bc7 (50 peds, 120 s, amended_1224_8_crossstream_v4bc7.json, md5 0d4e7d36): T046 amended_v6v11_1224.yaml (jazz, ops/jazz/t046)
+#   9. amended_1224_9_pinned_v4bc7 (50 peds, 120 s, amended_1224_9_pinned_v4bc7.json, md5 66d33823): T046 amended_v6v11_1224.yaml (jazz, ops/jazz/t046)
+#  10. amended_1224_10_boxedin_bc4v3bc8 (50 peds, 120 s, amended_1224_10_boxedin_bc4v3bc8.json, md5 8b5e81a0): T046 amended_v6v11_1224.yaml (jazz, ops/jazz/t046)
+stages:
+- name: amended_1224_1_startcrowd_v6
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: amended_1224_1_startcrowd_v6.json
+- name: amended_1224_2_midcross_v6
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: amended_1224_2_midcross_v6.json
+- name: amended_1224_3_latecross_v6
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: amended_1224_3_latecross_v6.json
+- name: amended_1224_4_turncross_v6
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: amended_1224_4_turncross_v6.json
+- name: amended_1224_5_nwstream_v11
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: amended_1224_5_nwstream_v11.json
+- name: amended_1224_6_cornerstop_v11
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: amended_1224_6_cornerstop_v11.json
+- name: amended_1224_7_swcross_v11
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: amended_1224_7_swcross_v11.json
+- name: amended_1224_8_crossstream_v4bc7
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: amended_1224_8_crossstream_v4bc7.json
+- name: amended_1224_9_pinned_v4bc7
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: amended_1224_9_pinned_v4bc7.json
+- name: amended_1224_10_boxedin_bc4v3bc8
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: amended_1224_10_boxedin_bc4v3bc8.json

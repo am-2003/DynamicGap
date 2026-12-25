@@ -1,0 +1,31 @@
+Characters replaced when decoding message pedsim_msgs/PedsimAgentsDataframe (will print only once): 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte
+jazz_merged_canon v6 0 dgap_26-12-24_17-33-29_amended_1224_1_startcrowd_v6 0 amended_1224_1_startcrowd_v6.json GOAL 34.0 0.78 1 0.04 16.52 0.74 0.549 5.435 39.44
+jazz_merged_canon v6 1 dgap_26-12-24_17-33-29_amended_1224_1_startcrowd_v6 1 amended_1224_1_startcrowd_v6.json GOAL 35.0 0.83 0 0   0.726 39.445 74.44
+jazz_merged_canon v6 2 dgap_26-12-24_17-33-29_amended_1224_1_startcrowd_v6 2 amended_1224_1_startcrowd_v6.json GOAL 63.5 0.91 0 0   0.61 74.445 137.94
+jazz_merged_canon v6 3 dgap_26-12-24_17-33-29_amended_1224_1_startcrowd_v6 3 amended_1224_2_midcross_v6.json GOAL 39.0 0.8 0 0   0.588 137.945 176.94
+jazz_merged_canon v6 4 dgap_26-12-24_17-33-29_amended_1224_1_startcrowd_v6 4 amended_1224_2_midcross_v6.json GOAL 43.5 0.91 0 0   0.574 176.95 220.44
+jazz_merged_canon v6 5 dgap_26-12-24_17-33-29_amended_1224_1_startcrowd_v6 5 amended_1224_2_midcross_v6.json GOAL 28.5 0.67 1 0.24 1.33 0.05 0.536 220.45 248.94
+jazz_merged_canon v6 6 dgap_26-12-24_17-33-29_amended_1224_1_startcrowd_v6 6 amended_1224_3_latecross_v6.json GOAL 23.5 0.65 0 0   0.851 248.945 272.44
+jazz_merged_canon v6 7 dgap_26-12-24_17-33-29_amended_1224_1_startcrowd_v6 7 amended_1224_3_latecross_v6.json GOAL 32.0 0.81 0 0   0.808 272.445 304.44
+jazz_merged_canon v6 8 dgap_26-12-24_17-33-29_amended_1224_1_startcrowd_v6 8 amended_1224_3_latecross_v6.json GOAL 24.5 0.74 0 0   0.563 304.445 328.94
+jazz_merged_canon v6 9 dgap_26-12-24_17-33-29_amended_1224_1_startcrowd_v6 9 amended_1224_4_turncross_v6.json GOAL 27.5 0.76 0 0   0.881 328.95 356.44
+jazz_merged_canon v6 10 dgap_26-12-24_17-33-29_amended_1224_1_startcrowd_v6 10 amended_1224_4_turncross_v6.json GOAL 28.5 0.77 0 0   0.878 356.445 384.94
+jazz_merged_canon v6 11 dgap_26-12-24_17-33-29_amended_1224_1_startcrowd_v6 11 amended_1224_4_turncross_v6.json GOAL 32.0 0.65 0 0   0.554 384.945 416.94
+jazz_merged_canon v11 0 dgap_26-12-24_17-33-29_amended_1224_1_startcrowd_v6 12 amended_1224_5_nwstream_v11.json GOAL 17.5 0.85 0 0   0.818 416.945 434.44
+jazz_merged_canon v11 1 dgap_26-12-24_17-33-29_amended_1224_1_startcrowd_v6 13 amended_1224_5_nwstream_v11.json GOAL 45.5 0.77 1 0.65 4.7 0.23 0.49 434.445 479.94
+jazz_merged_canon v11 2 dgap_26-12-24_17-33-29_amended_1224_1_startcrowd_v6 14 amended_1224_5_nwstream_v11.json GOAL 26.5 0.99 1 0.62 4.49 0.6 0.49 479.945 506.44
+jazz_merged_canon v11 3 dgap_26-12-24_17-33-29_amended_1224_1_startcrowd_v6 15 amended_1224_6_cornerstop_v11.json GOAL 27.5 0.79 0 0   0.614 506.44 533.94
+jazz_merged_canon v11 4 dgap_26-12-24_17-33-29_amended_1224_1_startcrowd_v6 16 amended_1224_6_cornerstop_v11.json GOAL 48.5 0.74 0 0   0.591 533.945 582.44
+jazz_merged_canon v11 5 dgap_26-12-24_17-33-29_amended_1224_1_startcrowd_v6 17 amended_1224_6_cornerstop_v11.json GOAL 37.5 0.73 0 0   0.698 582.445 619.94
+jazz_merged_canon v11 6 dgap_26-12-24_17-33-29_amended_1224_1_startcrowd_v6 18 amended_1224_7_swcross_v11.json GOAL 23.0 0.98 0 0   0.81 619.94 642.94
+jazz_merged_canon v11 7 dgap_26-12-24_17-33-29_amended_1224_1_startcrowd_v6 19 amended_1224_7_swcross_v11.json GOAL 37.5 0.85 0 0   0.668 642.95 680.44
+jazz_merged_canon v11 8 dgap_26-12-24_17-33-29_amended_1224_1_startcrowd_v6 20 amended_1224_7_swcross_v11.json GOAL 23.5 0.69 0 0   0.732 680.445 703.94
+jazz_merged_canon amended_1224_8_crossstream_v4bc7 0 dgap_26-12-24_17-33-29_amended_1224_1_startcrowd_v6 21 amended_1224_8_crossstream_v4bc7.json GOAL 35.0 0.74 2 2.18 26.01 0.69 0.43 703.945 738.94
+jazz_merged_canon amended_1224_8_crossstream_v4bc7 1 dgap_26-12-24_17-33-29_amended_1224_1_startcrowd_v6 22 amended_1224_8_crossstream_v4bc7.json GOAL 41.0 0.85 0 0   0.564 738.945 779.94
+jazz_merged_canon amended_1224_8_crossstream_v4bc7 2 dgap_26-12-24_17-33-29_amended_1224_1_startcrowd_v6 23 amended_1224_8_crossstream_v4bc7.json GOAL 71.5 0.83 3 1.83 54.95 0.75 0.383 779.945 851.44
+jazz_merged_canon amended_1224_9_pinned_v4bc7 0 dgap_26-12-24_17-33-29_amended_1224_1_startcrowd_v6 24 amended_1224_9_pinned_v4bc7.json GOAL 42.0 0.87 0 0   0.686 851.445 893.44
+jazz_merged_canon amended_1224_9_pinned_v4bc7 1 dgap_26-12-24_17-33-29_amended_1224_1_startcrowd_v6 25 amended_1224_9_pinned_v4bc7.json GOAL 63.0 0.8 1 0.34 40.01 0.13 0.508 893.445 956.44
+jazz_merged_canon amended_1224_9_pinned_v4bc7 2 dgap_26-12-24_17-33-29_amended_1224_1_startcrowd_v6 26 amended_1224_9_pinned_v4bc7.json GOAL 38.5 0.99 2 0.93 26.31 0.53 0.468 956.445 994.94
+jazz_merged_canon amended_1224_10_boxedin_bc4v3bc8 0 dgap_26-12-24_17-33-29_amended_1224_1_startcrowd_v6 27 amended_1224_10_boxedin_bc4v3bc8.json GOAL 75.5 0.93 2 3.37 48.81 0.52 0.295 994.945 1070.44
+jazz_merged_canon amended_1224_10_boxedin_bc4v3bc8 1 dgap_26-12-24_17-33-29_amended_1224_1_startcrowd_v6 28 amended_1224_10_boxedin_bc4v3bc8.json TIMEOUT 121.0 8.29 1 0.35 8.73 0.57 0.525 1070.445 1191.44
+jazz_merged_canon amended_1224_10_boxedin_bc4v3bc8 2 dgap_26-12-24_17-33-29_amended_1224_1_startcrowd_v6 29 amended_1224_10_boxedin_bc4v3bc8.json TIMEOUT 121.0 10.83 0 0   0.626 1191.445 1312.44

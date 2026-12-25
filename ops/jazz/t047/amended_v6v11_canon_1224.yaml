@@ -1,0 +1,285 @@
+# amended_v6v11_canon_1224 (T047 jazz, 2026-12-24): merged 25-stage suite (T046 10 + T045 drafts 6 + Dean v7 1 + summer canonical 3 + best_case v5 5)
+# Built by ops/jazz/t047/make_merged_t047.py. gru_learn, 3 episodes per stage, peds ascending within each group
+# (RViz stale circles); ties keep the task order. Run setup (T044/T046/T037): DynamicGap, static-map global planner,
+# ff 0, VMAX 0.25, projop off, shadow labels. Stages (peds, timeout, scenario md5, source):
+# group 1: T046 amended v6/v11 stages
+#   1. amended_1224_1_startcrowd_v6 (50 peds, 120 s, amended_1224_1_startcrowd_v6.json, md5 076fc265): T046 amended_v6v11_1224.yaml (jazz, ops/jazz/t046)
+#   2. amended_1224_2_midcross_v6 (50 peds, 120 s, amended_1224_2_midcross_v6.json, md5 aa167a6b): T046 amended_v6v11_1224.yaml (jazz, ops/jazz/t046)
+#   3. amended_1224_3_latecross_v6 (50 peds, 120 s, amended_1224_3_latecross_v6.json, md5 4441d3b4): T046 amended_v6v11_1224.yaml (jazz, ops/jazz/t046)
+#   4. amended_1224_4_turncross_v6 (50 peds, 120 s, amended_1224_4_turncross_v6.json, md5 45fa593c): T046 amended_v6v11_1224.yaml (jazz, ops/jazz/t046)
+#   5. amended_1224_5_nwstream_v11 (50 peds, 120 s, amended_1224_5_nwstream_v11.json, md5 3817ea49): T046 amended_v6v11_1224.yaml (jazz, ops/jazz/t046)
+#   6. amended_1224_6_cornerstop_v11 (50 peds, 120 s, amended_1224_6_cornerstop_v11.json, md5 446fbff8): T046 amended_v6v11_1224.yaml (jazz, ops/jazz/t046)
+#   7. amended_1224_7_swcross_v11 (50 peds, 120 s, amended_1224_7_swcross_v11.json, md5 c3f0bf16): T046 amended_v6v11_1224.yaml (jazz, ops/jazz/t046)
+#   8. amended_1224_8_crossstream_v4bc7 (50 peds, 120 s, amended_1224_8_crossstream_v4bc7.json, md5 0d4e7d36): T046 amended_v6v11_1224.yaml (jazz, ops/jazz/t046)
+#   9. amended_1224_9_pinned_v4bc7 (50 peds, 120 s, amended_1224_9_pinned_v4bc7.json, md5 66d33823): T046 amended_v6v11_1224.yaml (jazz, ops/jazz/t046)
+#  10. amended_1224_10_boxedin_bc4v3bc8 (50 peds, 120 s, amended_1224_10_boxedin_bc4v3bc8.json, md5 8b5e81a0): T046 amended_v6v11_1224.yaml (jazz, ops/jazz/t046)
+# group 2: T045 drafts that reproduced a contact
+#  11. col_singlecross_bc5_1 (35 peds, 15 s, col_singlecross_bc5_1.json, md5 428668d4): T045 draft, reproduced a contact (ops/jazz/t045, t045_collision_drafts.yaml timeout)
+#  12. col_headon_v6_1 (50 peds, 15 s, col_headon_v6_1.json, md5 90a2932b): T045 draft, reproduced a contact (ops/jazz/t045, t045_collision_drafts.yaml timeout)
+#  13. col_samedir_v11_1 (50 peds, 15 s, col_samedir_v11_1.json, md5 8696e3d3): T045 draft, reproduced a contact (ops/jazz/t045, t045_collision_drafts.yaml timeout)
+#  14. col_stopped_v11_1 (50 peds, 15 s, col_stopped_v11_1.json, md5 cde63db6): T045 draft, reproduced a contact (ops/jazz/t045, t045_collision_drafts.yaml timeout)
+#  15. col_crowdcross_v11_2 (50 peds, 15 s, col_crowdcross_v11_2.json, md5 85586cf0): T045 draft, reproduced a contact (ops/jazz/t045, t045_collision_drafts.yaml timeout)
+#  16. col_singlecross_v6_2 (50 peds, 15 s, col_singlecross_v6_2.json, md5 6520ee4e): T045 draft, reproduced a contact (ops/jazz/t045, t045_collision_drafts.yaml timeout)
+# group 3: Dean v7 without groups
+#  17. dean_clusters_6x4_tight_sp0.65_v7_nogroups (41 peds, 120 s, dean_clusters_6x4_tight_sp0.65_v7_nogroups.json, md5 a0b0a712): Dean's v7 without groups (silverbolt T036, ops/silverbolt/t034)
+# group 4: summer canonical
+#  18. canon_summer_2500_trapped (50 peds, 30 s, canon_summer_2500_trapped.json, md5 8e82cf08): summer canonical (silverbolt T035, gtonedrive:canonical_summer_video/scenarios/)
+#  19. canon_summer_2658_dense (50 peds, 30 s, canon_summer_2658_dense.json, md5 340ad209): summer canonical (silverbolt T035, gtonedrive:canonical_summer_video/scenarios/)
+#  20. canon_summer_3533_dead_end (50 peds, 30 s, canon_summer_3533_dead_end.json, md5 b8416a8f): summer canonical (silverbolt T035, gtonedrive:canonical_summer_video/scenarios/)
+# group 5: best_case_MGS_scenarios_1221_v5 stages with contacts
+#  21. il_crowd_v5a_035p_mixed_edge_1 (35 peds, 120 s, il_crowd_v5a_035p_mixed_edge_1.json, md5 9cd81350): best_case_MGS_scenarios_1221_v5 stage with contacts (v5 timeout)
+#  22. il_crowd_v5b_035p_route_scatter_0 (35 peds, 120 s, il_crowd_v5b_035p_route_scatter_0.json, md5 b4ffe3ea): best_case_MGS_scenarios_1221_v5 stage with contacts (v5 timeout)
+#  23. il_crowd_v5b_035p_route_scatter_1 (35 peds, 120 s, il_crowd_v5b_035p_route_scatter_1.json, md5 8fe36486): best_case_MGS_scenarios_1221_v5 stage with contacts (v5 timeout)
+#  24. il_crowd_v1_050p_mixed_0_lite_fg3 (35 peds, 110 s, il_crowd_v1_050p_mixed_0_lite_fg3.json, md5 02b57b7f): best_case_MGS_scenarios_1221_v5 stage with contacts (v5 timeout)
+#  25. il_eval_v11_50ped_bottom_left_fg3 (50 peds, 110 s, 0_50ped_middle_start_v11_fg3.json, md5 b110b536): best_case_MGS_scenarios_1221_v5 stage with contacts (v5 timeout)
+stages:
+- name: amended_1224_1_startcrowd_v6
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: amended_1224_1_startcrowd_v6.json
+- name: amended_1224_2_midcross_v6
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: amended_1224_2_midcross_v6.json
+- name: amended_1224_3_latecross_v6
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: amended_1224_3_latecross_v6.json
+- name: amended_1224_4_turncross_v6
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: amended_1224_4_turncross_v6.json
+- name: amended_1224_5_nwstream_v11
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: amended_1224_5_nwstream_v11.json
+- name: amended_1224_6_cornerstop_v11
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: amended_1224_6_cornerstop_v11.json
+- name: amended_1224_7_swcross_v11
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: amended_1224_7_swcross_v11.json
+- name: amended_1224_8_crossstream_v4bc7
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: amended_1224_8_crossstream_v4bc7.json
+- name: amended_1224_9_pinned_v4bc7
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: amended_1224_9_pinned_v4bc7.json
+- name: amended_1224_10_boxedin_bc4v3bc8
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: amended_1224_10_boxedin_bc4v3bc8.json
+- name: col_singlecross_bc5_1
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 15.0
+  config:
+    SCENARIO:
+      file: col_singlecross_bc5_1.json
+- name: col_headon_v6_1
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 15.0
+  config:
+    SCENARIO:
+      file: col_headon_v6_1.json
+- name: col_samedir_v11_1
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 15.0
+  config:
+    SCENARIO:
+      file: col_samedir_v11_1.json
+- name: col_stopped_v11_1
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 15.0
+  config:
+    SCENARIO:
+      file: col_stopped_v11_1.json
+- name: col_crowdcross_v11_2
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 15.0
+  config:
+    SCENARIO:
+      file: col_crowdcross_v11_2.json
+- name: col_singlecross_v6_2
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 15.0
+  config:
+    SCENARIO:
+      file: col_singlecross_v6_2.json
+- name: dean_clusters_6x4_tight_sp0.65_v7_nogroups
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: dean_clusters_6x4_tight_sp0.65_v7_nogroups.json
+- name: canon_summer_2500_trapped
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 30.0
+  config:
+    SCENARIO:
+      file: canon_summer_2500_trapped.json
+- name: canon_summer_2658_dense
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 30.0
+  config:
+    SCENARIO:
+      file: canon_summer_2658_dense.json
+- name: canon_summer_3533_dead_end
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 30.0
+  config:
+    SCENARIO:
+      file: canon_summer_3533_dead_end.json
+- name: il_crowd_v5a_035p_mixed_edge_1
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: il_crowd_v5a_035p_mixed_edge_1.json
+- name: il_crowd_v5b_035p_route_scatter_0
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: il_crowd_v5b_035p_route_scatter_0.json
+- name: il_crowd_v5b_035p_route_scatter_1
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: il_crowd_v5b_035p_route_scatter_1.json
+- name: il_crowd_v1_050p_mixed_0_lite_fg3
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 110.0
+  config:
+    SCENARIO:
+      file: il_crowd_v1_050p_mixed_0_lite_fg3.json
+- name: il_eval_v11_50ped_bottom_left_fg3
+  episodes: 3
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 110.0
+  config:
+    SCENARIO:
+      file: 0_50ped_middle_start_v11_fg3.json

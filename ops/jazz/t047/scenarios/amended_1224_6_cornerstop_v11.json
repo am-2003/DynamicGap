@@ -1,0 +1,1172 @@
+{
+ "_comment": "T046 amended_1224_6_cornerstop_v11: v11-like, robot braking at the corner and the stream walking into it (T5 at 5.8 m, T1 at 7.1 m). Kept unjittered: agent26, agent42. Situation peds: jazz_ff0_rec_v11_ep04_c1 T5: d 5.8 m, rel heading -103, 3 ped(s) arriving 12.0s, 14.9s, 18.7s; silverbolt_ff0_nodyn_v11_ep00_c1 T1: d 7.1 m, rel heading -81, 2 ped(s) arriving 13.4s, 23.9s. Source 0_50ped_middle_start_v11.json, seed 6. Goal fg3: no ped spawn/waypoint within 3 m (pushed 1 points). Route 13.0 m.",
+ "robots": [
+  {
+   "start": [
+    14.7,
+    13.4,
+    0.0
+   ],
+   "goal": [
+    7.623,
+    2.451,
+    0.0
+   ]
+  }
+ ],
+ "obstacles": {
+  "static": [],
+  "dynamic": [
+   {
+    "name": "agent0",
+    "pos": [
+     19.389,
+     15.592,
+     0.0
+    ],
+    "type": "adult",
+    "model": "person_single_circle",
+    "waypoints": [
+     [
+      19.389,
+      15.592,
+      0.0
+     ],
+     [
+      14.204,
+      10.68,
+      0.0
+     ]
+    ],
+    "waypoint_mode": 1
+   },
+   {
+    "name": "agent1",
+    "pos": [
+     22.184,
+     14.533,
+     0.0
+    ],
+    "type": "adult",
+    "model": "person_single_circle",
+    "waypoints": [
+     [
+      22.184,
+      14.533,
+      0.0
+     ],
+     [
+      14.403,
+      10.57,
+      0.0
+     ]
+    ],
+    "waypoint_mode": 1
+   },
+   {
+    "name": "agent2",
+    "pos": [
+     17.269,
+     19.643,
+     0.0
+    ],
+    "type": "adult",
+    "model": "person_single_circle",
+    "waypoints": [
+     [
+      17.269,
+      19.643,
+      0.0
+     ],
+     [
+      4.222,
+      15.611,
+      0.0
+     ]
+    ],
+    "waypoint_mode": 1
+   },
+   {
+    "name": "agent3",
+    "pos": [
+     6.897,
+     19.684,
+     0.0
+    ],
+    "type": "adult",
+    "model": "person_single_circle",
+    "waypoints": [
+     [
+      6.897,
+      19.684,
+      0.0
+     ],
+     [
+      25.389,
+      6.943,
+      0.0
+     ]
+    ],
+    "waypoint_mode": 1
+   },
+   {
+    "name": "agent4",
+    "pos": [
+     11.146,
+     6.202,
+     0.0
+    ],
+    "type": "adult",
+    "model": "person_single_circle",
+    "waypoints": [
+     [
+      11.146,
+      6.202,
+      0.0
+     ],
+     [
+      17.473,
+      15.815,
+      0.0
+     ]
+    ],
+    "waypoint_mode": 1
+   },
+   {
+    "name": "agent6",
+    "pos": [
+     11.192,
+     10.071,
+     0.0
+    ],
+    "type": "adult",
+    "model": "person_single_circle",
+    "waypoints": [
+     [
+      11.192,
+      10.071,
+      0.0
+     ],
+     [
+      20.778,
+      7.804,
+      0.0
+     ]
+    ],
+    "waypoint_mode": 1
+   },
+   {
+    "name": "agent7",
+    "pos": [
+     15.084,
+     16.34,
+     0.0
+    ],
+    "type": "adult",
+    "model": "person_single_circle",
+    "waypoints": [
+     [
+      15.084,
+      16.34,
+      0.0
+     ],
+     [
+      18.781,
+      8.693,
+      0.0
+     ]
+    ],
+    "waypoint_mode": 1
+   },
+   {
+    "name": "agent8",
+    "pos": [
+     15.173,
+     14.64,
+     0.0
+    ],
+    "type": "adult",
+    "model": "person_single_circle",
+    "waypoints": [
+     [
+      15.173,
+      14.64,
+      0.0
+     ],
+     [
+      16.292,
+      10.39,
+      0.0
+     ]
+    ],
+    "waypoint_mode": 1
+   },
+   {
+    "name": "agent9",
+    "pos": [
+     3.58,
+     8.846,
+     0.0
+    ],
+    "type": "adult",
+    "model": "person_single_circle",
+    "waypoints": [
+     [
+      3.58,
+      8.846,
+      0.0
+     ],
+     [
+      14.012,
+      15.231,
+      0.0
+     ]
+    ],
+    "waypoint_mode": 1
+   },
+   {
+    "name": "agent10",
+    "pos": [
+     5.06,
+     14.609,
+     0.0
+    ],
+    "type": "adult",
+    "model": "person_single_circle",
+    "waypoints": [
+     [
+      5.06,
+      14.609,
+      0.0
+     ],
+     [
+      15.238,
+      2.416,
+      0.0
+     ]
+    ],
+    "waypoint_mode": 1
+   },
+   {
+    "name": "agent11",
+    "pos": [
+     8.061,
+     12.942,
+     0.0
+    ],
+    "type": "adult",
+    "model": "person_single_circle",
+    "waypoints": [
+     [
+      8.061,
+      12.942,
+      0.0
+     ],
+     [
+      10.608,
+      10.384,
+      0.0
+     ]
+    ],
+    "waypoint_mode": 1
+   },
+   {
+    "name": "agent12",
+    "pos": [
+     15.338,
+     8.077,
+     0.0
+    ],
+    "type": "adult",
+    "model": "person_single_circle",
+    "waypoints": [
+     [
+      15.338,
+      8.077,
+      0.0
+     ],
+     [
+      29.19,
+      6.878,
+      0.0
+     ]
+    ],
+    "waypoint_mode": 1
+   },
+   {
+    "name": "agent14",
+    "pos": [
+     9.719,
+     20.44,
+     0.0
+    ],
+    "type": "adult",
+    "model": "person_single_circle",
+    "waypoints": [
+     [
+      9.719,
+      20.44,
+      0.0
+     ],
+     [
+      14.256,
+      7.526,
+      0.0
+     ]
+    ],
+    "waypoint_mode": 1
+   },
+   {
+    "name": "agent15",
+    "pos": [
+     16.999,
+     5.241,
+     0.0
+    ],
+    "type": "adult",
+    "model": "person_single_circle",
+    "waypoints": [
+     [
+      16.999,
+      5.241,
+      0.0
+     ],
+     [
+      9.866,
+      13.275,
+      0.0
+     ]
+    ],
+    "waypoint_mode": 1
+   },
+   {
+    "name": "agent16",
+    "pos": [
+     7.741,
+     18.792,
+     0.0
+    ],
+    "type": "adult",
+    "model": "person_single_circle",
+    "waypoints": [
+     [
+      7.741,
+      18.792,
+      0.0
+     ],
+     [
+      19.465,
+      7.959,
+      0.0
+     ]
+    ],
+    "waypoint_mode": 1
+   },
+   {
+    "name": "agent17",
+    "pos": [
+     1.454,
+     8.877,
+     0.0
+    ],
+    "type": "adult",
+    "model": "person_single_circle",
+    "waypoints": [
+     [
+      1.454,
+      8.877,
+      0.0
+     ],
+     [
+      19.705,
+      15.916,
+      0.0
+     ]
+    ],
+    "waypoint_mode": 1
+   },
+   {
+    "name": "agent18",
+    "pos": [
+     13.719,
+     10.825,
+     0.0
+    ],
+    "type": "adult",
+    "model": "person_single_circle",
+    "waypoints": [
+     [
+      13.719,
+      10.825,
+      0.0
+     ],
+     [
+      8.039,
+      18.814,
+      0.0
+     ]
+    ],
+    "waypoint_mode": 1
+   },
+   {
+    "name": "agent19",
+    "pos": [
+     8.974,
+     20.321,
+     0.0
+    ],
+    "type": "adult",
+    "model": "person_single_circle",
+    "waypoints": [
+     [
+      8.974,
+      20.321,
+      0.0
+     ],
+     [
+      29.073,
+      14.266,
+      0.0
+     ]
+    ],
+    "waypoint_mode": 1
+   },
+   {
+    "name": "agent20",
+    "pos": [
+     17.207,
+     14.267,
+     0.0
+    ],
+    "type": "adult",
+    "model": "person_single_circle",
+    "waypoints": [
+     [
+      17.207,
+      14.267,
+      0.0
+     ],
+     [
+      15.992,
+      22.811,
+      0.0
+     ]
+    ],
+    "waypoint_mode": 1
+   },
+   {
+    "name": "agent21",
+    "pos": [
+     17.953,
+     6.194,
+     0.0
+    ],
+    "type": "adult",
+    "model": "person_single_circle",
+    "waypoints": [
+     [
+      17.953,
+      6.194,
+      0.0
+     ],
+     [
+      21.036,
+      3.771,
+      0.0
+     ]
+    ],
+    "waypoint_mode": 1
+   },
+   {
+    "name": "agent22",
+    "pos": [
+     16.574,
+     6.732,
+     0.0
+    ],
+    "type": "adult",
+    "model": "person_single_circle",
+    "waypoints": [
+     [
+      16.574,
+      6.732,
+      0.0
+     ],
+     [
+      27.184,
+      12.53,
+      0.0
+     ]
+    ],
+    "waypoint_mode": 1
+   },
+   {
+    "name": "agent23",
+    "pos": [
+     13.712,
+     14.609,
+     0.0
+    ],
+    "type": "adult",
+    "model": "person_single_circle",
+    "waypoints": [
+     [
+      13.712,
+      14.609,
+      0.0
+     ],
+     [
+      5.424,
+      6.209,
+      0.0
+     ]
+    ],
+    "waypoint_mode": 1
+   },
+   {
+    "name": "agent25",
+    "pos": [
+     5.435,
+     4.637,
+     0.0
+    ],
+    "type": "adult",
+    "model": "person_single_circle",
+    "waypoints": [
+     [
+      5.435,
+      4.637,
+      0.0
+     ],
+     [
+      10.454,
+      11.675,
+      0.0
+     ]
+    ],
+    "waypoint_mode": 1
+   },
+   {
+    "name": "agent26",
+    "pos": [
+     14.0,
+     7.4,
+     0.0
+    ],
+    "type": "adult",
+    "model": "person_single_circle",
+    "waypoints": [
+     [
+      14.0,
+      7.4,
+      0.0
+     ],
+     [
+      5.1,
+      13.2,
+      0.0
+     ]
+    ],
+    "waypoint_mode": 1
+   },
+   {
+    "name": "agent27",
+    "pos": [
+     17.652,
+     12.145,
+     0.0
+    ],
+    "type": "adult",
+    "model": "person_single_circle",
+    "waypoints": [
+     [
+      17.652,
+      12.145,
+      0.0
+     ],
+     [
+      18.876,
+      9.751,
+      0.0
+     ]
+    ],
+    "waypoint_mode": 1
+   },
+   {
+    "name": "agent28",
+    "pos": [
+     14.345,
+     9.86,
+     0.0
+    ],
+    "type": "adult",
+    "model": "person_single_circle",
+    "waypoints": [
+     [
+      14.345,
+      9.86,
+      0.0
+     ],
+     [
+      23.332,
+      19.56,
+      0.0
+     ]
+    ],
+    "waypoint_mode": 1
+   },
+   {
+    "name": "agent29",
+    "pos": [
+     22.544,
+     16.606,
+     0.0
+    ],
+    "type": "adult",
+    "model": "person_single_circle",
+    "waypoints": [
+     [
+      22.544,
+      16.606,
+      0.0
+     ],
+     [
+      27.443,
+      15.135,
+      0.0
+     ]
+    ],
+    "waypoint_mode": 1
+   },
+   {
+    "name": "agent30",
+    "pos": [
+     12.266,
+     11.476,
+     0.0
+    ],
+    "type": "adult",
+    "model": "person_single_circle",
+    "waypoints": [
+     [
+      12.266,
+      11.476,
+      0.0
+     ],
+     [
+      2.559,
+      6.003,
+      0.0
+     ]
+    ],
+    "waypoint_mode": 1
+   },
+   {
+    "name": "agent31",
+    "pos": [
+     6.528,
+     5.327,
+     0.0
+    ],
+    "type": "adult",
+    "model": "person_single_circle",
+    "waypoints": [
+     [
+      6.528,
+      5.327,
+      0.0
+     ],
+     [
+      9.514,
+      21.501,
+      0.0
+     ]
+    ],
+    "waypoint_mode": 1
+   },
+   {
+    "name": "agent32",
+    "pos": [
+     13.492,
+     12.022,
+     0.0
+    ],
+    "type": "adult",
+    "model": "person_single_circle",
+    "waypoints": [
+     [
+      13.492,
+      12.022,
+      0.0
+     ],
+     [
+      27.183,
+      15.241,
+      0.0
+     ]
+    ],
+    "waypoint_mode": 1
+   },
+   {
+    "name": "agent33",
+    "pos": [
+     14.817,
+     7.088,
+     0.0
+    ],
+    "type": "adult",
+    "model": "person_single_circle",
+    "waypoints": [
+     [
+      14.817,
+      7.088,
+      0.0
+     ],
+     [
+      2.593,
+      5.581,
+      0.0
+     ]
+    ],
+    "waypoint_mode": 1
+   },
+   {
+    "name": "agent34",
+    "pos": [
+     14.562,
+     11.974,
+     0.0
+    ],
+    "type": "adult",
+    "model": "person_single_circle",
+    "waypoints": [
+     [
+      14.562,
+      11.974,
+      0.0
+     ],
+     [
+      25.776,
+      20.099,
+      0.0
+     ]
+    ],
+    "waypoint_mode": 1
+   },
+   {
+    "name": "agent35",
+    "pos": [
+     11.688,
+     15.102,
+     0.0
+    ],
+    "type": "adult",
+    "model": "person_single_circle",
+    "waypoints": [
+     [
+      11.688,
+      15.102,
+      0.0
+     ],
+     [
+      13.838,
+      3.605,
+      0.0
+     ]
+    ],
+    "waypoint_mode": 1
+   },
+   {
+    "name": "agent36",
+    "pos": [
+     15.684,
+     13.034,
+     0.0
+    ],
+    "type": "adult",
+    "model": "person_single_circle",
+    "waypoints": [
+     [
+      14.99,
+      13.292,
+      0.0
+     ],
+     [
+      10.741,
+      3.076,
+      0.0
+     ]
+    ],
+    "waypoint_mode": 1
+   },
+   {
+    "name": "agent37",
+    "pos": [
+     15.082,
+     18.688,
+     0.0
+    ],
+    "type": "adult",
+    "model": "person_single_circle",
+    "waypoints": [
+     [
+      15.082,
+      18.688,
+      0.0
+     ],
+     [
+      28.488,
+      6.93,
+      0.0
+     ]
+    ],
+    "waypoint_mode": 1
+   },
+   {
+    "name": "agent38",
+    "pos": [
+     16.234,
+     11.194,
+     0.0
+    ],
+    "type": "adult",
+    "model": "person_single_circle",
+    "waypoints": [
+     [
+      16.234,
+      11.194,
+      0.0
+     ],
+     [
+      3.17,
+      12.624,
+      0.0
+     ]
+    ],
+    "waypoint_mode": 1
+   },
+   {
+    "name": "agent39",
+    "pos": [
+     22.177,
+     20.532,
+     0.0
+    ],
+    "type": "adult",
+    "model": "person_single_circle",
+    "waypoints": [
+     [
+      22.177,
+      20.532,
+      0.0
+     ],
+     [
+      14.811,
+      17.713,
+      0.0
+     ]
+    ],
+    "waypoint_mode": 1
+   },
+   {
+    "name": "agent41",
+    "pos": [
+     17.584,
+     10.77,
+     0.0
+    ],
+    "type": "adult",
+    "model": "person_single_circle",
+    "waypoints": [
+     [
+      17.584,
+      10.77,
+      0.0
+     ],
+     [
+      30.147,
+      15.137,
+      0.0
+     ]
+    ],
+    "waypoint_mode": 1
+   },
+   {
+    "name": "agent42",
+    "pos": [
+     15.2,
+     11.3,
+     0.0
+    ],
+    "type": "adult",
+    "model": "person_single_circle",
+    "waypoints": [
+     [
+      15.2,
+      11.3,
+      0.0
+     ],
+     [
+      4.5,
+      14.0,
+      0.0
+     ]
+    ],
+    "waypoint_mode": 1
+   },
+   {
+    "name": "agent44",
+    "pos": [
+     16.257,
+     16.312,
+     0.0
+    ],
+    "type": "adult",
+    "model": "person_single_circle",
+    "waypoints": [
+     [
+      16.257,
+      16.312,
+      0.0
+     ],
+     [
+      10.035,
+      22.524,
+      0.0
+     ]
+    ],
+    "waypoint_mode": 1
+   },
+   {
+    "name": "agent45",
+    "pos": [
+     16.662,
+     17.643,
+     0.0
+    ],
+    "type": "adult",
+    "model": "person_single_circle",
+    "waypoints": [
+     [
+      16.662,
+      17.643,
+      0.0
+     ],
+     [
+      29.565,
+      5.884,
+      0.0
+     ]
+    ],
+    "waypoint_mode": 1
+   },
+   {
+    "name": "agent46",
+    "pos": [
+     9.814,
+     14.322,
+     0.0
+    ],
+    "type": "adult",
+    "model": "person_single_circle",
+    "waypoints": [
+     [
+      9.814,
+      14.322,
+      0.0
+     ],
+     [
+      8.919,
+      17.414,
+      0.0
+     ]
+    ],
+    "waypoint_mode": 1
+   },
+   {
+    "name": "agent47",
+    "pos": [
+     19.401,
+     19.966,
+     0.0
+    ],
+    "type": "adult",
+    "model": "person_single_circle",
+    "waypoints": [
+     [
+      19.401,
+      19.966,
+      0.0
+     ],
+     [
+      16.252,
+      4.52,
+      0.0
+     ]
+    ],
+    "waypoint_mode": 1
+   },
+   {
+    "name": "agent48",
+    "pos": [
+     19.654,
+     11.441,
+     0.0
+    ],
+    "type": "adult",
+    "model": "person_single_circle",
+    "waypoints": [
+     [
+      19.654,
+      11.441,
+      0.0
+     ],
+     [
+      13.226,
+      20.311,
+      0.0
+     ]
+    ],
+    "waypoint_mode": 1
+   },
+   {
+    "name": "agent49",
+    "pos": [
+     2.317,
+     4.878,
+     0.0
+    ],
+    "type": "adult",
+    "model": "person_single_circle",
+    "waypoints": [
+     [
+      2.317,
+      4.878,
+      0.0
+     ],
+     [
+      28.03,
+      20.778,
+      0.0
+     ]
+    ],
+    "waypoint_mode": 1
+   },
+   {
+    "name": "agent145",
+    "pos": [
+     14.102,
+     5.994,
+     0.0
+    ],
+    "type": "adult",
+    "model": "person_single_circle",
+    "waypoint_mode": 1,
+    "waypoints": [
+     [
+      14.102,
+      5.994,
+      0.0
+     ],
+     [
+      6.726,
+      13.6,
+      0.0
+     ]
+    ]
+   },
+   {
+    "name": "agent146",
+    "pos": [
+     14.645,
+     5.32,
+     0.0
+    ],
+    "type": "adult",
+    "model": "person_single_circle",
+    "waypoint_mode": 1,
+    "waypoints": [
+     [
+      14.645,
+      5.32,
+      0.0
+     ],
+     [
+      6.668,
+      13.544,
+      0.0
+     ]
+    ]
+   },
+   {
+    "name": "agent147",
+    "pos": [
+     15.629,
+     4.663,
+     0.0
+    ],
+    "type": "adult",
+    "model": "person_single_circle",
+    "waypoint_mode": 1,
+    "waypoints": [
+     [
+      15.629,
+      4.663,
+      0.0
+     ],
+     [
+      6.847,
+      13.718,
+      0.0
+     ]
+    ]
+   },
+   {
+    "name": "agent148",
+    "pos": [
+     14.303,
+     5.342,
+     0.0
+    ],
+    "type": "adult",
+    "model": "person_single_circle",
+    "waypoint_mode": 1,
+    "waypoints": [
+     [
+      14.303,
+      5.342,
+      0.0
+     ],
+     [
+      4.233,
+      9.8,
+      0.0
+     ]
+    ]
+   },
+   {
+    "name": "agent149",
+    "pos": [
+     17.251,
+     4.199,
+     0.0
+    ],
+    "type": "adult",
+    "model": "person_single_circle",
+    "waypoint_mode": 1,
+    "waypoints": [
+     [
+      17.251,
+      4.199,
+      0.0
+     ],
+     [
+      4.293,
+      9.935,
+      0.0
+     ]
+    ]
+   }
+  ]
+ }
+}
