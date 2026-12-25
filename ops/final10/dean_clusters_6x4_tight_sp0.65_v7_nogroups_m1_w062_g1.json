@@ -1,5 +1,5 @@
 {
-  "_comment": "m1 = left-right mirror (x' = 31.25 - x) of dean_clusters_6x4_tight_sp0.65_v7_nogroups_w062_g1.json. g1 = w062 with wider gaps between the slow westbound clusters (Aditya 12/24, for a more obvious weaving path): cluster-to-cluster gaps +0.5 m (C1/C4 down 0.25, C2/C3/C5 up 0.25, C6 up 0.15, solo agent24 down 0.35), columns 1.4 -> 1.7 m apart (x 13.0/14.7/16.4). Wall unchanged (vmax 0.62). wall vmax 0.8 -> 0.62 (Aditya 12/24: wall too fast; pedsim moves peds at a fixed wall-clock speed, so 0.62 at RTF ~0.77 gives ~0.72 m/s per sim second, i.e. what 0.8 gives at real time). v7_nogroups = Dean's v7 for setups without pedestrian_groups support: each cluster member gets its own waypoints, shifted in y by its formation offset, so clusters walk as parallel blocks instead of folding into a line. Positions, speeds (wall vmax 0.8) and everything else unchanged. Original comment: v7 = v6 with agent24 (the solo under C6) moved down: it starts 1.5 m below C6's bottom member (was 0.65; it drifted to ~0.8 in v4). Reason: in v4 (same layout near the robot), 4/10 no-density robots hesitated at the bottom-gap mouth ~6 s in; while they waited, the global costmap saw agent24 sealing the squeeze under C6 and the global plan flipped north at ~7 s, so they backed out. Replaying those runs offline: with agent24 >=0.65 m lower the plan stays south (identical to no agent24), while the gap between C6 and agent24 (~0.9 m free) remains a second tight squeeze. Everything else as v6: C1-C6 + agent24 walk west to the left wall (ped speed 0.25); eastbound wall of 4 tight clusters of 4 from x=1.5, vmax 0.8. Start (8,12), goal (19.5,12).",
+  "_comment": "m1 = left-right mirror (x' = 31.25 - x) of dean_clusters_6x4_tight_sp0.65_v7_nogroups_w062_g1.json. g1 = (also: peds within each cluster 0.65 -> 0.9 m apart, cluster-to-cluster gaps kept) w062 with wider gaps between the slow westbound clusters (Aditya 12/24, for a more obvious weaving path): cluster-to-cluster gaps +0.5 m (C1/C4 down 0.25, C2/C3/C5 up 0.25, C6 up 0.15, solo agent24 down 0.35), columns 1.4 -> 1.7 m apart (x 13.0/14.7/16.4). Wall unchanged (vmax 0.62). wall vmax 0.8 -> 0.62 (Aditya 12/24: wall too fast; pedsim moves peds at a fixed wall-clock speed, so 0.62 at RTF ~0.77 gives ~0.72 m/s per sim second, i.e. what 0.8 gives at real time). v7_nogroups = Dean's v7 for setups without pedestrian_groups support: each cluster member gets its own waypoints, shifted in y by its formation offset, so clusters walk as parallel blocks instead of folding into a line. Positions, speeds (wall vmax 0.8) and everything else unchanged. Original comment: v7 = v6 with agent24 (the solo under C6) moved down: it starts 1.5 m below C6's bottom member (was 0.65; it drifted to ~0.8 in v4). Reason: in v4 (same layout near the robot), 4/10 no-density robots hesitated at the bottom-gap mouth ~6 s in; while they waited, the global costmap saw agent24 sealing the squeeze under C6 and the global plan flipped north at ~7 s, so they backed out. Replaying those runs offline: with agent24 >=0.65 m lower the plan stays south (identical to no agent24), while the gap between C6 and agent24 (~0.9 m free) remains a second tight squeeze. Everything else as v6: C1-C6 + agent24 walk west to the left wall (ped speed 0.25); eastbound wall of 4 tight clusters of 4 from x=1.5, vmax 0.8. Start (8,12), goal (19.5,12).",
   "robots": [
     {
       "start": [
@@ -21,7 +21,7 @@
         "name": "agent0",
         "pos": [
           18.25,
-          8.775,
+          8.15,
           0.0
         ],
         "type": "adult",
@@ -31,12 +31,12 @@
         "waypoints": [
           [
             29.25,
-            8.775,
+            8.15,
             0.0
           ],
           [
             29.85,
-            8.775,
+            8.15,
             0.0
           ]
         ]
@@ -45,7 +45,7 @@
         "name": "agent1",
         "pos": [
           18.25,
-          8.125,
+          7.25,
           0.0
         ],
         "type": "adult",
@@ -55,12 +55,12 @@
         "waypoints": [
           [
             29.25,
-            8.125,
+            7.25,
             0.0
           ],
           [
             29.85,
-            8.125,
+            7.25,
             0.0
           ]
         ]
@@ -69,7 +69,7 @@
         "name": "agent2",
         "pos": [
           18.25,
-          9.425,
+          9.05,
           0.0
         ],
         "type": "adult",
@@ -79,12 +79,12 @@
         "waypoints": [
           [
             29.25,
-            9.425,
+            9.05,
             0.0
           ],
           [
             29.85,
-            9.425,
+            9.05,
             0.0
           ]
         ]
@@ -93,7 +93,7 @@
         "name": "agent3",
         "pos": [
           18.25,
-          7.475,
+          6.35,
           0.0
         ],
         "type": "adult",
@@ -103,12 +103,12 @@
         "waypoints": [
           [
             29.25,
-            7.475,
+            6.35,
             0.0
           ],
           [
             29.85,
-            7.475,
+            6.35,
             0.0
           ]
         ]
@@ -117,7 +117,7 @@
         "name": "agent4",
         "pos": [
           18.25,
-          13.125,
+          13.25,
           0.0
         ],
         "type": "adult",
@@ -127,12 +127,12 @@
         "waypoints": [
           [
             29.25,
-            13.125,
+            13.25,
             0.0
           ],
           [
             29.85,
-            13.125,
+            13.25,
             0.0
           ]
         ]
@@ -141,7 +141,7 @@
         "name": "agent5",
         "pos": [
           18.25,
-          12.475,
+          12.35,
           0.0
         ],
         "type": "adult",
@@ -151,12 +151,12 @@
         "waypoints": [
           [
             29.25,
-            12.475,
+            12.35,
             0.0
           ],
           [
             29.85,
-            12.475,
+            12.35,
             0.0
           ]
         ]
@@ -165,7 +165,7 @@
         "name": "agent6",
         "pos": [
           18.25,
-          13.775,
+          14.15,
           0.0
         ],
         "type": "adult",
@@ -175,12 +175,12 @@
         "waypoints": [
           [
             29.25,
-            13.775,
+            14.15,
             0.0
           ],
           [
             29.85,
-            13.775,
+            14.15,
             0.0
           ]
         ]
@@ -189,7 +189,7 @@
         "name": "agent7",
         "pos": [
           18.25,
-          11.825,
+          11.45,
           0.0
         ],
         "type": "adult",
@@ -199,12 +199,12 @@
         "waypoints": [
           [
             29.25,
-            11.825,
+            11.45,
             0.0
           ],
           [
             29.85,
-            11.825,
+            11.45,
             0.0
           ]
         ]
@@ -213,7 +213,7 @@
         "name": "agent8",
         "pos": [
           18.25,
-          18.475,
+          19.35,
           0.0
         ],
         "type": "adult",
@@ -223,12 +223,12 @@
         "waypoints": [
           [
             29.25,
-            18.475,
+            19.35,
             0.0
           ],
           [
             29.85,
-            18.475,
+            19.35,
             0.0
           ]
         ]
@@ -237,7 +237,7 @@
         "name": "agent9",
         "pos": [
           18.25,
-          17.825,
+          18.45,
           0.0
         ],
         "type": "adult",
@@ -247,12 +247,12 @@
         "waypoints": [
           [
             29.25,
-            17.825,
+            18.45,
             0.0
           ],
           [
             29.85,
-            17.825,
+            18.45,
             0.0
           ]
         ]
@@ -261,7 +261,7 @@
         "name": "agent10",
         "pos": [
           18.25,
-          19.125,
+          20.25,
           0.0
         ],
         "type": "adult",
@@ -271,12 +271,12 @@
         "waypoints": [
           [
             29.25,
-            19.125,
+            20.25,
             0.0
           ],
           [
             29.85,
-            19.125,
+            20.25,
             0.0
           ]
         ]
@@ -285,7 +285,7 @@
         "name": "agent11",
         "pos": [
           18.25,
-          17.175,
+          17.55,
           0.0
         ],
         "type": "adult",
@@ -295,12 +295,12 @@
         "waypoints": [
           [
             29.25,
-            17.175,
+            17.55,
             0.0
           ],
           [
             29.85,
-            17.175,
+            17.55,
             0.0
           ]
         ]
@@ -309,7 +309,7 @@
         "name": "agent12",
         "pos": [
           16.55,
-          9.105,
+          8.48,
           0.0
         ],
         "type": "adult",
@@ -319,12 +319,12 @@
         "waypoints": [
           [
             29.25,
-            9.105,
+            8.48,
             0.0
           ],
           [
             29.85,
-            9.105,
+            8.48,
             0.0
           ]
         ]
@@ -333,7 +333,7 @@
         "name": "agent13",
         "pos": [
           16.55,
-          8.455,
+          7.58,
           0.0
         ],
         "type": "adult",
@@ -343,12 +343,12 @@
         "waypoints": [
           [
             29.25,
-            8.455,
+            7.58,
             0.0
           ],
           [
             29.85,
-            8.455,
+            7.58,
             0.0
           ]
         ]
@@ -357,7 +357,7 @@
         "name": "agent14",
         "pos": [
           16.55,
-          9.755,
+          9.38,
           0.0
         ],
         "type": "adult",
@@ -367,12 +367,12 @@
         "waypoints": [
           [
             29.25,
-            9.755,
+            9.38,
             0.0
           ],
           [
             29.85,
-            9.755,
+            9.38,
             0.0
           ]
         ]
@@ -381,7 +381,7 @@
         "name": "agent15",
         "pos": [
           16.55,
-          7.805,
+          6.68,
           0.0
         ],
         "type": "adult",
@@ -391,12 +391,12 @@
         "waypoints": [
           [
             29.25,
-            7.805,
+            6.68,
             0.0
           ],
           [
             29.85,
-            7.805,
+            6.68,
             0.0
           ]
         ]
@@ -405,7 +405,7 @@
         "name": "agent16",
         "pos": [
           16.55,
-          13.355,
+          13.48,
           0.0
         ],
         "type": "adult",
@@ -415,12 +415,12 @@
         "waypoints": [
           [
             29.25,
-            13.355,
+            13.48,
             0.0
           ],
           [
             29.85,
-            13.355,
+            13.48,
             0.0
           ]
         ]
@@ -429,7 +429,7 @@
         "name": "agent17",
         "pos": [
           16.55,
-          12.705,
+          12.58,
           0.0
         ],
         "type": "adult",
@@ -439,12 +439,12 @@
         "waypoints": [
           [
             29.25,
-            12.705,
+            12.58,
             0.0
           ],
           [
             29.85,
-            12.705,
+            12.58,
             0.0
           ]
         ]
@@ -453,7 +453,7 @@
         "name": "agent18",
         "pos": [
           16.55,
-          14.005,
+          14.38,
           0.0
         ],
         "type": "adult",
@@ -463,12 +463,12 @@
         "waypoints": [
           [
             29.25,
-            14.005,
+            14.38,
             0.0
           ],
           [
             29.85,
-            14.005,
+            14.38,
             0.0
           ]
         ]
@@ -477,7 +477,7 @@
         "name": "agent19",
         "pos": [
           16.55,
-          12.055,
+          11.68,
           0.0
         ],
         "type": "adult",
@@ -487,12 +487,12 @@
         "waypoints": [
           [
             29.25,
-            12.055,
+            11.68,
             0.0
           ],
           [
             29.85,
-            12.055,
+            11.68,
             0.0
           ]
         ]
@@ -501,7 +501,7 @@
         "name": "agent20",
         "pos": [
           14.85,
-          12.025,
+          12.15,
           0.0
         ],
         "type": "adult",
@@ -511,12 +511,12 @@
         "waypoints": [
           [
             29.25,
-            12.025,
+            12.15,
             0.0
           ],
           [
             29.85,
-            12.025,
+            12.15,
             0.0
           ]
         ]
@@ -525,7 +525,7 @@
         "name": "agent21",
         "pos": [
           14.85,
-          11.375,
+          11.25,
           0.0
         ],
         "type": "adult",
@@ -535,12 +535,12 @@
         "waypoints": [
           [
             29.25,
-            11.375,
+            11.25,
             0.0
           ],
           [
             29.85,
-            11.375,
+            11.25,
             0.0
           ]
         ]
@@ -549,7 +549,7 @@
         "name": "agent22",
         "pos": [
           14.85,
-          12.675,
+          13.05,
           0.0
         ],
         "type": "adult",
@@ -559,12 +559,12 @@
         "waypoints": [
           [
             29.25,
-            12.675,
+            13.05,
             0.0
           ],
           [
             29.85,
-            12.675,
+            13.05,
             0.0
           ]
         ]
@@ -573,7 +573,7 @@
         "name": "agent23",
         "pos": [
           14.85,
-          10.725,
+          10.35,
           0.0
         ],
         "type": "adult",
@@ -583,12 +583,12 @@
         "waypoints": [
           [
             29.25,
-            10.725,
+            10.35,
             0.0
           ],
           [
             29.85,
-            10.725,
+            10.35,
             0.0
           ]
         ]
@@ -597,7 +597,7 @@
         "name": "agent24",
         "pos": [
           14.85,
-          8.725,
+          8.35,
           0.0
         ],
         "type": "adult",
@@ -606,12 +606,12 @@
         "waypoints": [
           [
             29.25,
-            8.725,
+            8.35,
             0.0
           ],
           [
             29.85,
-            8.725,
+            8.35,
             0.0
           ]
         ]
