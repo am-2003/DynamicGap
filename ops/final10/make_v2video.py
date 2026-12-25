@@ -4,7 +4,8 @@
 # (else the closest pass). Episodes over 45 s of video play at 2x (said on the card). Runs in il_aditya (ffmpeg 4.2), niced.
 # usage: python3 make_v2video.py <data_root> <scored_dir> <run> <out_dir> <PC>
 import csv, subprocess, os, sys, glob
-R, S, RUN, OUT, PC = sys.argv[1:6]; V = R + "/video/"; os.makedirs(OUT, exist_ok=True)
+R, S, RUN, OUT, PC = sys.argv[1:6]; OUT = os.path.abspath(OUT); V = R + "/video/"; os.makedirs(OUT, exist_ok=True)
+have = lambda p: os.path.exists(p) and os.path.getsize(p) > 10000  # reuse parts already encoded
 F = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"; FR = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 t0 = float(open(V + "video_start_wall.txt").read())
 dur = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", V + "screen.mkv"]).decode())
@@ -51,14 +52,14 @@ for i, st in enumerate(ORDER):
                    dt(f"DynamicGap contact episodes on this stage: {DG100[i]}/10 (jazz + silverbolt)", 60, 440, 26, "white", FR, False),
                    dt(f"Shown: {PC} episode {e['episode']} - {res}", 60, 500, 26, "white", FR, False),
                    dt("Played at 2x" if sp == 2 else "Played at 1x", 60, 560, 26, "orange" if sp == 2 else "white", FR, False)])
-    subprocess.check_call(NI + ["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "color=c=0x101820:s=1280x960:r=20:d=3", "-vf", cf] + ENC + [card])
+    have(card) or subprocess.check_call(NI + ["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "color=c=0x101820:s=1280x960:r=20:d=3", "-vf", cf] + ENC + [card])
     f = [dt(f"{PC} | DynamicGap | final10 v2 | {st} | ep {e['episode']} | {res}", 16, 14, 17)]
     for c in C:
         ca, cb = vt(e, float(c["sim_time"])) - a, vt(e, float(c["sim_time"]) + float(c["length_s"])) - a
         f.append(dt(f"CONTACT (<=0.55 m) t={float(c['t']):.1f} s, ped {c['ped_id']}", 16, 50, 26, "red", en=(ca, cb + 0.4)))
     f.append(dt("purple = DynamicGap plan | labels = softmax over gaps | global planner: static map only", 16, "h-44", 18, "yellow"))
     vf = ",".join(f) + ",scale=1280:960" + (",setpts=PTS/2" if sp == 2 else "")
-    subprocess.check_call(NI + ["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{a:.2f}", "-t", f"{L:.2f}", "-i", V + "screen.mkv", "-vf", vf] + ENC + [clip])
+    have(clip) or subprocess.check_call(NI + ["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{a:.2f}", "-t", f"{L:.2f}", "-i", V + "screen.mkv", "-vf", vf] + ENC + [clip])
     parts += [card, clip]; rows.append(dict(n=i + 1, stage=st, episode=e["episode"], result=e["result"], contacts=len(C), min_m=e["min_ped_m"],
                                             video_from=round(a, 2), video_len=round(L, 2), speed=sp))
     print(i + 1, st, "ep", e["episode"], res, f"{L:.0f}s at {sp}x")
