@@ -5,7 +5,7 @@
 set -u
 PC=$(hostname -s); case $PC in jazz) SH=$HOME/aditya_il_share;; silverbolt) SH=$HOME/il_share;; *) echo "run on jazz or silverbolt"; exit 1;; esac
 OPS=$(cd "$(dirname "$0")/../.." && pwd); K=$SH/final10; R=/root/il_data/final10_${PC}_rec
-mkdir -p $K && cp $OPS/ops/final10/* $K/ && cp -n $OPS/ops/jazz/t048/scenarios/*.json $K/ 2>/dev/null
+mkdir -p $K && cp $OPS/ops/final10/* $K/ && for d in t048 t046 t045; do cp -n $OPS/ops/jazz/$d/scenarios/*.json $K/ 2>/dev/null; done; cp -n $OPS/ops/silverbolt/t034/*.json $K/ 2>/dev/null
 echo "== nothing running?"; if docker exec il_aditya pgrep -f "bin/roslaunch" >/dev/null; then echo "a roslaunch is running in il_aditya: stop it first"; exit 1; fi
 docker exec il_aditya test -e $R && { echo "$R already exists (run already started?)"; exit 1; }
 echo "== install"
