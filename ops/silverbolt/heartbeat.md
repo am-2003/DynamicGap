@@ -1,11 +1,11 @@
 # silverbolt heartbeat
-2026-12-24 22:14:13 EST
+2026-12-24 22:44:16 EST
 
 ```
- 22:14:13 up 20 days,  8:35,  1 user,  load average: 6.50, 6.27, 5.52
-/dev/sda2       1.8T  419G  1.3T  25% /
+ 22:44:16 up 20 days,  9:05,  1 user,  load average: 9.60, 8.05, 6.20
+/dev/sda2       1.8T  420G  1.3T  25% /
 container: Up 10 days
-running: 2879169 /usr/bin/python3 /opt/ros/noetic/bin/roslaunch arena_bringup start_trials.launch tm_modules:=benchmark benchmark_resume:=true record_data:=true record_d
+running: 2911545 /usr/bin/python3 /opt/ros/noetic/bin/roslaunch arena_bringup start_trials_t041_shadow.launch tm_modules:=benchmark benchmark_resume:=true record_data:=t
 == /root/share/evals/hg_iwr_sg11_vmax025_projoff_1of1.out
 | hg_iwr_r14 | 169 | 1.0 | 0 | 2.77 | 0.852 | 30.3 | 16.9 | 0.28 | 5.48 | 1.9 | 0.00013 | 8.6e-06 | 2.5e-18 | 0.29 | 5.9e-08 | 3.2e-28 |
 
