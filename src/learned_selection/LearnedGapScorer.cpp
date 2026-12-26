@@ -1,8 +1,10 @@
 #include <dynamic_gap/learned_selection/LearnedGapScorer.h>
+#include <dynamic_gap/learned_selection/GapLookahead.h>
 
 #include <yaml-cpp/yaml.h>
 
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <limits>
 #include <sstream>
@@ -92,7 +94,9 @@ namespace dynamic_gap
             "right_model_x", "right_model_y", "right_model_vx", "right_model_vy",
             "terminal_x", "terminal_y",
             "cost_infinite",
-            "left_gvx", "left_gvy", "right_gvx", "right_gvy", "edge_vel_known"};
+            "left_gvx", "left_gvy", "right_gvx", "right_gvy", "edge_vel_known",
+            // two-step gap lookahead (GapLookahead.h, il_model.gap_lookahead)
+            "la_n_open", "la_best_width", "la_best_offset", "la_best_free", "la_best_clear", "la_known"};
         return names;
     }
 
@@ -317,6 +321,17 @@ namespace dynamic_gap
         const geometry_msgs::Pose & pose = sample.robot_pose_odom;
         const double c = std::cos(yaw(pose.orientation)), s = std::sin(yaw(pose.orientation));
 
+        // the scene edges for the lookahead (il_model.gap_lookahead): position and ground velocity
+        std::vector<gap_lookahead::Edge> laEdges;
+        laEdges.reserve(sample.edges.size());
+        for (const auto & e : sample.edges)
+        {
+            double vx = 0.0, vy = 0.0;
+            groundVelocity(e, sample.robot_vel, vx, vy);
+            laEdges.push_back({double(e.range) * std::cos(double(e.theta)), double(e.range) * std::sin(double(e.theta)),
+                               vx, vy, int(e.obstacle_neighbor)});
+        }
+
         for (int i = 0; i < n; i++)
         {
             const manual_gap_msgs::ManualGapCandidate & cand = sample.candidates[i];
@@ -347,6 +362,8 @@ namespace dynamic_gap
                 } else
                     known = false;
             }
+            const std::array<double, 6> la = gap_lookahead::compute(bool(cand.feasible), terminalX, terminalY,
+                                                                    sample.goal_robot_frame.x, sample.goal_robot_frame.y, laEdges);
             const double row[] = {
                 lx, ly, rx, ry, std::hypot(lx - rx, ly - ry),
                 std::cos(double(cand.bearing)), std::sin(double(cand.bearing)),
@@ -354,7 +371,8 @@ namespace dynamic_gap
                 cand.right_model_pos.x, cand.right_model_pos.y, cand.right_model_vel.x, cand.right_model_vel.y,
                 terminalX, terminalY,
                 std::isinf(cand.dg_cost) ? 1.0 : 0.0,
-                gv[0], gv[1], gv[2], gv[3], known ? 1.0 : 0.0};
+                gv[0], gv[1], gv[2], gv[3], known ? 1.0 : 0.0,
+                la[0], la[1], la[2], la[3], la[4], la[5]};
             for (int k = 0; k < in.cand.cols(); k++)
                 in.cand(i, k) = float(finiteOr0(row[k]));
 

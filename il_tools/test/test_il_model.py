@@ -451,5 +451,28 @@ class TrainTest(unittest.TestCase):
             shutil.rmtree(tmp)
 
 
+
+class GapLookaheadTest(unittest.TestCase):
+    def test_open_scene_has_one_wide_opening_towards_the_goal(self):
+        f = il_model.gap_lookahead([1.0, 0.0], [5.0, 0.0], [], [0.0, 0.0, 0.0])
+        self.assertEqual(f[0], 1.0)
+        self.assertAlmostEqual(f[1], math.pi)              # all 37 rays open: -90..+90 deg
+        self.assertAlmostEqual(f[2], 0.0)                  # straight at the goal
+        self.assertAlmostEqual(f[3], il_model.LA_RAY_LEN)
+        self.assertEqual(f[5], 1.0)
+
+    def test_pedestrian_walking_into_the_way_moves_the_opening(self):
+        # an edge 1.5 m ahead of T, still: the straight-ahead rays are blocked by its disc only if it moves
+        still = {"range": 2.5, "theta": 0.0, "model_vel": [0.0, 0.0], "scan_idx": 0, "gap_neighbor": -1, "obstacle_neighbor": -1}
+        walking = dict(still, theta=math.atan2(-1.0, 2.5), range=math.hypot(2.5, 1.0), model_vel=[0.0, 0.5])
+        f_still = il_model.gap_lookahead([1.0, 0.0], [5.0, 0.0], [still], [0.0, 0.0, 0.0])
+        f_walk = il_model.gap_lookahead([1.0, 0.0], [5.0, 0.0], [walking], [0.0, 0.0, 0.0])
+        self.assertAlmostEqual(f_still[2], 0.0)            # a still edge alone is no obstacle
+        self.assertGreater(f_walk[2], 0.0)                 # it walks to (2.5, 0) by the time the robot is at T
+        self.assertLess(f_walk[4], il_model.LA_RAY_LEN)
+
+    def test_unknown_terminal_gives_zeros(self):
+        self.assertEqual(il_model.gap_lookahead([math.nan, math.nan], [5.0, 0.0], [], [0.0, 0.0, 0.0]), [0.0] * 6)
+
 if __name__ == "__main__":
     unittest.main()

@@ -53,7 +53,9 @@ CANDIDATE_FEATURES = (
     # new features go last: a model trained on a shorter list still runs
     + ["cost_infinite"]
     # velocity over the ground of the scene edges the gap points are (schema 4)
-    + ["left_gvx", "left_gvy", "right_gvx", "right_gvy", "edge_vel_known"])
+    + ["left_gvx", "left_gvy", "right_gvx", "right_gvy", "edge_vel_known"]
+    # two-step gap lookahead (gap_lookahead): the openings from this gap's end towards the goal
+    + ["la_n_open", "la_best_width", "la_best_offset", "la_best_free", "la_best_clear", "la_known"])
 CONTEXT_FEATURES = ["vel_x", "vel_y", "vel_yaw", "goal_x", "goal_y", "waypoint_x", "waypoint_y"]
 # one scene link: obstacle (1) or gap (0), its two edges' positions and ground velocities
 SCENE_FEATURES = ["is_obstacle", "a_x", "a_y", "a_gvx", "a_gvy", "b_x", "b_y", "b_gvx", "b_gvy"]
@@ -73,6 +75,8 @@ INPUT_GROUPS = {
     "cost_infinite": ["cost_infinite"],
     # ground velocities of the candidate's points; ped_vel are DynamicGap's planning velocities
     "gvel": ["left_gvx", "left_gvy", "right_gvx", "right_gvy", "edge_vel_known"],
+    # two-step gap lookahead: the best next opening from the candidate's trajectory end
+    "lookahead": ["la_n_open", "la_best_width", "la_best_offset", "la_best_free", "la_best_clear", "la_known"],
 }
 DEFAULT_GROUPS = ["edges", "gvel", "robot_vel", "goal", "waypoint"]
 
@@ -125,7 +129,104 @@ def scene_links(edges, robot_vel):
     return [[finite(x) for x in link] for link in links]
 
 
-def candidate_vector(c, edges=(), robot_vel=(0.0, 0.0, 0.0)):
+# Two-step gap lookahead (LearnedGapScorer.cpp gapLookahead computes the same, keep the two in step).
+# From a candidate's trajectory end T, with the scene moved forward to the time the robot gets
+# there (constant ground velocity), sweep rays towards the goal and find the openings the robot
+# could go through next. Features of the best opening (smallest angle off the goal direction).
+LA_V_NOM = 0.5        # m/s, nominal robot speed for the time to reach T
+LA_T_MIN, LA_T_MAX = 0.5, 4.0   # s, that time is clamped to this
+LA_RAYS = 37          # rays from -90 to +90 deg around T -> goal, 5 deg apart
+LA_STEP = math.radians(5.0)
+LA_RAY_LEN = 3.0      # m
+LA_FREE_OK = 2.0      # m, a ray this free is open
+LA_MIN_RAYS = 5       # an opening needs this many open rays in a row (20 deg, ~0.7 m at 2 m)
+LA_PED_R = 0.35       # m, radius of a moving edge (a pedestrian) as an obstacle
+LA_MOVING = 0.1       # m/s, ground speed above which an edge counts as moving
+
+
+def _ray_segment(ox, oy, dx, dy, ax, ay, bx, by):
+    """Distance along the ray (o, unit d) to segment ab, inf if it misses."""
+    ex, ey = bx - ax, by - ay
+    den = dx * ey - dy * ex
+    if abs(den) < 1e-12:
+        return math.inf
+    wx, wy = ax - ox, ay - oy
+    t = (wx * ey - wy * ex) / den
+    u = (wx * dy - wy * dx) / den
+    return t if t >= 0.0 and 0.0 <= u <= 1.0 else math.inf
+
+
+def _ray_disc(ox, oy, dx, dy, cx, cy, r):
+    """Distance along the ray (o, unit d) to the disc (c, r), 0 if o is inside, inf if it misses."""
+    wx, wy = cx - ox, cy - oy
+    if wx * wx + wy * wy <= r * r:
+        return 0.0
+    b = wx * dx + wy * dy
+    disc = b * b - (wx * wx + wy * wy - r * r)
+    if b <= 0.0 or disc < 0.0:
+        return math.inf
+    return b - math.sqrt(disc)
+
+
+def gap_lookahead(terminal, goal, edges, robot_vel):
+    """[n_open, best_width, best_offset, best_free, best_clear, known] for one candidate.
+    terminal, goal: robot frame; edges: the sample's scene edges (scan order)."""
+    if terminal is None or goal is None or not all(math.isfinite(x) for x in list(terminal) + list(goal)):
+        return [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    tx, ty = terminal
+    t1 = min(max(math.hypot(tx, ty) / LA_V_NOM, LA_T_MIN), LA_T_MAX)
+    pts, moving = [], []
+    for e in edges:
+        x, y = edge_position(e)
+        gv = ground_velocity(e, robot_vel) or [0.0, 0.0]
+        px, py = x + gv[0] * t1, y + gv[1] * t1
+        pts.append((px, py))
+        moving.append(math.hypot(gv[0], gv[1]) > LA_MOVING)
+    segs = [(pts[i], pts[e["obstacle_neighbor"]]) for i, e in enumerate(edges)
+            if i % 2 == 1 and 0 <= e["obstacle_neighbor"] < len(edges)]
+    discs = [pts[i] for i in range(len(pts)) if moving[i]]
+    phi0 = math.atan2(goal[1] - ty, goal[0] - tx)
+    free = []
+    for m in range(LA_RAYS):
+        a = phi0 + (m - (LA_RAYS - 1) / 2) * LA_STEP
+        dx, dy = math.cos(a), math.sin(a)
+        f = LA_RAY_LEN
+        for (ax, ay), (bx, by) in segs:
+            f = min(f, _ray_segment(tx, ty, dx, dy, ax, ay, bx, by))
+        for cx, cy in discs:
+            f = min(f, _ray_disc(tx, ty, dx, dy, cx, cy, LA_PED_R))
+        free.append(f)
+    runs, start = [], None
+    for m in range(LA_RAYS + 1):
+        ok = m < LA_RAYS and free[m] >= LA_FREE_OK
+        if ok and start is None:
+            start = m
+        elif not ok and start is not None:
+            if m - start >= LA_MIN_RAYS:
+                runs.append((start, m - 1))
+            start = None
+    if not runs:
+        return [0.0, 0.0, math.pi, 0.0, 0.0, 1.0]
+    centre = (LA_RAYS - 1) / 2
+
+    def offset(r):
+        return abs((r[0] + r[1]) / 2 - centre) * LA_STEP
+    best = min(runs, key=offset)
+    width = (best[1] - best[0]) * LA_STEP
+    mean_free = sum(free[best[0]:best[1] + 1]) / (best[1] - best[0] + 1)
+    a = phi0 + ((best[0] + best[1]) / 2 - centre) * LA_STEP
+    ex, ey = tx + LA_FREE_OK * math.cos(a), ty + LA_FREE_OK * math.sin(a)
+    clear = LA_RAY_LEN
+    for cx, cy in discs:
+        # distance from the disc centre to the opening's centre line (T to 2 m along it)
+        vx, vy = ex - tx, ey - ty
+        L = vx * vx + vy * vy
+        u = max(0.0, min(1.0, ((cx - tx) * vx + (cy - ty) * vy) / L))
+        clear = min(clear, math.hypot(cx - tx - u * vx, cy - ty - u * vy))
+    return [float(len(runs)), width, offset(best), mean_free, clear, 1.0]
+
+
+def candidate_vector(c, edges=(), robot_vel=(0.0, 0.0, 0.0), goal=None):
     left = [c["left_range"] * math.cos(c["left_theta"]), c["left_range"] * math.sin(c["left_theta"])]
     right = [c["right_range"] * math.cos(c["right_theta"]), c["right_range"] * math.sin(c["right_theta"])]
     gv = [None, None]
@@ -139,7 +240,8 @@ def candidate_vector(c, edges=(), robot_vel=(0.0, 0.0, 0.0)):
          + c["left_model"] + c["right_model"]
          + c.get("terminal_rbt", [0.0, 0.0])
          + [1.0 if c.get("dg_cost") is not None and math.isinf(c["dg_cost"]) else 0.0]
-         + (gv[0] or [0.0, 0.0]) + (gv[1] or [0.0, 0.0]) + [1.0 if known else 0.0])
+         + (gv[0] or [0.0, 0.0]) + (gv[1] or [0.0, 0.0]) + [1.0 if known else 0.0]
+         + gap_lookahead(c.get("terminal_rbt") if c.get("feasible", True) else None, goal, edges, robot_vel))
     return [finite(x) for x in v]
 
 
@@ -202,7 +304,7 @@ def featurize(ex):
     dg = [dg_terms(c, ex.get("local_waypoint")) for c in cands]
     edges = ex.get("edges", [])
     return {
-        "cand": np.array([candidate_vector(c, edges, ex["robot_vel"]) for c in cands], dtype=np.float32),
+        "cand": np.array([candidate_vector(c, edges, ex["robot_vel"], ex.get("goal")) for c in cands], dtype=np.float32),
         "scene": np.array(scene_links(edges, ex["robot_vel"]), dtype=np.float32).reshape(-1, len(SCENE_FEATURES)),
         "dg": np.array([d[0] for d in dg], dtype=np.float32),
         "dg_avail": np.array([d[1] for d in dg], dtype=np.float32),
