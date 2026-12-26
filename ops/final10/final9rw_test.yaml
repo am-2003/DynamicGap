@@ -1,0 +1,32 @@
+# rework test (Aditya 12/25 23:34): boxed-in, midcross, boxed-in mirrored with mid-route crossers (_rw), 5 episodes each
+stages:
+- name: amended_1224_10_boxedin_bc4v3bc8_s3_rw
+  episodes: 5
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: amended_1224_10_boxedin_bc4v3bc8_s3_rw.json
+- name: amended_1224_2_midcross_v6_s3_rw
+  episodes: 5
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: amended_1224_2_midcross_v6_s3_rw.json
+- name: amended_1224_10_boxedin_bc4v3bc8_m1_s3_rw
+  episodes: 5
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: amended_1224_10_boxedin_bc4v3bc8_m1_s3_rw.json

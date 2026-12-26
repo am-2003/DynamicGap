@@ -1,0 +1,32 @@
+# MGS drive of the 3 reworked stages (_rw), 2 episodes each
+stages:
+- name: amended_1224_10_boxedin_bc4v3bc8_s3_rw
+  episodes: 2
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: amended_1224_10_boxedin_bc4v3bc8_s3_rw.json
+- name: amended_1224_2_midcross_v6_s3_rw
+  episodes: 2
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: amended_1224_2_midcross_v6_s3_rw.json
+- name: amended_1224_10_boxedin_bc4v3bc8_m1_s3_rw
+  episodes: 2
+  robot: rto
+  map: gru_learn
+  tm_robots: scenario
+  tm_obstacles: scenario
+  timeout: 120.0
+  config:
+    SCENARIO:
+      file: amended_1224_10_boxedin_bc4v3bc8_m1_s3_rw.json
