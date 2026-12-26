@@ -2,6 +2,8 @@
 # Two-step gap lookahead BC model (branch bc_lookahead of am-2003/DynamicGap), on jazz. Host, from ~/ops_dynamicgap.
 #   bash ops/bc_lookahead/bc_lookahead.sh build        add the lookahead to the planner in il_aditya (local branch
 #                                                       shadow_lookahead = current branch + the lookahead commit) and rebuild
+#   bash ops/bc_lookahead/bc_lookahead.sh dataset      build the dataset from Aditya's MGS drives of the final suite
+#                                                       (/root/il_data/mgs_final9_*, 12/26) -> /root/il_data/datasets/mgs_final9_1226
 #   bash ops/bc_lookahead/bc_lookahead.sh train [DATA]  train, same settings as mgs1222_nodg_s5 + the lookahead input group,
 #                                                       a checkpoint every 5 epochs (detached; log in the run folder)
 #   bash ops/bc_lookahead/bc_lookahead.sh pick1         closed-loop checkpoint selection round 1: every checkpoint + valbest,
@@ -11,7 +13,7 @@
 # Nothing is deleted. The planner keeps DynamicGap's behaviour; only the scorer gains 6 input features
 # (models trained before still load).
 set -u
-C=il_aditya; DG=/root/arena_ws/src/planners/dynamic_gap; RUN=${RUN:-mgs1222_nodg_la_s5_seed0}
+C=il_aditya; DG=/root/arena_ws/src/planners/dynamic_gap; RUN=${RUN:-mgsf9_nodg_la_s5_seed0}
 M=/root/il_data/models/$RUN; E=/root/il_data/evals
 ex() { docker exec $C bash -ic "$1" 2>&1 | grep -vE "job control|group ID"; }
 case "${1:-}" in
@@ -23,6 +25,10 @@ build)
       git log --oneline -2
       cd /root/arena_ws && catkin build dynamic_gap 2>&1 | tail -3
       cd $DG/il_tools && python3 -m pytest -q test/test_il_model.py -k GapLookahead 2>&1 | tail -1" ;;
+dataset)
+  ex "test -e /root/il_data/datasets/mgs_final9_1226 && { echo exists: /root/il_data/datasets/mgs_final9_1226; exit 1; }
+      S=\$(ls -d /root/il_data/mgs_final9_*/il_gap_selection/dgap_* 2>/dev/null); echo \"\$S\" | sed 's#.*/mgs_final9_#  mgs_final9_#'
+      cd $DG/il_tools && ./il_build_dataset --out /root/il_data/datasets/mgs_final9_1226 \$S 2>&1 | tail -12" ;;
 train)
   DATA=${2:-}
   [ -z "$DATA" ] && { echo "datasets on this PC:"; ex "ls -d /root/il_data/datasets/* 2>/dev/null | tail -20"; echo "pick one: bash ops/bc_lookahead/bc_lookahead.sh train /root/il_data/datasets/<name>"; exit 1; }
