@@ -13,7 +13,7 @@
 # Nothing is deleted. The planner keeps DynamicGap's behaviour; only the scorer gains 6 input features
 # (models trained before still load).
 set -u
-C=il_aditya; DG=/root/arena_ws/src/planners/dynamic_gap; RUN=${RUN:-mgsf9_nodg_la_s5_seed0}
+C=il_aditya; DG=/root/arena_ws/src/planners/dynamic_gap; RUN=${RUN:-mgs1222_nodg_la_s5_seed0}
 M=/root/il_data/models/$RUN; E=/root/il_data/evals
 ex() { docker exec $C bash -ic "$1" 2>&1 | grep -vE "job control|group ID"; }
 case "${1:-}" in
