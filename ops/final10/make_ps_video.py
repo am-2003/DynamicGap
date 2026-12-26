@@ -26,13 +26,13 @@ for spec in sys.argv[3:]:
     eps += E
 vt = lambda e, sim: e["w0"] + (sim - e["s0"]) / e["rtf"]
 ORDER = ["dean_clusters_6x4_tight_sp0.65_v7_nogroups_w062_g1", "dean_clusters_6x4_tight_sp0.65_v7_nogroups_m1_w062_g1",
-         "amended_1224_10_boxedin_bc4v3bc8_s3_ps", "amended_1224_9_pinned_v4bc7_s3_ps", "amended_1224_5_nwstream_v11_f1_ps",
-         "amended_1224_8_crossstream_v4bc7_s3_ps", "amended_1224_2_midcross_v6_s3_ps", "amended_1224_10_boxedin_bc4v3bc8_m1_s3_ps",
+         "amended_1224_10_boxedin_bc4v3bc8_s3_rw", "amended_1224_9_pinned_v4bc7_s3_ps", "amended_1224_5_nwstream_v11_f1_ps",
+         "amended_1224_8_crossstream_v4bc7_s3_ps", "amended_1224_2_midcross_v6_s3_rw", "amended_1224_10_boxedin_bc4v3bc8_m1_s3_rw",
          "amended_1224_9_pinned_v4bc7_m1_s5_ps"]
 DESC = ["Dean's clusters (wider gaps): slow westbound clusters + a fast pedestrian wall", "Dean's clusters, mirrored",
-        "Boxed-in: wandering crowd around the robot's route", "Pinned: pedestrians close in around the robot mid-route",
+        "Boxed-in: wandering crowd + mid-route crossers", "Pinned: pedestrians close in around the robot mid-route",
         "NW stream: westbound stream crossing from the left", "Cross stream: a crowd crossing the route",
-        "Midcross: a crossing stream mid-route", "Boxed-in, mirrored", "Pinned, mirrored"]
+        "Midcross: crossing streams mid-route", "Boxed-in, mirrored (mid-route crossers)", "Pinned, mirrored"]
 def esc(s): return s.replace("\\", "").replace(":", r"\:").replace("'", "").replace("%", r"\%")
 def dt(text, x, y, size, color="white", font=F, box=True, en=None):
     s = f"drawtext=fontfile={font}:text='{esc(text)}':x={x}:y={y}:fontsize={size}:fontcolor={color}"
