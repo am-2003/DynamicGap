@@ -1,5 +1,5 @@
 # Collision-cause clips (Aditya 12/26): DynamicGap contacts from the final suite, grouped by cause (contact_causes_1226.py),
-# in the 5 environments where the human driver (MGS) does far better, each clip 1x from 8 s before the contact to 3 s after,
+# in the environments where the human driver (MGS) does far better, Dean's two left out (Aditya 12/26 03:52), each clip 1x from 8 s before the contact to 3 s after,
 # with the RViz recording as is (softmax labels, purple plan) plus a banner (PC, stage, episode, cause), a red CONTACT badge,
 # and a card per clip saying what happened and how MGS did on that environment. Runs in il_aditya on silverbolt (niced).
 # usage: python3 make_cause_video.py <out_dir> <PC> <causes.csv> <data_root>:<scored_dir>:<run> [...]
@@ -19,9 +19,7 @@ for spec in sys.argv[4:]:
         w0, s0 = float(r["wall_time"]) - t0, float(r["sim_time"]); w1 = float(n["wall_time"]) - t0 if n else None
         rtf = (float(n["sim_time"]) - s0) / (w1 - w0) if n else 0.6
         EP[(os.path.basename(R.rstrip('/')), se)] = dict(V=V, w0=w0, rtf=rtf, ep=e["episode"], stage=e["stage"])
-SHINE = {"dean_clusters_6x4_tight_sp0.65_v7_nogroups_w062_g1": ("Dean's clusters", "0/5"),
-         "dean_clusters_6x4_tight_sp0.65_v7_nogroups_m1_w062_g1": ("Dean's clusters, mirrored", "0/5"),
-         "amended_1224_10_boxedin_bc4v3bc8_s3_rw": ("Boxed-in", "1/5"),
+SHINE = {"amended_1224_10_boxedin_bc4v3bc8_s3_rw": ("Boxed-in", "1/5"),
          "amended_1224_10_boxedin_bc4v3bc8_m1_s3_rw": ("Boxed-in, mirrored", "0/5"),
          "amended_1224_9_pinned_v4bc7_m1_s5_ps": ("Pinned, mirrored", "0/5")}
 DG = {"dean_clusters_6x4_tight_sp0.65_v7_nogroups_w062_g1": "18/25", "dean_clusters_6x4_tight_sp0.65_v7_nogroups_m1_w062_g1": "23/25",
@@ -53,7 +51,7 @@ parts = []
 intro = os.path.join(OUT, "intro.mp4")
 card(intro, [("Where a human driver beats DynamicGap", 38, "white", F), ("Final suite, DynamicGap contacts by cause (silverbolt recordings)", 24, "white", FR),
              ("Shown only in environments where MGS (human gap selection) did far better:", 24, "white", FR),
-             ("MGS 1/25 contact episodes vs DynamicGap 68/125 on these 5 environments", 26, "yellow", F),
+             ("MGS 1/15 contact episodes vs DynamicGap 27/75 on these 3 environments", 26, "yellow", F),
              ("Clips play at 1x: 8 s before each contact to 3 s after", 22, "white", FR)], 6)
 parts.append(intro); rows = []
 for i, r in enumerate(pick):
@@ -72,12 +70,12 @@ for i, r in enumerate(pick):
     parts += [c, k]; rows.append(dict(n=i + 1, cause=r["cause"], stage=r["stage"], run=r["run"], episode=e["ep"], t=tc, ped=r["ped"], min_m=r["min_m"], video_from=round(a, 2)))
     print(i + 1, r["cause"], nm, "ep", e["ep"], f"t={tc:.1f}", r["min_m"], flush=True)
 end = os.path.join(OUT, "end.mp4"); cnt = collections.Counter(r["cause"] for r in C)
-card(end, [("DynamicGap contacts in these 5 environments, by cause", 30, "white", F)] +
+card(end, [("DynamicGap contacts in these 3 environments, by cause", 30, "white", F)] +
      [(f"{k}: {cnt[k]}", 26, "white", FR) for k in ["occluded", "from_behind", "head_on", "crossing", "other"]] +
-     [("Human MGS on the same environments: 1 contact episode in 25", 26, "yellow", F)], 6)
+     [("Human MGS on the same environments: 1 contact episode in 15", 26, "yellow", F)], 6)
 parts.append(end)
 open(OUT + "/list.txt", "w").write("".join(f"file '{p}'\n" for p in parts))
-fin = os.path.join(OUT, f"mgs_vs_dg_collision_causes_{PC}.mp4")
+fin = os.path.join(OUT, f"mgs_vs_dg_collision_causes_nodean_{PC}.mp4")
 subprocess.check_call(NI + ["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", OUT + "/list.txt", "-c", "copy", "-movflags", "+faststart", fin])
 with open(OUT + "/clips_used.csv", "w") as fh:
     w = csv.DictWriter(fh, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
