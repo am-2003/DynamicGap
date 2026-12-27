@@ -9,6 +9,9 @@
 #   bash ops/bc_lookahead/bc_lookahead.sh pick1         closed-loop checkpoint selection round 1: every checkpoint + valbest,
 #                                                       8 episodes each on il_select_v1 (detached)
 #   bash ops/bc_lookahead/bc_lookahead.sh pick2 A,B,C,D round 2: the top 4 of round 1, 40 episodes each (detached)
+#   bash ops/bc_lookahead/bc_lookahead.sh evalbest NAME  (Aditya 12/26: no round 2) wait for round 1 to finish, then run the
+#                                                       recorded final-suite eval (model_eval.sh) on round 1's pick
+#                                                       (RUN/picked/gap_scorer.json), detached; log ~/evalbest_NAME.log
 #   bash ops/bc_lookahead/bc_lookahead.sh status
 # Nothing is deleted. The planner keeps DynamicGap's behaviour; only the scorer gains 6 input features
 # (models trained before still load).
@@ -43,6 +46,12 @@ pick2)
   [ -z "${2:-}" ] && { echo "give the top 4 of round 1, e.g. ep0035,ep0050,ep0060,valbest"; exit 1; }
   ex "cd $DG/il_tools && nohup ./il_pick_ckpt --run $M --suite il_select_v1_x10.yaml --only $2 --out $E/${RUN}_pick_r2 > $E/${RUN}_pick_r2.log 2>&1 &
       sleep 30; tail -3 $E/${RUN}_pick_r2.log" ;;
+evalbest)
+  NAME=${2:?name for the eval, e.g. la_mgs1222}
+  nohup bash -c "until docker exec $C test -f $M/picked/pick.json && ! docker exec $C pgrep -f '[i]l_pick_ckpt' >/dev/null; do sleep 120; done
+     docker exec $C cat $M/picked/pick.json; sleep 20
+     bash ops/bc_lookahead/model_eval.sh $NAME $M/picked/gap_scorer.json" > ~/evalbest_$NAME.log 2>&1 < /dev/null &
+  echo "waiting for round 1 of $RUN, then the recorded eval '$NAME' starts by itself. log: ~/evalbest_$NAME.log" ;;
 status)
   ex "tail -2 /root/il_data/models/${RUN}_train.log 2>/dev/null; ls $M/ckpts 2>/dev/null | tail -3
       for f in $E/${RUN}_pick.log $E/${RUN}_pick_r2.log; do [ -f \$f ] && { echo == \$f; tail -4 \$f; }; done
