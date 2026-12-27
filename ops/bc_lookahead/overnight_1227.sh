@@ -31,11 +31,16 @@ run_until() {  # NAME MODEL DEADLINE: start (or keep running), retry a failed st
   if running $1; then log "$1 already running ($(eps $1) eps)"
   elif docker exec $C test -e /root/il_data/final9eval_$1_${PC}_rec/video/video_done && [ "$(eps $1)" -gt 0 ] 2>/dev/null; then log "$1 already finished"; return
   else start $1 $2; fi
+  local t0=$(date +%s)
   while [ $(date +%s) -lt $3 ]; do
+    # running but still 0 episodes after 12 min: a stuck start (e.g. the ROS master race) -> clean restart
+    if running $1 && [ "$(eps $1)" = 0 ] && [ $(( $(date +%s) - t0 )) -gt 720 ]; then
+      tries=$((tries+1)); [ $tries -gt 3 ] && { log "$1 stuck at 0 eps 3 times"; stop_all $1; return; }
+      log "$1 stuck at 0 eps for 12 min: clean restart $tries"; start $1 $2; t0=$(date +%s); continue; fi
     if ! running $1; then
       n=$(eps $1); [ "${n:-0}" -gt 0 ] && { log "$1 finished: $n eps"; return; }
       tries=$((tries+1)); [ $tries -gt 3 ] && { log "$1 failed to start 3 times"; return; }
-      log "$1 ended with 0 eps: restart $tries"; start $1 $2
+      log "$1 ended with 0 eps: restart $tries"; start $1 $2; t0=$(date +%s)
     fi; sleep 120; done
   log "$1 deadline reached at $(eps $1) eps: stopping"; stop_all $1; sleep 30
 }
