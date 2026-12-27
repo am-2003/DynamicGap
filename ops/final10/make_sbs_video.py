@@ -10,7 +10,7 @@ DGS = [s.split(":") for s in sys.argv[4:]]
 F = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"; FR = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 ENC = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "26", "-pix_fmt", "yuv420p", "-r", "20", "-an", "-threads", "2"]; NI = ["nice", "-n", "19"]
 W, H, TOP = 1920, 820, 100
-SUITE = re.findall(r"name: (\S+)", open("/root/share/final10/final9_sbs_drive.yaml").read())
+SUITE = re.findall(r"name: (\S+)", open("/root/share/final10/final9_drive.yaml").read())
 DG_SUITE = {"dean_clusters_6x4_tight_sp0.65_v7_nogroups_w062_g1": "18/25", "dean_clusters_6x4_tight_sp0.65_v7_nogroups_m1_w062_g1": "23/25",
             "amended_1224_10_boxedin_bc4v3bc8_s3_rw": "13/25", "amended_1224_9_pinned_v4bc7_s3_ps": "8/25", "amended_1224_5_nwstream_v11_f1_ps": "4/25",
             "amended_1224_8_crossstream_v4bc7_s3_ps": "11/25", "amended_1224_2_midcross_v6_s3_rw": "3/25",
@@ -71,7 +71,7 @@ for k, st in enumerate(SUITE):
              (f"DynamicGap contact episodes here in the final suite: {DG_SUITE.get(st, '?')}", 28, "yellow", F)])
     def side(e, who, col):
         res = f"{who} finished: {e['result']}, " + (f"{e['n']} contact(s)" if e["n"] else "no contact")
-        f = ["fps=20", "scale=960:720", "setpts=PTS-STARTPTS", f"tpad=stop_mode=clone:stop_duration={L - e['dur'] + 1:.2f}", f"trim=duration={L:.2f}",
+        f = ["fps=20", "scale=960:720:force_original_aspect_ratio=decrease", "pad=960:720:(ow-iw)/2:(oh-ih)/2:color=black", "setpts=PTS-STARTPTS", f"tpad=stop_mode=clone:stop_duration={L - e['dur'] + 1:.2f}", f"trim=duration={L:.2f}",
              dt(who, 14, 12, 30, col), dt(res, 14, "h-60", 26, "red" if e["n"] else "lime", en=(e["dur"], L + 1))]
         f += [dt("CONTACT", "w-200", 14, 34, "red", en=(t, t + 1.5)) for t in e["ct"]]
         return ",".join(f)
