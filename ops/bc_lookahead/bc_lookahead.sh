@@ -13,7 +13,7 @@
 #                                                       recorded final-suite eval (model_eval.sh) on round 1's pick
 #                                                       (RUN/picked/gap_scorer.json), detached; log ~/evalbest_NAME.log
 #   bash ops/bc_lookahead/bc_lookahead.sh status
-# Nothing is deleted. The planner keeps DynamicGap's behaviour; only the scorer gains 6 input features
+# GROUPS=... overrides the input groups (e.g. without lookahead for the control model). Nothing is deleted. The planner keeps DynamicGap's behaviour; only the scorer gains 6 input features
 # (models trained before still load).
 set -u
 C=il_aditya; DG=/root/arena_ws/src/planners/dynamic_gap; RUN=${RUN:-mgs1222_nodg_la_s5_seed0}
@@ -36,7 +36,7 @@ train)
   DATA=${2:-}
   [ -z "$DATA" ] && { echo "datasets on this PC:"; ex "ls -d /root/il_data/datasets/* 2>/dev/null | tail -20"; echo "pick one: bash ops/bc_lookahead/bc_lookahead.sh train /root/il_data/datasets/<name>"; exit 1; }
   ex "test -e $M && { echo $M exists; exit 1; }; mkdir -p /root/il_data/models
-      cd $DG/il_tools && nohup ./il_train --data $DATA --out $M --groups edges,gvel,robot_vel,goal,waypoint,lookahead \
+      cd $DG/il_tools && nohup ./il_train --data $DATA --out $M --groups ${GROUPS:-edges,gvel,robot_vel,goal,waypoint,lookahead} \
          --save_every 5 --epochs 100 --patience 1000 --seed 0 > /root/il_data/models/${RUN}_train.log 2>&1 &
       sleep 20; tail -3 /root/il_data/models/${RUN}_train.log; echo started: $M" ;;
 pick1)
