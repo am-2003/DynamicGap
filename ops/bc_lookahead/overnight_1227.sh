@@ -48,7 +48,7 @@ run_until() {  # NAME MODEL DEADLINE: start (or keep running), retry a failed st
 # control model: jazz trains (beside the eval, a few minutes) and uploads; silverbolt fetches later
 if [ $PC = jazz ] && ! docker exec $C test -e $NM; then
   D=$(docker exec $C bash -c 'ls -d /root/il_data/datasets/*plus_hgiwr14* | head -1')
-  log "training control on $D"; RUN=combo_nodg_s5_seed0 GROUPS=edges,gvel,robot_vel,goal,waypoint bash ops/bc_lookahead/bc_lookahead.sh train $D | tail -2
+  log "training control on $D"; RUN=combo_nodg_s5_seed0 IL_GROUPS=edges,gvel,robot_vel,goal,waypoint bash ops/bc_lookahead/bc_lookahead.sh train $D | tail -2
 fi
 docker exec $C test -f $LA_MODEL || log "PROBLEM: no lookahead model at $LA_MODEL"
 run_until la_combo $LA_MODEL $LA_END
