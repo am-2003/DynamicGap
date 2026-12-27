@@ -8,7 +8,7 @@ PC=$(hostname -s); case $PC in jazz|mirage) SH=$HOME/aditya_il_share;; silverbol
 NAME=${1:?name}; ARG=${2:?model path or status/score}; R=/root/il_data/final9eval_${NAME}_${PC}_rec
 cd "$(dirname "$0")/../.."; K=$SH/final10; cp ops/final10/* $K/ 2>/dev/null; cp ops/bc_lookahead/*.sh $K/; cp ops/jazz/ewan_analysis/score_t038.py $K/
 if [ "$ARG" = status ]; then
-  docker exec il_aditya bash -c "n=\$(cat $R/il_gap_selection/dgap_*/episodes.csv 2>/dev/null | grep -c ',begin,'); echo episodes started: \$n; ls ${R}_launch_r*.log 2>/dev/null | sed 's/^/mbf restart: /'; tail -2 ${R}_launch.log | cut -c1-150; ls $R/video/video_done 2>/dev/null && echo FINISHED"; exit 0; fi
+  docker exec il_aditya bash -c "n=\$(cat $R/il_gap_selection/dgap_*/episodes.csv 2>/dev/null | grep -c '^begin,'); echo episodes started: \$n; ls ${R}_launch_r*.log 2>/dev/null | sed 's/^/mbf restart: /'; tail -2 ${R}_launch.log | cut -c1-150; ls $R/video/video_done 2>/dev/null && echo FINISHED"; exit 0; fi
 if [ "$ARG" = score ]; then
   docker exec il_aditya bash -ic "cd /root/share/final10; O=eval_${NAME}_${PC}_\$(date +%H%M%S); for d in $R/il_gap_selection/dgap_*; do nice -n 19 python3 score_t038.py ev \$d \$O >/dev/null 2>&1; done; python3 -c \"
 import csv, collections
