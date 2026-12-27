@@ -13,7 +13,8 @@ log() { echo "$(date '+%H:%M:%S') $*"; }
 cd ~/ops_dynamicgap
 if [ $PC = jazz ]; then
   if ! docker exec $C test -f $M/ckpts/ep0100/gap_scorer.json; then
-    docker exec $C test -e $M || { log "training control"; RUN=combo_nodg_s5_seed0 GROUPS=edges,gvel,robot_vel,goal,waypoint bash ops/bc_lookahead/bc_lookahead.sh train /root/il_data/datasets/mgs1222_plus_hgiwr14 >/dev/null 2>&1; }
+    D=$(docker exec $C bash -c 'ls -d /root/il_data/datasets/*plus_hgiwr14* | head -1'); [ -n "$D" ] || { log "no combined dataset (*plus_hgiwr14*) on jazz"; exit 1; }
+    docker exec $C test -e $M || { log "training control on $D"; RUN=combo_nodg_s5_seed0 GROUPS=edges,gvel,robot_vel,goal,waypoint bash ops/bc_lookahead/bc_lookahead.sh train $D; }
     until docker exec $C test -f $M/ckpts/ep0100/gap_scorer.json && ! docker exec $C pgrep -f "[i]l_train" >/dev/null; do sleep 30; done
   fi
   log "control trained"; docker exec $C tail -2 /root/il_data/models/combo_nodg_s5_seed0_train.log
