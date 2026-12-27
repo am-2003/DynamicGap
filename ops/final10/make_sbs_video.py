@@ -40,7 +40,10 @@ def load(R, run, tag):  # score every session of a run, return episodes with the
         cs = list(csv.DictReader(open(f"{S}/contacts_{run}.csv"))) if os.path.exists(f"{S}/contacts_{run}.csv") else []
         for e in csv.DictReader(open(f"{S}/episodes_{run}.csv")):
             se = int(e["session_episode"]); r = resets[se]; n = begins.get(se + 1); s0, w0 = float(r["sim_time"]), float(r["wall_time"]) - t0
-            rtf = (float(n["sim_time"]) - s0) / (float(n["wall_time"]) - t0 - w0) if n else 0.6
+            if n: rtf = (float(n["sim_time"]) - s0) / (float(n["wall_time"]) - t0 - w0)
+            else:   # last episode of its launch (one launch per environment): the bag closes when the launch stops
+                bags = glob.glob(d + "/*.bag*"); wend = max(map(os.path.getmtime, bags)) - t0 if bags else 0
+                rtf = float(e["duration_s"]) / (wend - w0) if wend > w0 + 1 else 0.6
             rtf = rtf if 0.05 < rtf < 3 else 0.6
             eps.append(dict(V=V + "screen.mkv", stage=e["stage"], w0=w0, dur=float(e["duration_s"]) / rtf, rtf=rtf, result=e["result"],
                             n=int(e["contacts"]), min=float(e["min_ped_m"]), ep=e["episode"], run=run,
